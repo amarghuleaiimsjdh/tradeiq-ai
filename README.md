@@ -32,7 +32,7 @@ No npm install, data API, paid services or Python third-party dependencies are r
 
 ## Daily report and source permissions
 
-The report script reads `data/prices/SYMBOL.csv` **only** if `data/sources.json` has verifiable permissions for public redistribution. See `data/prices/README.md` for CSV schema and rights metadata. This is intentional: NSE official historical market data and Yahoo/yfinance data are not automatically cleared for public commercial redistribution. **Do not falsely mark unlicensed feeds as authorized.**
+The report also runs when its logic or approved CSV inputs are pushed to `main`, and can be started manually. The report script reads `data/prices/SYMBOL.csv` **only** if `data/sources.json` has verifiable permissions for public redistribution. See `data/prices/README.md` for CSV schema and rights metadata. This is intentional: NSE official historical market data and Yahoo/yfinance data are not automatically cleared for public commercial redistribution. **Do not falsely mark unlicensed feeds as authorized.**
 
 A default run writes `data/report.json` with `status: "unavailable"` and empty prices, rather than a fake market report. Missing and stale data are transparently displayed. Users may import their own historic data directly into their browsers without publishing it.
 

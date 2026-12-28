@@ -1,5 +1,13 @@
 name: TradeIQ AI morning research brief
 on:
+  # Bootstrap/recalculate when report logic or approved inputs change.
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_report.py"
+      - "data/sources.json"
+      - "data/prices/**"
+      - ".github/workflows/morning-report.yml"
   workflow_dispatch:
   schedule:
     # 03:15 UTC = 08:45 India Standard Time (UTC+05:30), Mon-Fri.
