@@ -1,0 +1,74 @@
+name: TradeIQ AI morning research brief
+on:
+  workflow_dispatch:
+  schedule:
+    # 03:15 UTC = 08:45 India Standard Time (UTC+05:30), Mon-Fri.
+    # GitHub Actions schedule is best effort: can be delayed or skipped.
+    - cron: '15 3 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: tradeiq-report-main
+  cancel-in-progress: false
+jobs:
+  report:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run mathematical/report unit tests
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Generate validated data-aware report
+        run: python scripts/generate_report.py
+      - name: Validate report JSON
+        run: python -m json.tool data/report.json > /dev/null
+      - name: Commit report when changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/report.json
+          if git diff --cached --quiet; then
+            echo 'Report is unchanged.'
+          else
+            git commit -m 'chore: update daily market-data availability report'
+            git push origin HEAD:main
+          fi
+
+  # Commits made with GITHUB_TOKEN do not start another push workflow.
+  # Deploy the new report within this workflow instead.
+  deploy:
+    needs: report
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main, including generated report
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload updated website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy updated report to public site
+        id: deployment
+        uses: actions/deploy-pages@v4

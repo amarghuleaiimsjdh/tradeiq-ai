@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-28T17:13:10Z",
+  "report_timezone": "Asia/Kolkata",
+  "status": "unavailable",
+  "source": "No approved historical data feed configured",
+  "message": "No approved, valid historical price files available. No stock picks or prices were generated.",
+  "stocks": [],
+  "errors": [],
+  "market_data_last_session": null,
+  "methodology": "Daily close, 20/50 SMA, Wilder RSI14/ATR14 and 20-session high/low. No intraday predictions."
+}
