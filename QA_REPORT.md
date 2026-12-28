@@ -1,6 +1,6 @@
 # TradeIQ AI — local QA report
 
-Checked: 28 December 2026 (Asia/Kolkata). This report documents **local** verification only; it is **not** a GitHub Pages deployment confirmation.
+Checked: 28 December 2026 (Asia/Kolkata). Local QA is described below, followed by independently checked GitHub Actions deployment outcomes.
 
 ## Automated unit tests — 10 passed
 
@@ -28,16 +28,15 @@ Rendered the HTML/CSS/JS inside Chromium using `set_content`, with a **mock loca
 - CSV journal export created the expected filename with two trades in the journal table.
 - 60-row valid daily OHLC CSV populated chart calculations, including SMA 20/50 and RSI.
 
-**Not tested in a production browser:** real localStorage persistence across navigation/reloads, third-party TradingView widget availability, public site deployment, GitHub Actions execution/scheduling, or a licensed market data integration. Do not claim these are verified.
+**Not tested directly in a public browser:** localStorage persistence across reloads on GitHub Pages, TradingView availability, and third-party licensed market data. Live scheduled timing is also unverified because the schedule has not yet elapsed.
 
-## Deployment blocker
+## GitHub deployment verification (28 December 2026)
 
-Direct GitHub write probe using the connected account on `amarghuleaiimsjdh/tradeiq-ai` returned:
+- The GitHub App authorization has been restored. The complete website and report scripts are committed to main.
+- GitHub Pages initial publish run [52345176930](https://github.com/amarghuleaiimsjdh/tradeiq-ai/actions/runs/52345176930) succeeded.
+- Pages publish run [52345400767](https://github.com/amarghuleaiimsjdh/tradeiq-ai/actions/runs/52345400767) succeeded.
+- Morning report run [52345400810](https://github.com/amarghuleaiimsjdh/tradeiq-ai/actions/runs/52345400810) succeeded, including both report-generation and Pages deployment jobs.
+- The main branch contains the generated `data/report.json` with status `unavailable` (no approved feed). No market prices were invented.
+- GitHub's deploy logs returned the environment URL https://amarghuleaiimsjdh.github.io/tradeiq-ai/.
 
-```text
-403 Resource not accessible by integration
-```
-
-GitHub App installation discovery returned zero installations. The account owner must authorize/install the ChatGPT Codex Connector GitHub App for the target repository before connected writes can be retried, or manually upload the bundled source using GitHub's authenticated interface.
-
-The deployed site is **not verified**. The repository was read but not modified.
+**Verification limit:** GitHub's build and deployment steps succeeded, but this test environment blocks direct external HTTP and real-browser visits to the public URL. Therefore, actual public page rendering and external TradingView embeds were not independently verified.
