@@ -1,0 +1,12 @@
+# TradeIQ AI — free branded subdomain without GitHub account name
+# Deploy this blueprint from https://dashboard.render.com/
+# The final onrender.com address is assigned by Render after creation.
+services:
+  - type: web
+    name: tradeiqai
+    runtime: static
+    repo: https://github.com/amarghuleaiimsjdh/tradeiq-ai
+    branch: main
+    buildCommand: mkdir -p .render-build && cp index.html .render-build/ && cp -R assets data .render-build/
+    staticPublishPath: .render-build
+    autoDeployTrigger: commit
