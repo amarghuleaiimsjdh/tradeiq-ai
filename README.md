@@ -62,3 +62,11 @@ TradeIQ AI is for education and paper trading only. It is **not** a registered r
 ## Founder contact
 
 For feedback: https://github.com/amarghuleaiimsjdh/tradeiq-ai/issues/new — never post personal or financial credentials.
+
+## Short public URL without GitHub username (optional free hosting)
+
+The project includes a [Render static-site Blueprint](render.yaml) for free hosting under a short `*.onrender.com` subdomain; this avoids the GitHub username appearing in the public website address. **The new subdomain is not active until the owner creates the Render service and confirms its assigned URL.** The service is named `tradeiqai`, subject to availability.
+
+[Deploy TradeIQ AI on Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Famarghuleaiimsjdh%2Ftradeiq-ai)
+
+Choose the static-site **Free** option and verify the Render-assigned address. The Blueprint copies only `index.html`, `assets/`, and `data/` into the published directory; it keeps GitHub as the source of truth and automatically redeploys when the `main` branch changes. Keep the old GitHub Pages URL working until the new site has been verified.
