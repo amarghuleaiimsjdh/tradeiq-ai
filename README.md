@@ -1,6 +1,6 @@
-# TradeIQ AI
+# TradeIQ AI Amar & Trilok
 
-**India-first, free educational market research and virtual paper trading. No broker connection.**
+**TradeIQ AI Amar & Trilok** — India-first, free educational market research and virtual paper trading. No broker connection.
 
 Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 
