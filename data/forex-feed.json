@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "status": "not_connected",
+  "generated_at": null,
+  "source": null,
+  "market_data_rights_confirmed": false,
+  "bars_by_pair": {},
+  "notes": "No licensed Forex OHLCV API is connected. TradingView charts and conversion rates are NOT executable five-minute data. No automated BUY/SELL calls are provided."
+}
