@@ -98,7 +98,7 @@ def technical_candidate(symbol, bars, now=None):
     now = clock_ist(now)
     today = now.date().isoformat()
     minute_now = now.hour * 60 + now.minute
-    if now.weekday() > 4 or not (575 <= minute_now <= 630):
+    if now.weekday() > 4 or not (575 <= minute_now < 930):
         return None
     prev = previous_close(bars, today)
     if prev is None:
@@ -107,7 +107,7 @@ def technical_candidate(symbol, bars, now=None):
     opening = [x for x in current if x["minute"] in (555, 560, 565)]
     if len(opening) != 3 or {x["minute"] for x in opening} != {555, 560, 565}:
         return None
-    later = [x for x in current if 570 <= x["minute"] <= 625]
+    later = [x for x in current if 570 <= x["minute"] <= 925]
     if not later:
         return None
     last = later[-1]
@@ -211,7 +211,7 @@ def scan_once(client, symbols, now=None, limit=5):
         except (ValueError, KeyError):
             continue
         age = (checked - (stamp + dt.timedelta(minutes=5))).total_seconds()
-        if checked.weekday() < 5 and checked.date() == stamp.date() and 0 <= age <= 600 and            575 <= checked.hour*60+checked.minute <= 630:
+        if checked.weekday() < 5 and checked.date() == stamp.date() and 0 <= age <= 600 and            575 <= checked.hour*60+checked.minute < 930:
             fresh.append(item)
     result = fresh
     result.sort(key=lambda s: (-s["score"], s["risk_pct"], s["symbol"]))
@@ -243,7 +243,7 @@ def serve(port, max_symbols, do_once=False):
         while True:
             started = time.monotonic()
             now=clock_ist()
-            if now.weekday()<5 and 575 <= now.hour*60+now.minute <= 630:
+            if now.weekday()<5 and 575 <= now.hour*60+now.minute < 930:
                 fresh=scan_once(client,symbols)
             else:
                 fresh=public_status(now)
