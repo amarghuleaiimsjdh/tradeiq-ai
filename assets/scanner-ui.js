@@ -11,7 +11,7 @@ function dailyHistory(){try{const d=JSON.parse(localStorage.getItem('tradeiq-his
 function persist(){try{localStorage.setItem('tradeiq-intraday-v2',JSON.stringify({snapshots,newsBySymbol,marketBias}));return true;}catch{setMessage('Browser storage is unavailable; your scan is temporary.',true);return false;}}
 function load(){try{const d=JSON.parse(localStorage.getItem('tradeiq-intraday-v2')||'{}');if(d&&typeof d==='object'){for(const [sym,v] of Object.entries(d.snapshots||{})){if(S.WATCH.includes(sym)&&v&&typeof v==='object')snapshots[sym]=v;}for(const [sym,v]of Object.entries(d.newsBySymbol||{})){if(S.WATCH.includes(sym)&&['positive','negative','neutral','unchecked'].includes(v))newsBySymbol[sym]=v;}if(['neutral','bullish','bearish'].includes(d.marketBias))marketBias=d.marketBias;}}catch{/* local storage unavailable */}}
 function setMessage(message,error=false){const el=$('scanner-import-message');if(el){el.textContent=message;el.style.color=error?'#ffa1a9':'';}}
-function marketClock(){const t=S.clockIST(),weekend=[0,6].includes(new Date().getDay()),during=t.minute>=570&&t.minute<=630&&!weekend;const session=$('scanner-session-state');session.textContent=during?'● MORNING REVIEW OPEN':'◷ OUTSIDE 09:30–10:30 WINDOW';session.style.color=during?'#83e8be':'#ebc389';$('scanner-session-note').textContent=during?'Use fresh quotes from your own broker feed; no automatic NSE quote extraction.':'Current IST: '+t.hhmm+'. Watchlist shows data checks but cannot mark old data trade-ready.';}
+function marketClock(){const t=S.clockIST(),weekend=[0,6].includes(new Date(t.day+'T12:00:00Z').getUTCDay()),during=t.minute>=570&&t.minute<=630&&!weekend;const session=$('scanner-session-state');session.textContent=during?'● MORNING REVIEW OPEN':'◷ OUTSIDE 09:30–10:30 WINDOW';session.style.color=during?'#83e8be':'#ebc389';$('scanner-session-note').textContent=during?'Use fresh quotes from your own broker feed; no automatic NSE quote extraction.':'Current IST: '+t.hhmm+'. Watchlist shows data checks but cannot mark old data trade-ready.';}
 function renderPick(id,item,side){
  const el=$(id);if(!el)return;if(!item){el.innerHTML='<p class="hint">No confirmed '+side+' breakout yet. Import verified 09:30+ prices to rank candidates.</p>';return;}
  const active=item.ready?'CHECKLIST PASSED':'WATCH ONLY · NOT TRADE-READY';
@@ -41,6 +41,7 @@ function render(){
 }
 function timeMinutes(str){const m=/^(\d{2}):(\d{2})$/.exec(str||'');if(!m)throw Error('Enter a valid IST observation time');const n=Number(m[1])*60+Number(m[2]);if(n<570||n>630||n%5!==0)throw Error('Use 5-minute slots between 09:30 and 10:30 IST');return n;}
 function readCurrentSymbol(){const s=$('scanner-symbol').value;const p=snapshots[s];if(p&&p.source==='MANUAL'){const fields={price:'price',prevclose:'prevClose',orhigh:'orHigh',orlow:'orLow',vwap:'vwap',rvol:'rvol'};for(const [id,k]of Object.entries(fields))$('scanner-'+id).value=p[k];const h=String(Math.floor(p.minute/60)).padStart(2,'0'),m=String(p.minute%60).padStart(2,'0');$('scanner-time').value=h+':'+m;}
+ if(!p||p.source!=='MANUAL'){for(const id of ['price','prevclose','orhigh','orlow','vwap','rvol'])$('scanner-'+id).value='';}
  $('scanner-news-bias').value=newsBySymbol[s]||'unchecked';$('scanner-manual-news').href=newsLink(s);
 }
 function setupManual(){
