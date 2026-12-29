@@ -35,14 +35,14 @@ Each permitted JSON payload needs:
 - previous_closes: actual last completed session closing price by ticker
 - news_checks: optional per-symbol bias (positive/negative/neutral), HTTPS source_url of checked original story, and recent checked_at ISO date
 
-The exact five-minute time fields are minutes from midnight IST: 09:15 -> 555, 09:20 -> 560, 09:25 -> 565, 09:30 -> 570. The opening range uses the 09:15, 09:20 and 09:25 completed candles. A candle STARTING 09:30 is complete at approximately 09:35, so fully candle-confirmed 1:3 setups ordinarily cannot appear exactly at 09:30.
+For NSE the complete regular equity session runs 09:15–15:30 IST on exchange trading days. Signals can be calculated after the opening 15-minute range and the first completed 09:30–09:35 candle, through the afternoon (if prices stay fresh). The exact five-minute time fields are minutes from midnight IST: 09:15 -> 555, 09:20 -> 560, 09:25 -> 565, 09:30 -> 570. The opening range uses the 09:15, 09:20 and 09:25 completed candles. A candle STARTING 09:30 is complete at approximately 09:35, so fully candle-confirmed 1:3 setups ordinarily cannot appear exactly at 09:30.
 
 The scanner rejects malformed OHLC, stale publish timestamps, missing previous close, missing opening range and unverified news. This prevents confidently displayed but unsubstantiated calls. The 0–100 ranking is a rules-based checklist score, not a calibrated win probability or guaranteed profit.
 
 ## Update schedule
 
 - Universe membership: approximately 08:40 IST weekdays, GitHub Actions best effort.
-- Public news: approximately 08:45 and 09:25, then every five minutes 09:30–10:30 weekdays, best effort.
+- Public news: approximately 08:45 and 09:25, then every five minutes 09:30–15:30 weekdays, best effort.
 - Browser re-checks published data/news every five minutes while the website is open.
 - Market prices will NOT change from those scheduled checks until a permitted live data source actually publishes new verified five-minute candles.
 
