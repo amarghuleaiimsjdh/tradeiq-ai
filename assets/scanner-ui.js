@@ -1,0 +1,94 @@
+/* TradeIQ AI morning scanner - personal research, no order execution. */
+(()=>{'use strict';
+const S=window.TradeIQScanner;if(!S)return;
+const $=id=>document.getElementById(id);
+const NAMES={RELIANCE:'Reliance Industries',TCS:'Tata Consultancy Services',HDFCBANK:'HDFC Bank',ICICIBANK:'ICICI Bank',INFY:'Infosys',SBIN:'State Bank of India',BHARTIARTL:'Bharti Airtel',ITC:'ITC',LT:'Larsen & Toubro',AXISBANK:'Axis Bank',WIPRO:'Wipro',MARUTI:'Maruti Suzuki'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cash=n=>Number.isFinite(Number(n))?'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+let snapshots={},newsBySymbol={},marketBias='neutral',newsData=null;
+function newsLink(symbol){return 'https://news.google.com/search?q='+encodeURIComponent(NAMES[symbol]+' NSE shares news when:1d');}
+function dailyHistory(){try{const d=JSON.parse(localStorage.getItem('tradeiq-history-v1')||'{}');return d&&typeof d==='object'?d:{};}catch{return {};}}
+function persist(){try{localStorage.setItem('tradeiq-intraday-v2',JSON.stringify({snapshots,newsBySymbol,marketBias}));return true;}catch{setMessage('Browser storage is unavailable; your scan is temporary.',true);return false;}}
+function load(){try{const d=JSON.parse(localStorage.getItem('tradeiq-intraday-v2')||'{}');if(d&&typeof d==='object'){for(const [sym,v] of Object.entries(d.snapshots||{})){if(S.WATCH.includes(sym)&&v&&typeof v==='object')snapshots[sym]=v;}for(const [sym,v]of Object.entries(d.newsBySymbol||{})){if(S.WATCH.includes(sym)&&['positive','negative','neutral','unchecked'].includes(v))newsBySymbol[sym]=v;}if(['neutral','bullish','bearish'].includes(d.marketBias))marketBias=d.marketBias;}}catch{/* local storage unavailable */}}
+function setMessage(message,error=false){const el=$('scanner-import-message');if(el){el.textContent=message;el.style.color=error?'#ffa1a9':'';}}
+function marketClock(){const t=S.clockIST(),weekend=[0,6].includes(new Date().getDay()),during=t.minute>=570&&t.minute<=630&&!weekend;const session=$('scanner-session-state');session.textContent=during?'● MORNING REVIEW OPEN':'◷ OUTSIDE 09:30–10:30 WINDOW';session.style.color=during?'#83e8be':'#ebc389';$('scanner-session-note').textContent=during?'Use fresh quotes from your own broker feed; no automatic NSE quote extraction.':'Current IST: '+t.hhmm+'. Watchlist shows data checks but cannot mark old data trade-ready.';}
+function renderPick(id,item,side){
+ const el=$(id);if(!el)return;if(!item){el.innerHTML='<p class="hint">No confirmed '+side+' breakout yet. Import verified 09:30+ prices to rank candidates.</p>';return;}
+ const active=item.ready?'CHECKLIST PASSED':'WATCH ONLY · NOT TRADE-READY';
+ const values=item.entry?'<div class="scanner-rr"><span>ENTRY '+cash(item.entry)+'</span><span>STOP '+cash(item.stop)+'</span><span>1:3 TARGET '+cash(item.target)+'</span></div>':'';
+ el.innerHTML='<h3>'+esc(item.symbol)+' <span class="scanner-score">'+esc(item.score)+'/100</span></h3><p><b>'+esc(active)+'</b> · '+esc(item.source||'Manual input')+'</p>'+values+'<p>'+esc(item.reason||'')+'</p><a class="text-link" href="'+newsLink(item.symbol)+'" target="_blank" rel="noopener noreferrer">Verify '+esc(item.symbol)+' headlines ↗</a>';
+}
+function render(){
+ marketClock();
+ const hist=dailyHistory(),now=new Date(),ranked=S.rank(snapshots,{now,marketBias,newsBySymbol,dailyBySymbol:hist});
+ const buy=ranked.find(x=>x.side==='BUY'&&x.ready)||ranked.find(x=>x.side==='BUY');
+ const short=ranked.find(x=>x.side==='SHORT'&&x.ready)||ranked.find(x=>x.side==='SHORT');
+ renderPick('scanner-top-buy',buy,'BUY');renderPick('scanner-top-short',short,'SHORT');
+ const good=ranked.filter(x=>x.ready).length;
+ $('scanner-price-state').textContent=ranked.length?good+' checklist-passed · '+ranked.length+' studied':'No validated NSE session snapshots';
+ $('scanner-last-updated').textContent=ranked.length?'No automated quote feed. Inputs must be no more than 15 minutes old.':'Add broker snapshots or authorized 5-minute CSV to rank.';
+ if(!ranked.length){$('scanner-results').innerHTML='<tr><td colspan="8">No verified session price data. Import your own 5-minute OHLCV CSV or complete the quick snapshot form.</td></tr>';return;}
+ $('scanner-results').innerHTML=ranked.map((x,index)=>{
+  const sign=x.side==='BUY'?'buy':x.side==='SHORT'?'short':'wait';
+  const status=x.side==='WAIT'?'WAIT':x.ready?'CHECKLIST PASSED':'WATCH ONLY';
+  return '<tr><td><strong>#'+(index+1)+' '+esc(x.symbol)+'</strong><small class="muted"> '+esc(NAMES[x.symbol]||'')+'</small></td>'+
+  '<td><span class="scanner-side '+sign+'">'+esc(x.side)+'</span></td>'+
+  '<td class="scanner-scorepill">'+esc(x.score)+'/100</td>'+
+  '<td class="scanner-number">'+cash(x.entry)+'</td><td class="scanner-number">'+cash(x.stop)+'</td><td class="scanner-number">'+cash(x.target)+'</td>'+
+  '<td class="scanner-why"><b>'+esc(status)+'</b> · '+esc(x.reason||'')+'<br><small>'+esc(x.source||'')+'</small></td>'+
+  '<td><a class="text-link" target="_blank" rel="noopener noreferrer" href="'+newsLink(x.symbol)+'">Headlines ↗</a></td></tr>';
+ }).join('');
+}
+function timeMinutes(str){const m=/^(\d{2}):(\d{2})$/.exec(str||'');if(!m)throw Error('Enter a valid IST observation time');const n=Number(m[1])*60+Number(m[2]);if(n<570||n>630||n%5!==0)throw Error('Use 5-minute slots between 09:30 and 10:30 IST');return n;}
+function readCurrentSymbol(){const s=$('scanner-symbol').value;const p=snapshots[s];if(p&&p.source==='MANUAL'){const fields={price:'price',prevclose:'prevClose',orhigh:'orHigh',orlow:'orLow',vwap:'vwap',rvol:'rvol'};for(const [id,k]of Object.entries(fields))$('scanner-'+id).value=p[k];const h=String(Math.floor(p.minute/60)).padStart(2,'0'),m=String(p.minute%60).padStart(2,'0');$('scanner-time').value=h+':'+m;}
+ $('scanner-news-bias').value=newsBySymbol[s]||'unchecked';$('scanner-manual-news').href=newsLink(s);
+}
+function setupManual(){
+ $('scanner-symbol').innerHTML=S.WATCH.map(s=>'<option value="'+s+'">'+s+' · '+esc(NAMES[s])+'</option>').join('');
+ $('scanner-market-bias').value=marketBias;
+ const clock=S.clockIST();$('scanner-time').value=(clock.minute<570?'09:30':clock.minute>630?'10:30':String(Math.floor(clock.minute/60)).padStart(2,'0')+':'+String(Math.floor(clock.minute%60-Math.floor(clock.minute%5))).padStart(2,'0'));
+ $('scanner-symbol').addEventListener('change',readCurrentSymbol);readCurrentSymbol();
+ $('scanner-market-bias').addEventListener('change',e=>{marketBias=e.target.value;persist();render();});
+ $('scanner-manual-form').addEventListener('submit',e=>{e.preventDefault();try{
+   const symbol=$('scanner-symbol').value,clock=S.clockIST(),p={symbol,day:clock.day,minute:timeMinutes($('scanner-time').value),source:'MANUAL',price:Number($('scanner-price').value),prevClose:Number($('scanner-prevclose').value),orHigh:Number($('scanner-orhigh').value),orLow:Number($('scanner-orlow').value),vwap:Number($('scanner-vwap').value),rvol:Number($('scanner-rvol').value)};
+   // Validate the entire observed snapshot before replacing the last value.
+   S.analyse(p,{now:new Date(),newsBias:$('scanner-news-bias').value,marketBias,daily:dailyHistory()[symbol]});
+   snapshots[symbol]=p;newsBySymbol[symbol]=$('scanner-news-bias').value;persist();render();setMessage(symbol+' snapshot assessed from your manual input. Compare entry/stop with your live broker chart.');
+ }catch(error){setMessage(error.message,true);}});
+ $('scanner-csv').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{
+   if(file.size>1500000)throw Error('CSV exceeds 1.5 MB');
+   const grouped=S.parseSessionCSV(await file.text());const hist=dailyHistory(),added=[];
+   for(const [symbol,bars]of Object.entries(grouped)){const item=S.fromBars(symbol,bars,hist[symbol]);if(item){
+    const fallback=snapshots[symbol]?.prevClose;if(!Number.isFinite(item.prevClose)&&Number.isFinite(Number(fallback)))item.prevClose=Number(fallback);
+    if(Number.isFinite(item.prevClose)){snapshots[symbol]=item;added.push(symbol);}
+   }}
+   if(!added.length)throw Error('Need 09:15, 09:20, 09:25 and 09:30+ five-minute bars plus previous close. Include PrevClose or import daily history in Stock research.');
+   persist();render();setMessage('Imported '+added.length+' NSE symbols with observed session bars: '+added.join(', ')+'. Validate source freshness.');
+ }catch(error){setMessage('CSV not imported: '+error.message,true);}finally{e.target.value='';}});
+ $('scanner-template').addEventListener('click',()=>{const text='Symbol,Datetime,Open,High,Low,Close,Volume,PrevClose\n';const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tradeiq-intraday-5min-blank-template.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ $('scanner-clear').addEventListener('click',()=>{if(!confirm('Clear all stored intraday snapshots and news checks in this browser?'))return;snapshots={};newsBySymbol={};persist();readCurrentSymbol();render();setMessage('Your locally stored morning snapshots have been cleared.');});
+ $('scanner-refresh').addEventListener('click',()=>{render();refreshNews();setMessage('Rechecked prices already entered. This does not fetch live NSE quotes.');});
+}
+async function refreshNews(){
+ let response;try{const r=await fetch('data/news.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('News not available');response=await r.json();}catch{response=null;}
+ newsData=response;renderNews();
+}
+function renderNews(){
+ const el=$('scanner-news-feed'),time=$('scanner-news-time');
+ const data=newsData||{},ts=data.generated_at?new Date(data.generated_at):null;
+ const age=ts&&Number.isFinite(ts.getTime())?Date.now()-ts.getTime():Infinity;
+ time.textContent=age<86400000?'Checked '+ts.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST':'NEWS UNAVAILABLE / STALE';
+ const list=[];
+ if(data.items_by_symbol&&typeof data.items_by_symbol==='object'){
+  for(const symbol of S.WATCH){for(const item of (Array.isArray(data.items_by_symbol[symbol])?data.items_by_symbol[symbol].slice(0,2):[])){
+   if(!item||typeof item.url!=='string'||!item.url.startsWith('https://news.google.com/'))continue;
+   const pub=Date.parse(item.published_at||''),recent=Number.isFinite(pub)&&Date.now()-pub<36*3600000&&pub<Date.now()+600000;
+   if(!recent)continue;list.push({symbol,...item});}}
+ }
+ list.sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
+ if(!list.length){el.innerHTML='<p class="hint">No fresh attributed headlines are available from the automated feed. Browse the source directly; do not assume there is no news.</p><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://news.google.com/search?q=Indian%20NSE%20stocks">Open Google News ↗</a>';return;}
+ el.innerHTML=list.slice(0,8).map(a=>'<div class="scanner-news-item"><a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'"><span class="news-sym">'+esc(a.symbol)+'</span>'+esc(a.headline||'Read publisher article')+' ↗</a><small>'+esc(a.publisher||'Publisher')+' · '+esc(new Date(a.published_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))+' IST</small></div>').join('');
+}
+function init(){if(!$('scanner-results'))return;load();setupManual();render();refreshNews();window.addEventListener('focus',render);setInterval(render,60000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
