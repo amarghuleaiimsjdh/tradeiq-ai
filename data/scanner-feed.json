@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "generated_at": null,
+  "status": "not_connected",
+  "source": null,
+  "market_data_rights_confirmed": false,
+  "headline_verification_source": null,
+  "bars_by_symbol": {},
+  "previous_closes": {},
+  "news_checks": {},
+  "notes": "A broker/exchange-authorized feed must publish current 5-minute OHLCV data here. No live market-data provider or broker account has been connected. Website will never invent prices or signals."
+}
