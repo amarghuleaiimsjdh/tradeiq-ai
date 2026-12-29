@@ -112,6 +112,29 @@ async function refreshApprovedFeed(){
  if(status)status.textContent=automaticFeed.status==='connected'?'AUTHORIZED FEED · CHECK TIMESTAMP':'NO LICENSED 5-MIN FEED';
  render();
 }
+function renderMorningSix(ranked){
+ const engine=window.TradeIQMorningSix,table=$('scanner-six-results');
+ if(!engine||!table)return;
+ const result=engine.build({universe:S.WATCH,news:newsData,ranked,now:new Date(),count:6});
+ const summary=$('scanner-six-summary'),source=$('scanner-six-source'),time=$('scanner-six-timestamp');
+ const date=S.clockIST();
+ summary.textContent=result.items.length+' NSE stocks prioritised for '+date.day+' · '+result.qualified_count+' verified technical setups · '+result.headline_candidates+' news-watch candidates';
+ source.textContent=result.news_fresh?'Headlines recently collected; verify the original publisher. Opening-range data is separate from news.':'Current published news unavailable/stale; base research watchlist shown. Do not read as profit prediction.';
+ time.textContent=result.news_fresh?'NEWS REFRESH '+new Date(result.news_generated_at).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST':'NO CURRENT NEWS CHECK';
+ table.innerHTML=result.items.map((x,i)=>{
+  const isReady=!!x.scan,st=x.status;
+  const first=x.headlines[0],headCount=x.headlineCount;
+  const rationale=isReady?'Fresh chart+news checklist · '+x.score+'/100 research score':headCount?(headCount+' relevant recent headline'+(headCount===1?'':'s')+' · verify direction'):'Liquid benchmark research watch · no verified catalyst';
+  const side=isReady?'<span class="scanner-side '+(x.side==='BUY'?'buy':'short')+'">'+esc(x.side)+'</span>':'<span class="scanner-side wait">WAIT</span>';
+  const article=first&&typeof first.url==='string'&&first.url.startsWith('https://news.google.com/')?first.url:newsLink(x.symbol);
+  const note=first?'<small class="scanner-six-headline">'+esc(first.headline)+'</small>':'<small class="muted">No attributed recent story</small>';
+  return '<tr><td><strong>'+(i+1)+'</strong></td><td><strong>'+esc(x.symbol)+'</strong><small class="muted"> '+esc(nameOf(x.symbol))+'</small></td><td class="scanner-why">'+esc(rationale)+note+'</td>'+
+  '<td><span class="scanner-six-status '+(isReady?'confirmed':'unconfirmed')+'">'+esc(isReady?'DATA VERIFIED':'QUOTE NOT CONNECTED')+'</span></td>'+
+  '<td>'+side+'</td><td class="scanner-number">'+(isReady?cash(x.entry):'—')+'</td><td class="scanner-number">'+(isReady?cash(x.stop):'—')+'</td><td class="scanner-number">'+(isReady?cash(x.target):'—')+'</td>'+
+  '<td><a href="'+esc(article)+'" target="_blank" rel="noopener noreferrer" class="text-link">Read source ↗</a></td></tr>';
+ }).join('');
+}
+
 function renderTopFive(ranked){
  const privateSignals=verifiedGrowwTechnical(localGrowwSession);
  if(privateSignals.length){
@@ -232,6 +255,7 @@ function render(){
  marketClock();
  const hist=dailyHistory(),now=new Date(),ranked=S.rank(snapshots,{now,marketBias,newsBySymbol,dailyBySymbol:hist});
  watchlistRows(ranked);
+ renderMorningSix(ranked);
  renderTopFive(ranked);
  updateUniverseStatus();
  const buy=ranked.find(x=>x.side==='BUY'&&x.ready)||ranked.find(x=>x.side==='BUY');
@@ -291,7 +315,7 @@ function setupManual(){
 }
 async function refreshNews(){
  let response;try{const r=await fetch('data/news.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('News not available');response=await r.json();}catch{response=null;}
- newsData=response;renderNews();
+ newsData=response;renderNews();render();
 }
 function renderNews(){
  const el=$('scanner-news-feed'),time=$('scanner-news-time');
@@ -309,6 +333,6 @@ function renderNews(){
  if(!list.length){el.innerHTML='<p class="hint">No fresh attributed headlines are available from the automated feed. Browse the source directly; do not assume there is no news.</p><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://news.google.com/search?q=Indian%20NSE%20stocks">Open Google News ↗</a>';return;}
  el.innerHTML=list.slice(0,8).map(a=>'<div class="scanner-news-item"><a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'"><span class="news-sym">'+esc(a.symbol)+'</span>'+esc(a.headline||'Read publisher article')+' ↗</a><small>'+esc(a.publisher||'Publisher')+' · '+esc(new Date(a.published_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))+' IST</small></div>').join('');
 }
-function init(){if(!$('scanner-results'))return;load();setupManual();$('scanner-groww-check').addEventListener('click',refreshGrowwBridge);$('scanner-index-filter').addEventListener('change',e=>{indexMode=e.target.value;render();});$('scanner-index-search').addEventListener('input',e=>{indexSearch=e.target.value;render();});embedNseQuotes();render();fiveMinuteRefresh();window.addEventListener('focus',()=>{render();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();});setInterval(render,60000);setInterval(()=>{renderRefreshClock();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();},1000);}
+function init(){if(!$('scanner-results'))return;load();setupManual();if($('scanner-six-refresh'))$('scanner-six-refresh').addEventListener('click',fiveMinuteRefresh);$('scanner-groww-check').addEventListener('click',refreshGrowwBridge);$('scanner-index-filter').addEventListener('change',e=>{indexMode=e.target.value;render();});$('scanner-index-search').addEventListener('input',e=>{indexSearch=e.target.value;render();});embedNseQuotes();render();fiveMinuteRefresh();window.addEventListener('focus',()=>{render();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();});setInterval(render,60000);setInterval(()=>{renderRefreshClock();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();},1000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
