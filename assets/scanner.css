@@ -62,3 +62,21 @@
 .scanner-index-meta strong{font-size:.83rem;color:#deeffc}
 .scanner-index-meta small{font-size:.73rem;color:#91adc5;line-height:1.4}
 @media(max-width:670px){.scanner-five-summary{align-items:flex-start;flex-direction:column}.scanner-index-controls .control{flex-basis:100%}.scanner-index-meta{flex-basis:100%}}
+
+/* Top six NSE morning watchlist distinguishes news interest from actual price-confirmed setups. */
+.scanner-six-desk{border-top:3px solid #66c7f2;margin:20px 0 22px}
+.scanner-six-desk .panel-title h2{font-size:clamp(1.12rem,2vw,1.5rem);letter-spacing:-.015em}
+.scanner-six-desk .panel-title p{line-height:1.5}
+.scanner-six-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 15px;margin:13px 0 16px;border:1px solid #2e495d;background:#10283a;border-radius:10px}
+.scanner-six-bar>div{display:flex;flex-direction:column;gap:5px}
+.scanner-six-bar strong{font-size:.86rem;color:#d4e9f7}
+.scanner-six-bar small{font-size:.75rem;color:#9bb6c7;line-height:1.4}
+.scanner-six-table{font-size:.76rem}
+.scanner-six-table th{white-space:nowrap}
+.scanner-six-table td{vertical-align:top;line-height:1.42}
+.scanner-six-table .scanner-why{min-width:205px;max-width:330px}
+.scanner-six-headline{display:block;margin-top:5px;color:#8fa8bf;font-size:.72rem;line-height:1.4}
+.scanner-six-status{display:inline-block;border-radius:7px;padding:5px 7px;font-weight:720;font-size:.67rem;white-space:nowrap}
+.scanner-six-status.confirmed{border:1px solid #3a856e;background:#134338;color:#93f8c8}
+.scanner-six-status.unconfirmed{border:1px solid #554a3c;background:#352e25;color:#f3c58c}
+@media(max-width:650px){.scanner-six-bar{flex-direction:column;align-items:stretch}.scanner-six-bar .outline-button{width:100%}}
