@@ -9,6 +9,8 @@ on:
       - "tests/test_news.py"
       - "tests/test_scanner.cjs"
       - "tests/test_intraday_visibility.cjs"
+      - "scripts/groww_private_bridge.py"
+      - "tests/test_groww_bridge.py"
       - "assets/scanner-core.js"
       - "assets/longterm-core.js"
       - "assets/markets-core.js"
