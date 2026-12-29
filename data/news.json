@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "generated_at": null,
+  "data_type": "public_news_headline_links_only",
+  "source": "Google News RSS / linked publishers",
+  "status": "unavailable",
+  "note": "News lookup has not yet completed. Use independent linked headlines and verify the full story.",
+  "items_by_symbol": {},
+  "fetch_warnings": []
+}
