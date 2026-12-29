@@ -45,3 +45,20 @@
 @media(max-width:1250px){.scanner-symbol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:790px){.scanner-symbol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:470px){.scanner-symbol-grid{grid-template-columns:1fr}.scanner-symbol-card{gap:5px}.scanner-symbol-card p{min-height:0}.scanner-tv-quotes{height:440px;min-height:440px}}
+
+/* Extended NSE indexes and the 09:30 Top-5 decision desk */
+.scanner-five-desk{margin-bottom:20px;border-top:3px solid #5cb7ff}
+.scanner-five-desk .panel-title{gap:10px}
+.scanner-five-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #29475d;background:#12283d;border-radius:10px;padding:13px 15px;margin:12px 0 16px;flex-wrap:wrap}
+.scanner-five-summary strong{font-weight:750;color:#d9f2ff;font-size:.87rem}
+.scanner-five-summary small{font-size:.74rem;max-width:420px;color:#a2bdd0;line-height:1.5}
+.scanner-five-table th{white-space:nowrap}
+.scanner-five-table td{white-space:nowrap}
+.scanner-five-table td:last-child{white-space:normal;font-size:.74rem;min-width:150px}
+.scanner-index-controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+.scanner-index-controls .control{min-width:190px;flex:1}
+.scanner-index-controls select,.scanner-index-controls input{width:100%}
+.scanner-index-meta{flex:1;display:flex;flex-direction:column;gap:5px;min-width:220px;padding-bottom:5px}
+.scanner-index-meta strong{font-size:.83rem;color:#deeffc}
+.scanner-index-meta small{font-size:.73rem;color:#91adc5;line-height:1.4}
+@media(max-width:670px){.scanner-five-summary{align-items:flex-start;flex-direction:column}.scanner-index-controls .control{flex-basis:100%}.scanner-index-meta{flex-basis:100%}}
