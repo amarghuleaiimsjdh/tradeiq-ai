@@ -22,6 +22,7 @@ GROUPS = {
     "BANKNIFTY": "ind_niftybanklist.csv",
     "NEXT50": "ind_niftynext50list.csv",
     "MIDCAP50": "ind_niftymidcap50list.csv",
+    "NIFTY500": "ind_nifty500list.csv",
 }
 BASES = (
     "https://www.niftyindices.com/IndexConstituent/",
@@ -50,7 +51,7 @@ def parse_index_csv(content):
         if symbol in out:
             raise ValueError("Duplicate constituent " + symbol)
         out[symbol] = name
-    if not 10 <= len(out) <= 250:
+    if not 10 <= len(out) <= 600:
         raise ValueError("Unexpected number of index constituents: " + str(len(out)))
     return out
 
