@@ -5,7 +5,7 @@ const SYMBOLS=['RELIANCE','TCS','HDFCBANK','ICICIBANK','INFY','SBIN','BHARTIARTL
 const CALENDAR_DAYS_MAX=14, FUNDAMENTALS_DAYS_MAX=210;
 function mean(values){return values.reduce((a,v)=>a+v,0)/values.length;}
 function daysBetween(day,now){const date=new Date(day+'T00:00:00Z');if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(date.valueOf())||date.toISOString().slice(0,10)!==day)return Infinity;return Math.floor((Date.parse(now+'T00:00:00Z')-date.valueOf())/86400000);}
-function currentIST(now=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(now).replace(/(\d{2})\/(\d{2})\/(\d{4})/,'$3-$1-$2');}
+function currentIST(now=new Date()){const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);const d=Object.fromEntries(p.map(x=>[x.type,x.value]));return d.year+'-'+d.month+'-'+d.day;}
 function evaluate(symbol,raw,fund,options={}){
  if(!SYMBOLS.includes(symbol))throw Error('Unknown NSE watchlist stock');
  const date=options.today||currentIST(options.now||new Date());
