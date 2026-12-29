@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a111e">
-  <meta name="description" content="TradeIQ AI Amar &amp; Trilok — India-first market education, risk calculators and a free virtual paper trading journal. No real trades.">
-  <title>TradeIQ AI Amar &amp; Trilok — Research smarter. Practice safely.</title>
+  <meta name="description" content="TradeIQ AI Amar &amp; Trilok — India-first 09:30–10:30 IST intraday long and short watchlist, 1:3 risk reward planner, news monitoring and free paper trading. No real orders.">
+  <title>TradeIQ AI Amar &amp; Trilok — Intraday watchlist, long & short analysis</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/scanner.css">
 </head>
 <body>
   <div class="app-layout">
@@ -18,7 +19,8 @@
       </a>
       <div class="nav-label">WORKSPACE</div>
       <nav id="side-nav">
-        <a href="#dashboard" data-route="dashboard" class="nav-link active"><span>◫</span> Overview</a>
+        <a href="#scanner" data-route="scanner" class="nav-link active"><span>◉</span> Morning intraday scanner</a>
+        <a href="#dashboard" data-route="dashboard" class="nav-link"><span>◫</span> Overview</a>
         <a href="#research" data-route="research" class="nav-link"><span>⌁</span> Stock research</a>
         <a href="#calculator" data-route="calculator" class="nav-link"><span>⊞</span> Risk calculator</a>
         <a href="#paper" data-route="paper" class="nav-link"><span>⇄</span> Paper trading</a>
@@ -43,7 +45,57 @@
       <main class="main-content">
         <div id="alert-area" role="status" aria-live="polite"></div>
 
-        <section class="page active" data-page="dashboard" aria-labelledby="dashboard-title">
+        
+        <section class="page active" data-page="scanner" aria-labelledby="scanner-title">
+          <div class="scanner-hero">
+            <div><p class="eyebrow">TRADEIQ AI · NSE MORNING DESK · 09:30–10:30 IST</p><h1 id="scanner-title">Today's <span class="accent">intraday watchlist.</span></h1><p class="subheading">Find the strongest confirmed BUY and SHORT setups. Opening range + VWAP + price history + news check, with a disciplined 1:3 risk/reward plan.</p></div>
+            <div class="scanner-session"><strong id="scanner-session-state">Checking IST session…</strong><small id="scanner-session-note">Signals require verified current-session input.</small></div>
+          </div>
+          <div class="notice scanner-notice"><span class="notice-icon">⚑</span><span><b>No auto-buy calls or invented market prices.</b> Prices come only from your own manually entered or legally obtained intraday CSV data. News headline links refresh on a best-effort GitHub schedule, not real time. A high setup score is <b>not</b> a win probability; 1:3 is a price-distance calculation, not an assured outcome.</span></div>
+          <div class="scanner-picks">
+            <article class="panel scanner-pick buy"><div class="panel-title"><div><p class="eyebrow">LONG / BUY CANDIDATE</p><h2>Highest-ranked BUY</h2></div><span class="scanner-side buy">BUY</span></div><div id="scanner-top-buy" class="scanner-pick-body"><p class="muted">Awaiting verified session prices.</p></div></article>
+            <article class="panel scanner-pick short"><div class="panel-title"><div><p class="eyebrow">BEARISH / SHORT CANDIDATE</p><h2>Highest-ranked SHORT</h2></div><span class="scanner-side short">SHORT</span></div><div id="scanner-top-short" class="scanner-pick-body"><p class="muted">Awaiting verified session prices.</p></div></article>
+          </div>
+          <div class="scanner-subrow">
+            <div class="control"><label for="scanner-market-bias">NIFTY / MARKET DIRECTION (YOUR CHECK)</label><select id="scanner-market-bias"><option value="neutral">Not confirmed / mixed</option><option value="bullish">Bullish</option><option value="bearish">Bearish</option></select></div>
+            <div class="scanner-data-fresh"><strong id="scanner-price-state">No current NSE inputs</strong><span id="scanner-last-updated">Session freshness checked in IST</span></div>
+            <button id="scanner-refresh" class="outline-button compact-button" type="button">Refresh dashboard ↻</button>
+          </div>
+          <article class="panel scanner-ranking"><div class="panel-title"><div><h2>Priority ranking · both directions</h2><p>Eligibility: opening-range break, VWAP, previous close, volume, checked news and max 1.5% stop distance. Watch only until all checks pass.</p></div><span class="tiny-tag">0–100 setup points, not odds</span></div>
+            <div class="watchlist-wrap"><table class="watchlist-table scanner-table"><thead><tr><th>RANK / NSE STOCK</th><th>SIDE</th><th>SCORE</th><th>ENTRY</th><th>STOP LOSS</th><th>1:3 TARGET</th><th>STATUS / REASON</th><th>NEWS</th></tr></thead><tbody id="scanner-results"><tr><td colspan="8">No verified 09:30+ session prices yet. Import 5-minute bars or manually confirm a snapshot below.</td></tr></tbody></table></div>
+          </article>
+          <div class="two-column scanner-tools">
+            <article class="panel"><div class="panel-title"><div><h2>Quick market snapshot</h2><p>Read your broker chart and enter the observed prices — nothing is auto-filled from a demo.</p></div><span class="tiny-tag">MANUAL · LOCAL</span></div>
+              <form id="scanner-manual-form" class="scanner-form">
+                <div class="control"><label for="scanner-symbol">NSE STOCK</label><select id="scanner-symbol"></select></div>
+                <div class="control"><label for="scanner-time">Observed time (IST)</label><input id="scanner-time" type="time" min="09:30" max="10:30" step="300" required></div>
+                <div class="control"><label for="scanner-price">Current price (₹)</label><input id="scanner-price" type="number" min=".01" step="any" placeholder="Observed market price" required></div>
+                <div class="control"><label for="scanner-prevclose">Previous close (₹)</label><input id="scanner-prevclose" type="number" min=".01" step="any" placeholder="Yesterday's close" required></div>
+                <div class="control"><label for="scanner-orhigh">09:15–09:30 high (₹)</label><input id="scanner-orhigh" type="number" min=".01" step="any" placeholder="Opening range high" required></div>
+                <div class="control"><label for="scanner-orlow">09:15–09:30 low (₹)</label><input id="scanner-orlow" type="number" min=".01" step="any" placeholder="Opening range low" required></div>
+                <div class="control"><label for="scanner-vwap">VWAP (₹)</label><input id="scanner-vwap" type="number" min=".01" step="any" placeholder="Broker chart VWAP" required></div>
+                <div class="control"><label for="scanner-rvol">Volume ratio (x)</label><input id="scanner-rvol" type="number" min="0" step=".01" placeholder="Observed vs reference" required></div>
+                <div class="control span-all"><label for="scanner-news-bias">NEWS CHECK · READ VERIFIED SOURCE FIRST</label><select id="scanner-news-bias"><option value="unchecked">Not checked (not trade-ready)</option><option value="positive">Verified positive catalyst</option><option value="negative">Verified negative catalyst</option><option value="neutral">Verified neutral / no material catalyst</option></select><a id="scanner-manual-news" target="_blank" rel="noopener noreferrer" class="text-link" href="https://news.google.com/">Check stock news ↗</a></div>
+                <button type="submit" class="primary-button scanner-save">Analyze this stock →</button>
+              </form><p class="hint">Volume ratio is user-provided; compare with equivalent reference periods. Daily SMA trend is added only if you imported historical CSV under Stock research. Snapshots are stored locally in this browser. This is not an order ticket.</p>
+            </article>
+            <div class="scanner-right">
+              <article class="panel"><div class="panel-title"><div><h2>Import intraday bars</h2><p>Optional bulk NSE scan from your own permitted 5-minute data</p></div></div>
+                <div class="control"><label for="scanner-csv">UPLOAD OHLCV CSV</label><input id="scanner-csv" type="file" accept=".csv,text/csv"></div>
+                <p class="hint">Columns: Symbol,Datetime,Open,High,Low,Close,Volume. IST times: 09:15, 09:20, 09:25, 09:30 onwards. One or many of the 12 watchlist stocks. Import previous daily closes in Stock research, or include PrevClose as a column.</p>
+                <div class="scanner-button-row"><button type="button" class="outline-button compact-button" id="scanner-template">Download blank CSV template</button><button type="button" class="outline-button compact-button" id="scanner-clear">Clear today's snapshots</button></div>
+                <p id="scanner-import-message" class="hint" aria-live="polite">No intraday feed configured. CSV stays in your browser; it is never uploaded.</p>
+              </article>
+              <article class="panel"><div class="panel-title"><div><h2>Latest company news</h2><p>Linked, attributed headlines — sentiment needs your own verification.</p></div><span class="tiny-tag" id="scanner-news-time">Checking news…</span></div>
+                <div id="scanner-news-feed" class="scanner-news-feed"><p class="hint">Loading public publisher links.</p></div>
+                <p class="source-footnote">Headline visibility is not a bullish/bearish signal. Always read the full article and check its publication time. <a href="https://news.google.com/search?q=NSE%20Indian%20stocks" target="_blank" rel="noopener noreferrer">Browse market news ↗</a></p>
+              </article>
+            </div>
+          </div>
+          <article class="panel scanner-checks"><div class="panel-title"><div><h2>Before any trade at 09:30–10:30</h2><p>Opening 15-minute range is 09:15–09:30; the breakout must be confirmed by your own current market data.</p></div></div><div class="scanner-check-grid"><span>✓ Check NIFTY / sector direction</span><span>✓ Check fresh prices &amp; actual volume</span><span>✓ Read original company news</span><span>✓ Confirm price vs VWAP / opening range</span><span>✓ Know stop, slippage &amp; maximum loss</span><span>✓ Skip if the 1:3 objective is unrealistic</span></div><p class="hint">Short selling equities is subject to exchange and broker rules; this site places no real orders and cannot guarantee borrow, execution, exit or profits. Consult a registered professional for personalized advice.</p></article>
+        </section>
+
+        <section class="page" data-page="dashboard" aria-labelledby="dashboard-title">
           <div class="page-header"><div><p class="eyebrow">YOUR MARKET WORKSPACE</p><h1 id="dashboard-title">Good decisions start <span class="accent">with better research.</span></h1><p class="subheading">Indian market education, data-aware analysis and virtual practice — in one place.</p></div><a href="#report" class="primary-button">Read morning brief <span>↗</span></a></div>
           <div class="notice"><span class="notice-icon">ⓘ</span><span><b>Research sandbox, not live trading.</b> Third-party market widgets may be delayed. Indicators only appear when validated historical data is supplied. No guaranteed outcomes.</span></div>
           <div class="metric-grid">
@@ -95,6 +147,8 @@
   <div id="mobile-backdrop" class="mobile-backdrop" hidden></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="assets/calc.js"></script>
+  <script src="assets/scanner-core.js"></script>
   <script src="assets/app.js" defer></script>
+  <script src="assets/scanner-ui.js" defer></script>
 </body>
 </html>
