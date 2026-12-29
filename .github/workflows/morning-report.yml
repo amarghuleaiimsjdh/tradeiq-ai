@@ -17,11 +17,12 @@ on:
       - ".github/workflows/morning-report.yml"
   workflow_dispatch:
   schedule:
-    # 03:15 UTC = 08:45 India Standard Time (UTC+05:30), Mon-Fri.
-    # GitHub Actions schedule is best effort: can be delayed or skipped.
+    # 08:45 IST morning preparation; 09:25 IST pre-open-window news.
     - cron: '15,55 3 * * 1-5'
-    # 09:40, 09:55, 10:10, 10:25 IST on weekdays (UTC 04:10–04:55).
-    - cron: '10,25,40,55 4 * * 1-5'
+    # Five-minute news refresh schedule: 09:30–10:25 IST.
+    - cron: '*/5 4 * * 1-5'
+    # Final 10:30 IST refresh. Times are UTC; GitHub scheduling is best effort.
+    - cron: '0 5 * * 1-5'
 permissions:
   contents: read
 concurrency:
