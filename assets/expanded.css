@@ -20,3 +20,11 @@
 .scanner-day-focus .scanner-day-kpis b{color:#84edc1}
 @media(max-width:850px){.lt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.lt-stats{grid-template-columns:1fr 1fr;gap:7px}.lt-stats>span{padding:9px;font-size:.63rem}.lt-stats strong{font-size:.88rem}.lt-lower{gap:12px}}
+
+/* Independently timed weekday Forex research desk, separate from NSE hours */
+.fx-scanner-desk{border-top:3px solid #4da7fa;margin:0 0 21px}
+.fx-scanner-desk .scanner-five-summary{margin-top:12px}
+.fx-scanner-desk .scanner-index-controls{margin-top:18px}
+.fx-scanner-desk .scanner-five-table .scanner-why{min-width:220px;white-space:normal;line-height:1.5}
+.fx-scanner-desk .scanner-five-table button{margin-top:7px}
+@media(max-width:700px){.fx-scanner-desk .scanner-index-controls{align-items:stretch;flex-direction:column}.fx-scanner-desk .scanner-index-controls .control{min-width:0;width:100%}}
