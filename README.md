@@ -17,6 +17,17 @@ Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 
 **No guarantees**: This website does NOT auto-discover profitable stocks, certify a definite winner, project a success probability, scrape paid/exchange prices or execute live orders. Missing data means no qualified pick. The manual/CSV research tools need no paid subscription; inputs are stored locally in the browser.
 
+
+## Five-minute intraday watchlist refresh (visibility fix)
+
+The **Morning intraday scanner now permanently displays all 12 NSE symbols**, with a provider chart link and a company news link even if the user has not imported any prices. The cards are pre-rendered into the static HTML, so there is no blank results table solely because price inputs have not arrived.
+
+- When the page is open, a JavaScript timer checks saved snapshots and **reloads the latest published public news feed every five minutes**; the UI shows time since the last check and a countdown. Price-data validation is recalculated every minute to expire stale candidates.
+- The site shows a **separate TradingView Market Quotes widget** for the twelve symbols. The widget has provider-controlled timing, availability and latency; TradeIQ does not read its quote values.
+- GitHub Actions is scheduled to collect company-news headline links at roughly 08:45, 09:25, and then **every five minutes from 09:30 to 10:30 IST on weekdays**. GitHub Actions is best effort, may skip/delay scheduled runs, and does not guarantee a published news update at every interval.
+- The timer **cannot produce live or five-minute NSE trading prices** by itself. For automatic price-driven shortlist updates, an appropriately licensed broker/exchange API and secure server integration would be necessary. The current free static GitHub Pages version supports manually entered broker snapshots or separately imported licensed OHLCV CSV, never fabricated quotes or win probabilities.
+- An embedded chart or watchlist might show delayed exchange prices. Use the broker's executable price to confirm a real market entry, stop and risk limits.
+
 ## Morning intraday workflow (09:30–10:30 IST)
 
 1. Open the website: the **Morning intraday scanner** is now the home page. Read the IST session indicator and market direction.
@@ -30,14 +41,14 @@ Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 ## Features
 
 - New responsive morning intraday scanner with top long/short candidates, 0–100 **setup checklist score (not win probability)**, mathematically calculated 1:3 levels, daily-context integration, news checks, short-side planning and CSV/manual market data input.
-- Public headline link monitor for 12 companies, attributed to linked publishers, best effort updates around 08:45, 09:25, 09:40, 09:55, 10:10 and 10:25 IST weekdays. No headline sentiment is invented.
+- Public headline link monitor for 12 companies, attributed to linked publishers, best effort updates near 08:45 and 09:25, then every 5 minutes from 09:30 through 10:30 IST weekdays. No headline sentiment is invented.
 
 - Responsive dark dashboard; 12 NSE stock watchlist; NIFTY 50 and BANK NIFTY third-party TradingView embeds (quotes may be delayed/unavailable).
 - Optional *user-provided authorized* historical daily CSV import for local charts, SMA20, SMA50, Wilder RSI14, Wilder ATR14, 20-day support/resistance and source-date warnings.
 - Long-only ₹100,000 virtual paper account, manually entered hypothetical prices, cash and holding validation, cost-basis accounting, realized P&L.
 - Journal saved in localStorage, exported as CSV or backed up/restored as JSON.
 - Risk/reward and cash- and risk-capped position sizing calculators.
-- Scheduled morning plus intraday news/report workflow approximately **08:45, 09:25, 09:40, 09:55, 10:10, 10:25 IST Mon–Fri**, also manual `workflow_dispatch`. GitHub may delay or skip scheduled runs. The generator checks authorized input and *never invents* prices or trades.
+- Scheduled morning plus intraday news/report workflow approximately **08:45 and 09:25, then every 5 minutes 09:30–10:30 IST Mon–Fri**, also manual `workflow_dispatch`. GitHub may delay or skip scheduled runs. The generator checks authorized input and *never invents* prices or trades.
 - About, Contact, Privacy and Risk Disclaimer pages. No payments, ads, trackers, account creation, real trading or promises.
 
 ## Free deployment
