@@ -34,7 +34,7 @@ function updateUniverseStatus(){
  const count=$('scanner-universe-count'),size=$('scanner-universe-size'),source=$('scanner-universe-source');
  if(count)count.textContent=listed+' displayed · '+total+' NSE tickers available for research';
  if(size)size.textContent=total+' SYMBOLS';
- if(source)source.textContent=universeStatus==='ok'?'Official constituent files checked '+(universeTimestamp?new Date(universeTimestamp).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'}):'recently'):universeStatus==='partial'?'Partial official index membership; check current NSE constituents':'Starter list only; official index membership not yet verified';
+ if(source)source.textContent=universeStatus==='ok'?'Official NSE index constituents refreshed '+(universeTimestamp?new Date(universeTimestamp).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'}):'recently'):universeStatus==='partial'?'Partial official index membership; check current NSE constituents':universeStatus==='stale'?'Previously verified memberships shown; official update was unavailable':'Starter list only; official index membership not yet verified';
 }
 async function refreshUniverse(){
  try{
@@ -59,8 +59,7 @@ async function refreshUniverse(){
   updateUniverseStatus();
   render();
  }catch(e){
-  const el=$('scanner-universe-source');if(el)el.textContent='Official index list unavailable; showing the known starter symbols. '+e.message;
-  updateUniverseStatus();
+  const el=$('scanner-universe-source');if(el)el.textContent='Official index list unavailable; showing known starter symbols. '+e.message;
  }
 }
 function dateTimeRecent(iso,maxMilliseconds){const t=Date.parse(iso||'');return Number.isFinite(t)&&t<=Date.now()+60000&&Date.now()-t>=0&&Date.now()-t<=maxMilliseconds;}
@@ -166,7 +165,7 @@ async function fiveMinuteRefresh(){
  lastCheckedAt=Date.now();nextRefreshAt=lastCheckedAt+REFRESH_EVERY_MS;
  const status=$('scanner-refresh-status');if(status)status.textContent='Checking latest news and saved stock inputs…';
  renderRefreshClock();render();
- try{await Promise.allSettled([refreshNews(),refreshUniverse(),refreshApprovedFeed()]);}finally{
+ try{await refreshUniverse();await Promise.allSettled([refreshNews(),refreshApprovedFeed()]);}finally{
   refreshing=false;
   const completed=$('scanner-refresh-status');
   if(completed)completed.textContent='5-minute research check complete · '+S.WATCH.length+' stocks visible';
