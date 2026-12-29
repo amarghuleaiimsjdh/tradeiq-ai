@@ -15,6 +15,8 @@ on:
       - "assets/longterm-core.js"
       - "assets/markets-core.js"
       - "tests/test_longterm_markets.cjs"
+      - "assets/forex-scanner-core.js"
+      - "tests/test_forex_scanner.cjs"
       - "data/sources.json"
       - "data/prices/**"
       - ".github/workflows/morning-report.yml"
@@ -22,10 +24,10 @@ on:
   schedule:
     # 08:45 IST morning preparation; 09:25 IST pre-open-window news.
     - cron: '15,55 3 * * 1-5'
-    # Five-minute news refresh schedule: 09:30–10:25 IST.
-    - cron: '*/5 4 * * 1-5'
-    # Final 10:30 IST refresh. Times are UTC; GitHub scheduling is best effort.
-    - cron: '0 5 * * 1-5'
+    # NSE full-day: every five minutes 09:30–15:25 IST (04:00–09:55 UTC).
+    - cron: '*/5 4-9 * * 1-5'
+    # Final market-close news check at 15:30 IST. GitHub scheduling is best effort.
+    - cron: '0 10 * * 1-5'
 permissions:
   contents: read
 concurrency:
@@ -50,7 +52,7 @@ jobs:
       - name: Run mathematical/report unit tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Check JavaScript calculation and scanner tests
-        run: node --test tests/test_calc.cjs tests/test_scanner.cjs tests/test_longterm_markets.cjs tests/test_intraday_visibility.cjs
+        run: node --test tests/test_calc.cjs tests/test_scanner.cjs tests/test_longterm_markets.cjs tests/test_intraday_visibility.cjs tests/test_forex_scanner.cjs
       - name: Collect attributed public headline links
         run: python scripts/fetch_news.py
       - name: Generate validated data-aware report
