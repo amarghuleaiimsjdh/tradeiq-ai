@@ -18,7 +18,8 @@ test('all currently verified NSE index constituents appear in static HTML fallba
  }
 });
 test('stock universe includes 50 NIFTY stocks, bank stocks and extras',()=>{
- assert.ok(universe.symbols.length>=100);
+ assert.ok(universe.symbols.length>=500);
+ assert.ok(universe.groups.NIFTY500?.length>=500);
  assert.ok(universe.groups.NIFTY50.length>=50);
  assert.ok(universe.groups.BANKNIFTY.length>=10);
  assert.ok(universe.groups.NEXT50.length>=40);
