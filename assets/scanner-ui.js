@@ -6,7 +6,7 @@ const NAMES={RELIANCE:'Reliance Industries',TCS:'Tata Consultancy Services',HDFC
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cash=n=>Number.isFinite(Number(n))?'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
 let snapshots={},newsBySymbol={},marketBias='neutral',newsData=null;
-function newsLink(symbol){return 'https://news.google.com/search?q='+encodeURIComponent(NAMES[symbol]+' NSE shares news when:1d');}
+function newsLink(symbol){return 'https://news.google.com/search?q='+encodeURIComponent((NAMES[symbol]||symbol)+' NSE shares news when:1d');}
 function dailyHistory(){try{const d=JSON.parse(localStorage.getItem('tradeiq-history-v1')||'{}');return d&&typeof d==='object'?d:{};}catch{return {};}}
 function persist(){try{localStorage.setItem('tradeiq-intraday-v2',JSON.stringify({snapshots,newsBySymbol,marketBias}));return true;}catch{setMessage('Browser storage is unavailable; your scan is temporary.',true);return false;}}
 function load(){try{const d=JSON.parse(localStorage.getItem('tradeiq-intraday-v2')||'{}');if(d&&typeof d==='object'){for(const [sym,v] of Object.entries(d.snapshots||{})){if(S.WATCH.includes(sym)&&v&&typeof v==='object')snapshots[sym]=v;}for(const [sym,v]of Object.entries(d.newsBySymbol||{})){if(S.WATCH.includes(sym)&&['positive','negative','neutral','unchecked'].includes(v))newsBySymbol[sym]=v;}if(['neutral','bullish','bearish'].includes(d.marketBias))marketBias=d.marketBias;}}catch{/* local storage unavailable */}}
@@ -132,7 +132,7 @@ function watchlistRows(ranked){
  const dest=$('scanner-symbol-grid');if(!dest)return;
  const found=new Map(ranked.map(x=>[x.symbol,x]));
  const headlines=(newsData&&newsData.items_by_symbol)||{};
- dest.innerHTML=S.WATCH.map((symbol)=>{
+ dest.innerHTML=filteredUniverse().map((symbol)=>{
   const candidate=found.get(symbol),stamp=snapshots[symbol];
   const checked=stamp&&stamp.day===S.clockIST().day;
   const signal=candidate&&candidate.ready?candidate.side:candidate&&candidate.side!=='WAIT'?'WATCH ONLY':'NO VERIFIED SIGNAL';
@@ -141,7 +141,7 @@ function watchlistRows(ranked){
   const headlinesCount=Array.isArray(headlines[symbol])?headlines[symbol].length:0;
   const last=checked?String(Math.floor(stamp.minute/60)).padStart(2,'0')+':'+String(stamp.minute%60).padStart(2,'0')+' IST':'No verified current-session data';
   return '<article class="scanner-symbol-card"><div class="scanner-symbol-top"><strong>'+esc(symbol)+'</strong><span class="scanner-side '+kind+'">'+esc(signal)+'</span></div>'+
-   '<p>'+esc(NAMES[symbol])+'</p><div class="scanner-symbol-price"><b>'+price+'</b><small>'+esc(last)+'</small></div>'+
+   '<p>'+esc(nameOf(symbol))+'</p><div class="scanner-symbol-price"><b>'+price+'</b><small>'+esc(last)+'</small></div>'+
    '<div class="scanner-symbol-links"><a href="'+providerChartUrl(symbol)+'" target="_blank" rel="noopener noreferrer">Provider chart ↗</a><a href="'+newsLink(symbol)+'" target="_blank" rel="noopener noreferrer">News'+(headlinesCount?' ('+headlinesCount+')':'')+' ↗</a></div></article>';
  }).join('');
 }
@@ -156,7 +156,7 @@ function embedNseQuotes(){
  const widget=document.createElement('div');widget.className='tradingview-widget-container';widget.style.cssText='width:100%;height:100%';wrap.appendChild(widget);
  const source=document.createElement('script');source.type='text/javascript';source.async=true;
  source.src='https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js';
- source.textContent=JSON.stringify({width:'100%',height:'100%',symbolsGroups:[{name:'NSE stock watchlist',symbols:S.WATCH.map(symbol=>({name:'NSE:'+symbol,displayName:symbol}))}],showSymbolLogo:true,isTransparent:true,colorTheme:'dark',locale:'en'});
+ source.textContent=JSON.stringify({width:'100%',height:'100%',symbolsGroups:[{name:'NSE stock watchlist',symbols:S.WATCH.slice(0,25).map(symbol=>({name:'NSE:'+symbol,displayName:symbol}))}],showSymbolLogo:true,isTransparent:true,colorTheme:'dark',locale:'en'});
  source.onerror=()=>{widget.replaceChildren();const p=document.createElement('p');p.className='hint';p.textContent='Third-party market-quotes display unavailable. Individual provider charts remain available on the stock cards.';widget.appendChild(p);};
  widget.appendChild(source);
 }
@@ -166,7 +166,7 @@ async function fiveMinuteRefresh(){
  lastCheckedAt=Date.now();nextRefreshAt=lastCheckedAt+REFRESH_EVERY_MS;
  const status=$('scanner-refresh-status');if(status)status.textContent='Checking latest news and saved stock inputs…';
  renderRefreshClock();render();
- try{await refreshNews();}finally{
+ try{await Promise.allSettled([refreshNews(),refreshUniverse(),refreshApprovedFeed()]);}finally{
   refreshing=false;
   const completed=$('scanner-refresh-status');
   if(completed)completed.textContent='5-minute research check complete · '+S.WATCH.length+' stocks visible';
@@ -178,14 +178,16 @@ function render(){
  marketClock();
  const hist=dailyHistory(),now=new Date(),ranked=S.rank(snapshots,{now,marketBias,newsBySymbol,dailyBySymbol:hist});
  watchlistRows(ranked);
+ renderTopFive(ranked);
+ updateUniverseStatus();
  const buy=ranked.find(x=>x.side==='BUY'&&x.ready)||ranked.find(x=>x.side==='BUY');
  const short=ranked.find(x=>x.side==='SHORT'&&x.ready)||ranked.find(x=>x.side==='SHORT');
  renderPick('scanner-top-buy',buy,'BUY');renderPick('scanner-top-short',short,'SHORT');
  const winner=ranked.find(x=>x.ready&&['BUY','SHORT'].includes(x.side));
  const focus=$('scanner-stock-day');
  if(focus){
-   if(!winner){focus.innerHTML='<p><b>No verified Stock of the Day.</b> The 12-stock monitored NSE universe has no data-complete, fresh 09:30–10:30 setup. Add current prices, check the source news and verify the broker chart.</p>';}
-   else{focus.innerHTML='<h2>'+esc(winner.symbol)+' · '+esc(winner.side)+' <span class="lt-grade">'+winner.score+'/100 setup score</span></h2><p>Highest-ranked checklist-passed candidate from the 12 monitored NSE symbols, based only on available verified-by-user inputs. Not a sure winner or a model-estimated probability.</p><div class="scanner-day-kpis"><span>ENTRY <b>'+cash(winner.entry)+'</b></span><span>STOP <b>'+cash(winner.stop)+'</b></span><span>1:3 TARGET <b>'+cash(winner.target)+'</b></span><span>Time '+esc(String(Math.floor(winner.minute/60)).padStart(2,'0')+':'+String(winner.minute%60).padStart(2,'0'))+' IST</span></div>';}
+   if(!winner){focus.innerHTML='<p><b>No verified Stock of the Day.</b> The expanded NSE research universe has no data-complete, fresh 09:30–10:30 setup. Add current prices, check the source news and verify the broker chart.</p>';}
+   else{focus.innerHTML='<h2>'+esc(winner.symbol)+' · '+esc(winner.side)+' <span class="lt-grade">'+winner.score+'/100 setup score</span></h2><p>Highest-ranked checklist-passed candidate from the monitored NSE universe, based only on available verified-by-user inputs. Not a sure winner or a model-estimated probability.</p><div class="scanner-day-kpis"><span>ENTRY <b>'+cash(winner.entry)+'</b></span><span>STOP <b>'+cash(winner.stop)+'</b></span><span>1:3 TARGET <b>'+cash(winner.target)+'</b></span><span>Time '+esc(String(Math.floor(winner.minute/60)).padStart(2,'0')+':'+String(winner.minute%60).padStart(2,'0'))+' IST</span></div>';}
  }
  const good=ranked.filter(x=>x.ready).length;
  $('scanner-price-state').textContent=ranked.length?good+' checklist-passed · '+ranked.length+' studied':'No validated NSE session snapshots';
@@ -194,7 +196,7 @@ function render(){
  $('scanner-results').innerHTML=ranked.map((x,index)=>{
   const sign=x.side==='BUY'?'buy':x.side==='SHORT'?'short':'wait';
   const status=x.side==='WAIT'?'WAIT':x.ready?'CHECKLIST PASSED':'WATCH ONLY';
-  return '<tr><td><strong>#'+(index+1)+' '+esc(x.symbol)+'</strong><small class="muted"> '+esc(NAMES[x.symbol]||'')+'</small></td>'+
+  return '<tr><td><strong>#'+(index+1)+' '+esc(x.symbol)+'</strong><small class="muted"> '+esc(nameOf(x.symbol))+'</small></td>'+
   '<td><span class="scanner-side '+sign+'">'+esc(x.side)+'</span></td>'+
   '<td class="scanner-scorepill">'+esc(x.score)+'/100</td>'+
   '<td class="scanner-number">'+cash(x.entry)+'</td><td class="scanner-number">'+cash(x.stop)+'</td><td class="scanner-number">'+cash(x.target)+'</td>'+
@@ -208,7 +210,7 @@ function readCurrentSymbol(){const s=$('scanner-symbol').value;const p=snapshots
  $('scanner-news-bias').value=newsBySymbol[s]||'unchecked';$('scanner-manual-news').href=newsLink(s);
 }
 function setupManual(){
- $('scanner-symbol').innerHTML=S.WATCH.map(s=>'<option value="'+s+'">'+s+' · '+esc(NAMES[s])+'</option>').join('');
+ $('scanner-symbol').innerHTML=S.WATCH.map(s=>'<option value="'+s+'">'+s+' · '+esc(nameOf(s))+'</option>').join('');
  $('scanner-market-bias').value=marketBias;
  const clock=S.clockIST();$('scanner-time').value=(clock.minute<570?'09:30':clock.minute>630?'10:30':String(Math.floor(clock.minute/60)).padStart(2,'0')+':'+String(Math.floor(clock.minute%60-Math.floor(clock.minute%5))).padStart(2,'0'));
  $('scanner-symbol').addEventListener('change',readCurrentSymbol);readCurrentSymbol();
@@ -253,6 +255,6 @@ function renderNews(){
  if(!list.length){el.innerHTML='<p class="hint">No fresh attributed headlines are available from the automated feed. Browse the source directly; do not assume there is no news.</p><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://news.google.com/search?q=Indian%20NSE%20stocks">Open Google News ↗</a>';return;}
  el.innerHTML=list.slice(0,8).map(a=>'<div class="scanner-news-item"><a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'"><span class="news-sym">'+esc(a.symbol)+'</span>'+esc(a.headline||'Read publisher article')+' ↗</a><small>'+esc(a.publisher||'Publisher')+' · '+esc(new Date(a.published_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))+' IST</small></div>').join('');
 }
-function init(){if(!$('scanner-results'))return;load();setupManual();embedNseQuotes();render();fiveMinuteRefresh();window.addEventListener('focus',()=>{render();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();});setInterval(render,60000);setInterval(()=>{renderRefreshClock();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();},1000);}
+function init(){if(!$('scanner-results'))return;load();setupManual();$('scanner-index-filter').addEventListener('change',e=>{indexMode=e.target.value;render();});$('scanner-index-search').addEventListener('input',e=>{indexSearch=e.target.value;render();});embedNseQuotes();render();fiveMinuteRefresh();window.addEventListener('focus',()=>{render();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();});setInterval(render,60000);setInterval(()=>{renderRefreshClock();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();},1000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
