@@ -3,7 +3,7 @@
 'use strict';
 const WATCH=['RELIANCE','TCS','HDFCBANK','ICICIBANK','INFY','SBIN','BHARTIARTL','ITC','LT','AXISBANK','WIPRO','MARUTI'];
 function configureUniverse(symbols){
- if(!Array.isArray(symbols)||symbols.length<10||symbols.length>600)throw Error('Invalid NSE universe');
+ if(!Array.isArray(symbols)||symbols.length<10||symbols.length>900)throw Error('Invalid NSE universe');
  const valid=[...new Set(symbols.filter(s=>typeof s==='string'&&/^[A-Z0-9&._-]{2,30}$/.test(s)))];
  if(valid.length<10)throw Error('Valid symbol universe is too small');
  WATCH.splice(0,WATCH.length,...valid);
