@@ -21,7 +21,7 @@ function plan({asset,side,entry,stop,multiplier,riskBudget}){
  if(side==='LONG'&&s>=e||side==='SHORT'&&s<=e)throw Error('LONG needs stop below entry; SHORT needs stop above entry');
  const distance=Math.abs(e-s);if(distance/e>0.25)throw Error('Stop distance over 25% needs a manual independent review');
  const target=side==='LONG'?e+3*distance:e-3*distance;if(target<=0)throw Error('A 1:3 target cannot be below zero');
- const unitRisk=distance*m,unitReward=3*unitRisk,contracts=Math.floor(budget/unitRisk);
+ const unitRisk=distance*m,unitReward=3*unitRisk,contracts=Math.floor(budget/unitRisk+1e-9);
  return {asset,side,entry:e,stop:s,target,ratio:3,unitRisk,unitReward,contracts,maxIndicativeRisk:contracts*unitRisk,maxIndicativeReward:contracts*unitReward,unit:a.unit,notes:'Illustrative price-distance only. Broker contract lot size, tick value, fees, slippage, FX settlement and margin are not verified.'};
 }
 return {ASSETS,plan};
