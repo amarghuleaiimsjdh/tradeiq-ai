@@ -1,0 +1,1192 @@
+{
+  "schema_version": 2,
+  "generated_at": null,
+  "status": "starter_unverified",
+  "source": "Curated starter symbol directory; NOT verified current index membership",
+  "verified_index_membership": false,
+  "groups": {
+    "STARTER": [
+      "RELIANCE",
+      "TCS",
+      "HDFCBANK",
+      "ICICIBANK",
+      "INFY",
+      "SBIN",
+      "BHARTIARTL",
+      "ITC",
+      "LT",
+      "AXISBANK",
+      "WIPRO",
+      "MARUTI",
+      "HINDUNILVR",
+      "KOTAKBANK",
+      "BAJFINANCE",
+      "BAJAJFINSV",
+      "ASIANPAINT",
+      "NESTLEIND",
+      "M&M",
+      "TATAMOTORS",
+      "SUNPHARMA",
+      "CIPLA",
+      "DRREDDY",
+      "APOLLOHOSP",
+      "DIVISLAB",
+      "HCLTECH",
+      "TECHM",
+      "PERSISTENT",
+      "COFORGE",
+      "LTIM",
+      "TITAN",
+      "ULTRACEMCO",
+      "GRASIM",
+      "SHREECEM",
+      "AMBUJACEM",
+      "ADANIENT",
+      "ADANIPORTS",
+      "ADANIGREEN",
+      "ADANIPOWER",
+      "ONGC",
+      "NTPC",
+      "POWERGRID",
+      "COALINDIA",
+      "BPCL",
+      "IOC",
+      "HINDPETRO",
+      "INDUSINDBK",
+      "BANKBARODA",
+      "PNB",
+      "CANBK",
+      "UNIONBANK",
+      "IDFCFIRSTB",
+      "FEDERALBNK",
+      "AUBANK",
+      "BANDHANBNK",
+      "YESBANK",
+      "ABCAPITAL",
+      "SBILIFE",
+      "HDFCLIFE",
+      "ICICIPRULI",
+      "ICICIGI",
+      "JIOFIN",
+      "DMART",
+      "TRENT",
+      "ZOMATO",
+      "SWIGGY",
+      "ETERNAL",
+      "DLF",
+      "GODREJPROP",
+      "OBEROIRLTY",
+      "PRESTIGE",
+      "PHOENIXLTD",
+      "SIEMENS",
+      "ABB",
+      "BHEL",
+      "HAL",
+      "BEL",
+      "MAZDOCK",
+      "BDL",
+      "CUMMINSIND",
+      "BOSCHLTD",
+      "EICHERMOT",
+      "TVSMOTOR",
+      "HEROMOTOCO",
+      "BAJAJ-AUTO",
+      "MOTHERSON",
+      "BHARATFORG",
+      "ASHOKLEY",
+      "TATASTEEL",
+      "JSWSTEEL",
+      "HINDALCO",
+      "VEDL",
+      "JINDALSTEL",
+      "SAIL",
+      "NMDC",
+      "HINDZINC",
+      "PIDILITIND",
+      "BERGEPAINT",
+      "DABUR",
+      "GODREJCP",
+      "BRITANNIA",
+      "MARICO",
+      "COLPAL",
+      "HAVELLS",
+      "POLYCAB",
+      "VOLTAS",
+      "DIXON",
+      "PAGEIND",
+      "INDIGO",
+      "IRCTC",
+      "CONCOR",
+      "GAIL",
+      "PETRONET",
+      "IGL",
+      "MGL",
+      "TORNTPOWER",
+      "TATAPOWER",
+      "NHPC",
+      "REC",
+      "PFC",
+      "IRFC",
+      "RVNL",
+      "RAILTEL",
+      "BSE",
+      "CDSL",
+      "MCX",
+      "NAUKRI",
+      "PAYTM",
+      "PBFINTECH",
+      "LUPIN",
+      "AUROPHARMA",
+      "ALKEM",
+      "BIOCON",
+      "MANKINDPHAR",
+      "GLENMARK",
+      "PIIND",
+      "UPL",
+      "SRF",
+      "ASTRAL",
+      "SUPREMEIND",
+      "MPHASIS",
+      "OFSS",
+      "LICHSGFIN",
+      "LIC",
+      "CHOLAFIN",
+      "SHRIRAMFIN",
+      "BAJAJHLDNG"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "RELIANCE",
+      "name": "RELIANCE",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "TCS",
+      "name": "TCS",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "HDFCBANK",
+      "name": "HDFCBANK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ICICIBANK",
+      "name": "ICICIBANK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "INFY",
+      "name": "INFY",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "SBIN",
+      "name": "SBIN",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "name": "BHARTIARTL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ITC",
+      "name": "ITC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "LT",
+      "name": "LT",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "AXISBANK",
+      "name": "AXISBANK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "WIPRO",
+      "name": "WIPRO",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "MARUTI",
+      "name": "MARUTI",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "name": "HINDUNILVR",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "name": "KOTAKBANK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "name": "BAJFINANCE",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "name": "BAJAJFINSV",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "name": "ASIANPAINT",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "NESTLEIND",
+      "name": "NESTLEIND",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "M&M",
+      "name": "M&M",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "TATAMOTORS",
+      "name": "TATAMOTORS",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "name": "SUNPHARMA",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "CIPLA",
+      "name": "CIPLA",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "DRREDDY",
+      "name": "DRREDDY",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "name": "APOLLOHOSP",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "DIVISLAB",
+      "name": "DIVISLAB",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "HCLTECH",
+      "name": "HCLTECH",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "TECHM",
+      "name": "TECHM",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PERSISTENT",
+      "name": "PERSISTENT",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "COFORGE",
+      "name": "COFORGE",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "LTIM",
+      "name": "LTIM",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "TITAN",
+      "name": "TITAN",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "name": "ULTRACEMCO",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "GRASIM",
+      "name": "GRASIM",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "SHREECEM",
+      "name": "SHREECEM",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "name": "AMBUJACEM",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ADANIENT",
+      "name": "ADANIENT",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "name": "ADANIPORTS",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ADANIGREEN",
+      "name": "ADANIGREEN",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "name": "ADANIPOWER",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ONGC",
+      "name": "ONGC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "NTPC",
+      "name": "NTPC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "POWERGRID",
+      "name": "POWERGRID",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "COALINDIA",
+      "name": "COALINDIA",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BPCL",
+      "name": "BPCL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "IOC",
+      "name": "IOC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "HINDPETRO",
+      "name": "HINDPETRO",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "name": "INDUSINDBK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BANKBARODA",
+      "name": "BANKBARODA",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PNB",
+      "name": "PNB",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "CANBK",
+      "name": "CANBK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "UNIONBANK",
+      "name": "UNIONBANK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "name": "IDFCFIRSTB",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "name": "FEDERALBNK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "AUBANK",
+      "name": "AUBANK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BANDHANBNK",
+      "name": "BANDHANBNK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "YESBANK",
+      "name": "YESBANK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ABCAPITAL",
+      "name": "ABCAPITAL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "SBILIFE",
+      "name": "SBILIFE",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "name": "HDFCLIFE",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ICICIPRULI",
+      "name": "ICICIPRULI",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ICICIGI",
+      "name": "ICICIGI",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "JIOFIN",
+      "name": "JIOFIN",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "DMART",
+      "name": "DMART",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "TRENT",
+      "name": "TRENT",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ZOMATO",
+      "name": "ZOMATO",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "SWIGGY",
+      "name": "SWIGGY",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ETERNAL",
+      "name": "ETERNAL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "DLF",
+      "name": "DLF",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "GODREJPROP",
+      "name": "GODREJPROP",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "OBEROIRLTY",
+      "name": "OBEROIRLTY",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PRESTIGE",
+      "name": "PRESTIGE",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PHOENIXLTD",
+      "name": "PHOENIXLTD",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "SIEMENS",
+      "name": "SIEMENS",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ABB",
+      "name": "ABB",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BHEL",
+      "name": "BHEL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "HAL",
+      "name": "HAL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BEL",
+      "name": "BEL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "MAZDOCK",
+      "name": "MAZDOCK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BDL",
+      "name": "BDL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "CUMMINSIND",
+      "name": "CUMMINSIND",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BOSCHLTD",
+      "name": "BOSCHLTD",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "EICHERMOT",
+      "name": "EICHERMOT",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "name": "TVSMOTOR",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "name": "HEROMOTOCO",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "name": "BAJAJ-AUTO",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "MOTHERSON",
+      "name": "MOTHERSON",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BHARATFORG",
+      "name": "BHARATFORG",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ASHOKLEY",
+      "name": "ASHOKLEY",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "TATASTEEL",
+      "name": "TATASTEEL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "name": "JSWSTEEL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "HINDALCO",
+      "name": "HINDALCO",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "VEDL",
+      "name": "VEDL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "JINDALSTEL",
+      "name": "JINDALSTEL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "SAIL",
+      "name": "SAIL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "NMDC",
+      "name": "NMDC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "HINDZINC",
+      "name": "HINDZINC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PIDILITIND",
+      "name": "PIDILITIND",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BERGEPAINT",
+      "name": "BERGEPAINT",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "DABUR",
+      "name": "DABUR",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "GODREJCP",
+      "name": "GODREJCP",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BRITANNIA",
+      "name": "BRITANNIA",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "MARICO",
+      "name": "MARICO",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "COLPAL",
+      "name": "COLPAL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "HAVELLS",
+      "name": "HAVELLS",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "POLYCAB",
+      "name": "POLYCAB",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "VOLTAS",
+      "name": "VOLTAS",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "DIXON",
+      "name": "DIXON",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PAGEIND",
+      "name": "PAGEIND",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "INDIGO",
+      "name": "INDIGO",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "IRCTC",
+      "name": "IRCTC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "CONCOR",
+      "name": "CONCOR",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "GAIL",
+      "name": "GAIL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PETRONET",
+      "name": "PETRONET",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "IGL",
+      "name": "IGL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "MGL",
+      "name": "MGL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "TORNTPOWER",
+      "name": "TORNTPOWER",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "TATAPOWER",
+      "name": "TATAPOWER",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "NHPC",
+      "name": "NHPC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "REC",
+      "name": "REC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PFC",
+      "name": "PFC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "IRFC",
+      "name": "IRFC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "RVNL",
+      "name": "RVNL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "RAILTEL",
+      "name": "RAILTEL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BSE",
+      "name": "BSE",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "CDSL",
+      "name": "CDSL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "MCX",
+      "name": "MCX",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "NAUKRI",
+      "name": "NAUKRI",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PAYTM",
+      "name": "PAYTM",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PBFINTECH",
+      "name": "PBFINTECH",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "LUPIN",
+      "name": "LUPIN",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "name": "AUROPHARMA",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ALKEM",
+      "name": "ALKEM",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BIOCON",
+      "name": "BIOCON",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "MANKINDPHAR",
+      "name": "MANKINDPHAR",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "GLENMARK",
+      "name": "GLENMARK",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "PIIND",
+      "name": "PIIND",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "UPL",
+      "name": "UPL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "SRF",
+      "name": "SRF",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "ASTRAL",
+      "name": "ASTRAL",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "SUPREMEIND",
+      "name": "SUPREMEIND",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "MPHASIS",
+      "name": "MPHASIS",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "OFSS",
+      "name": "OFSS",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "name": "LICHSGFIN",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "LIC",
+      "name": "LIC",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "name": "CHOLAFIN",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "name": "SHRIRAMFIN",
+      "indices": [
+        "STARTER"
+      ]
+    },
+    {
+      "symbol": "BAJAJHLDNG",
+      "name": "BAJAJHLDNG",
+      "indices": [
+        "STARTER"
+      ]
+    }
+  ],
+  "errors": [
+    "Official NIFTY index membership has not yet been refreshed; starter tickers are research coverage, not verified index constituents."
+  ]
+}
