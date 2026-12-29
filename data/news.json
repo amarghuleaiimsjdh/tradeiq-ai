@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T10:22:27Z",
+  "generated_at": "2026-12-29T10:24:06Z",
   "data_type": "public_news_headline_links_only",
   "source": "Google News RSS / linked publishers",
   "status": "ok",
@@ -8,16 +8,16 @@
   "items_by_symbol": {
     "RELIANCE": [
       {
+        "headline": "Reliance Industries Q2FY27 Results: EBITDA beats estimates by 9%; GS maintains Buy - scanx.trade",
+        "publisher": "scanx.trade",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPc19xMzRtYVpXcGc5aklTVlhXcjlqZHJzalBiaDZkNmRhNkFaVFhqajhwZ21GZWlJRjJnbHN5MFdlNzRERWM0YmN4Q0xSZ090Ql9fSXFyRi1wZ2RDWnVOcm8ybjhMN1NXbl9IUzE3UFk4aDQ5MFh0T2M5Rl9uVFM0Q1pEUEZZNUppN3JVbEoxMXhvNEdCcEc4Q3hSSlI3b3c1UV9PWUc0LUZSNDJNQkRJNkpGSjFtRVBRYXlJU3MzY1FaQzA?oc=5",
+        "published_at": "2026-12-28T22:29:51Z"
+      },
+      {
         "headline": "Reliance Industries Limited takes direct 50.94% Network18 stake - Multibagg AI",
         "publisher": "Multibagg AI",
         "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOd3lXbGR2R0RXZnl4dEdyNVJXN3N1Yy1IbDNHbGZ6ekFPU192OEIzWHh5emVER0xKZkxqT3ZsRy1hbjc0cWJDYVhXd3V1bVVvTTJGZXYxX094RV9iWjNmQk9xdU5Jb3JCRjFka1RkSFVtOHMtQ3o4S3UwUkl2Q3o4aTNSN2RnQTgyZGx0X2Q4NjE0TkJMSmhNc0JGSHJjM3ZwLVVWdE93?oc=5",
         "published_at": "2026-12-29T04:47:36Z"
-      },
-      {
-        "headline": "Reliance Industries seeks nod for ₹1.45 lakh crore RPTs and new business - scanx.trade",
-        "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVzV0bnNBRGVqOWVYX0ZXdjQyVUF1dlVpaDVfQVBfQWpXejBHZ29ETUZPTFQyWjZUUERVbU5XcWZMMUh5V216RFR0aFA1NUI4NFd1Q0E4NHdqVm1VNGNzYWNHeXlzUWZaeEt5NTdXX3prajdaUElRclgyX2YtN1NZNllUYURNQmhDWkZXemtJcHJCcmtCVGVpSUhraGdySW5KTEstRHNqTzRxblpuTTBwcldGWQ?oc=5",
-        "published_at": "2026-12-28T22:29:42Z"
       },
       {
         "headline": "Stocks to Watch Today: Yes Bank, Bank of India, Axis Bank, Bharat Forge, Reliance Industries and More on 28 December 2026 - Kotak Neo",
@@ -88,16 +88,16 @@
         "published_at": "2026-12-29T04:41:39Z"
       },
       {
+        "headline": "Infosys (INFY) Paid ₹1,800 a Share to Buy Back; Now ₹1,084 - FourWeekMBA",
+        "publisher": "FourWeekMBA",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1IQVRGNzVUZFdscGhtQi1fREZzemVvT0x6ZnVHZTBVWi1KY1VoclNPcWdHdjFJRFk4YU44dGptTlYzOUNZR0diWUc0WXI5VHoyRWFMSHJMdGFKTWVyNzhyNWR5Y29rRVFSc3hicDdGdkFKUnpWU1QtMnRldVQ?oc=5",
+        "published_at": "2026-12-29T08:28:13Z"
+      },
+      {
         "headline": "BT Opening Bell: Sensex falls 200 pts, Nifty below 25,300; BEL, PowerGrid, Infosys top losers - Business Today",
         "publisher": "Business Today",
         "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNVEx3WHMxWlFCeGgyNmM2S3RKZWExQ3Q0TjRzZDNqUkhWTUZkc1lwM2cweFZadHV3Wjd6WUZjeTA3TE9VV0Jya2diLUJhMldyRm9tNWtOblNha3ZZb0Y4UlMwdTdpTXMyeEZQVVFjNk85TzBIZDJiWTlWY3liX0VUSEdQM3BLTndVVHR3ckI0TTMxZFRham91eTBoSEhWdlVCS0FOdzJnTzFWalNYSnI2S2c2VkxocUhTNjlHaXpsd1JmZGNpaEtzMkk2NWhBdVE1VWJ5akk2YV9MVkFndHIyVzRDZGVKNFBsTEpv0gHwAUFVX3lxTE0yMUFYOHIwakVBU3hzZ1lYT19acElMRDU0S3RSNTRDdjkxc2k4TnB2ODUwY25LQllBOW5VbEJJOXBOWHo1RDhpeVdXUkFhWm9HTURVSXBJTkNKRzl5NTdURnBBdGZfVGpQUi1SMmRYaFFBNUZGMWhLSXVUYVF5Znl1ZWdGWVFGV1dsVkhpd2dwaXRqVHVIcHFFWFBRSnYxdmdhMndMaERWZ1VGaTBKVU9SQXhEbWZaaDRuelVvTHVnQS1ic1VNam12dlFhcXRmRXlXSnpyaDh1WjlZVVFMMXAzdWRiV0gzZ0lDVDJIMFhocg?oc=5",
         "published_at": "2026-12-29T04:11:51Z"
-      },
-      {
-        "headline": "Sensex Today Trades Higher | Nifty Above 25,400 | Bharat Elec & Infosys Top Gainer - Equitymaster",
-        "publisher": "Equitymaster",
-        "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxNOGRfcWJsbmotNzlHM0hPQjdMSGQ0RnRBLUkzQmpXaWxLRmY5bzZXNHZlaDVvbkNQM3B2M0FQSTdBYVFlV2Vxck00ek54T2MwbTJRYUR5YndMOGZYSWlfM0ZJMHZvMHVSbW1lMXhuSkluQVA0NVI3ZkdkWTZOR1BENXh6YTBjSDZqaTk5Q0p3eERKQ1JERnlRcjZlTHVIRHk4UEowVTAyUFlGRV9sRW9mXzhXT3VQVFozLTd5MWRIUUV1LUJxcGhmTzIxYURjeUlmNmFPUDN6d0d5TlpwOFRBTTNhNmtPWUVvSmFrMG1GRzhMenc2Z2RTYkpIa2pmRUU5ZllCVDB6TWJJOG1UYmMteFppV0UzX2RzOEtVdmFDN3NHSXE4bFZ3U0NTY1hNUTlSWVhiaTBsdmwxZw?oc=5",
-        "published_at": "2026-12-29T04:51:31Z"
       }
     ],
     "SBIN": [
@@ -209,6 +209,12 @@
       }
     ],
     "MARUTI": [
+      {
+        "headline": "Maruti Suzuki FY26 Results: ₹140 Dividend, Record Revenue & Investor Call - scanx.trade",
+        "publisher": "scanx.trade",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSTRXbzVDaVJpRWUzcTd5S2p4bnRXVlNmYWtZTmFFQlhzV25tVXhNVzVFQUtpTWlhUndrMnh0czB2SjNMR2s1UVBoSjhSZlMxT0J0eFFRX2pfWWxHYzFPZjlmMUN5OUxKVXpNeUl4dmliOElRZHFsb2g3U01rWUJDZ18tekFlZHB6UU0xMFZ3bW9oTnRFdDNFR2JKT1g0WnFtY25FLThkdnJ0MDQ?oc=5",
+        "published_at": "2026-12-28T23:27:12Z"
+      },
       {
         "headline": "P/E at 30.76 vs Industry's 24.95: What the Data Shows for Maruti Suzuki India Ltd - MarketsMojo",
         "publisher": "MarketsMojo",
