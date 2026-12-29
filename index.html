@@ -56,6 +56,22 @@
             <div class="scanner-session"><strong id="scanner-session-state">Checking IST session…</strong><small id="scanner-session-note">Signals require verified current-session input.</small></div>
           </div>
           <div class="notice scanner-notice"><span class="notice-icon">⚑</span><span><b>All 12 stocks remain visible. No auto-buy calls or invented market prices.</b> Prices come only from your own manually entered or legally obtained intraday CSV data. The browser checks news and existing ranking inputs every five minutes; provider quote display is separate. Scheduled news collection is best effort, not guaranteed real time. A high setup score is <b>not</b> a win probability; 1:3 is a price-distance calculation, not an assured outcome.</span></div>
+          <article class="panel scanner-five-desk" id="scanner-five-desk">
+            <div class="panel-title"><div><p class="eyebrow">09:30 AM · OPEN & REVIEW</p><h2>Top 5 intraday trade setups</h2><p>Best five evidence-qualified BUY and SHORT setups from the expanded stock universe. No manual stock-by-stock searching when a licensed 5-minute data feed is connected.</p></div><span class="tiny-tag" id="scanner-five-feed-status">PRICE FEED NOT CONNECTED</span></div>
+            <div class="scanner-five-summary">
+              <strong id="scanner-five-summary">Waiting for verified live 5-minute market data</strong>
+              <small id="scanner-five-time">Only actual market prices can produce entry, stop loss and 1:3 target; a blank signal is safer than a fabricated one.</small>
+            </div>
+            <div class="watchlist-wrap">
+              <table class="watchlist-table scanner-five-table">
+                <thead><tr><th>RANK</th><th>STOCK</th><th>SIDE</th><th>ENTRY</th><th>STOP-LOSS</th><th>1:3 TARGET</th><th>ELIGIBILITY</th></tr></thead>
+                <tbody id="scanner-five-results">
+                  <tr><td colspan="7">Five ready trades are not available without verified current-session 5-minute candles. NSE stock universe below is available for research.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="hint">Checklist: valid 09:15–09:30 opening range, above/below VWAP and previous close, volume confirmation, price freshness, risk budget and independently checked news. A 1:3 target is a calculation, not a predicted profit. Any stock may be marked WAIT / NO TRADE.</p>
+          </article>
           <article class="panel scanner-day-focus"><div class="panel-title"><div><p class="eyebrow">FOCUS STOCK OF THE DAY · 09:30–10:30 IST</p><h2>One best verified intraday setup</h2><p>Chosen from available, fresh BUY and SHORT candidates. No candidate if the data or news check is missing.</p></div><span class="tiny-tag">Research ranking, not certainty</span></div><div id="scanner-stock-day"><p class="hint">Waiting for current-session price and news verification. No definite stock is possible without evidence.</p></div></article>
           <div class="scanner-picks">
             <article class="panel scanner-pick buy"><div class="panel-title"><div><p class="eyebrow">LONG / BUY CANDIDATE</p><h2>Highest-ranked BUY</h2></div><span class="scanner-side buy">BUY</span></div><div id="scanner-top-buy" class="scanner-pick-body"><p class="muted">Awaiting verified session prices.</p></div></article>
@@ -68,7 +84,19 @@
           </div>
 
           <article class="panel scanner-quick-watchlist" aria-labelledby="scanner-all-title">
-            <div class="panel-title"><div><p class="eyebrow">YOUR ALWAYS-VISIBLE NSE STOCKS</p><h2 id="scanner-all-title">12 intraday stocks to watch</h2><p>All stocks are shown even before market data arrives. Use the provider chart to see available quotes; ranking uses only verified imported or entered prices.</p></div><span class="tiny-tag">12 NSE stocks</span></div>
+            <div class="panel-title"><div><p class="eyebrow">YOUR ALWAYS-VISIBLE NSE STOCKS</p><h2 id="scanner-all-title">NIFTY 50, BANK NIFTY & more stocks</h2><p>Browse the wider NSE symbol universe even before live market data arrives. Use the provider chart to see available quotes; ranking uses only verified imported or entered prices.</p></div><span class="tiny-tag" id="scanner-universe-size">Expanding stock universe</span></div>
+            <div class="scanner-index-controls">
+              <div class="control"><label for="scanner-index-filter">STOCK UNIVERSE</label><select id="scanner-index-filter">
+                <option value="ALL">All covered stocks</option>
+                <option value="NIFTY50">NIFTY 50</option>
+                <option value="BANKNIFTY">BANK NIFTY</option>
+                <option value="NEXT50">NIFTY NEXT 50</option>
+                <option value="MIDCAP50">NIFTY MIDCAP 50</option>
+                <option value="STARTER">Additional watchlist</option>
+              </select></div>
+              <div class="control"><label for="scanner-index-search">SEARCH STOCK</label><input id="scanner-index-search" type="search" placeholder="Search NSE ticker or company name"></div>
+              <div class="scanner-index-meta"><strong id="scanner-universe-count">Loading wider NSE coverage…</strong><small id="scanner-universe-source">Official membership refresh pending; check source date.</small></div>
+            </div>
             <div class="scanner-live-row">
               <div><strong id="scanner-refresh-status">Checking latest research…</strong><small id="scanner-refresh-time">Refreshes research every 5 minutes while this page is open</small></div>
               <div class="scanner-next-refresh"><span id="scanner-refresh-countdown">Next refresh · 05:00</span><span class="scanner-live-dot" aria-hidden="true"></span></div>
@@ -87,7 +115,7 @@
               <article class="scanner-symbol-card"><div class="scanner-symbol-top"><strong>WIPRO</strong><span class="scanner-side wait">DATA NEEDED</span></div><p>Wipro</p><div class="scanner-symbol-price"><b>—</b><small>No verified price yet</small></div><div class="scanner-symbol-links"><a href="https://in.tradingview.com/chart/?symbol=NSE%3AWIPRO" target="_blank" rel="noopener noreferrer">Provider chart ↗</a><a href="https://news.google.com/search?q=WIPRO%20NSE%20stock%20news" target="_blank" rel="noopener noreferrer">News ↗</a></div></article>
               <article class="scanner-symbol-card"><div class="scanner-symbol-top"><strong>MARUTI</strong><span class="scanner-side wait">DATA NEEDED</span></div><p>Maruti Suzuki</p><div class="scanner-symbol-price"><b>—</b><small>No verified price yet</small></div><div class="scanner-symbol-links"><a href="https://in.tradingview.com/chart/?symbol=NSE%3AMARUTI" target="_blank" rel="noopener noreferrer">Provider chart ↗</a><a href="https://news.google.com/search?q=MARUTI%20NSE%20stock%20news" target="_blank" rel="noopener noreferrer">News ↗</a></div></article>
             </div>
-            <p class="hint">Prices are not auto-imported from third-party charts. “WAITING FOR VERIFIED PRICES” means the stock is visible but not eligible for a trade signal. These twelve names are a fixed watchlist, <strong>not twelve buy recommendations.</strong></p>
+            <p class="hint">Prices are not auto-imported from third-party charts. “WAITING FOR VERIFIED PRICES” means the stock is visible but not eligible for a trade signal. Coverage is refreshed from official index lists when available; starter symbols are not verified index memberships. <strong>not twelve buy recommendations.</strong></p>
           </article>
           <article class="panel scanner-market-quotes" aria-labelledby="scanner-quotes-title">
             <div class="panel-title"><div><h2 id="scanner-quotes-title">NSE market quotes · TradingView</h2><p>Embedded third-party provider view. Data availability, exchange coverage and delay depend on provider licensing.</p></div><a class="text-link" href="https://in.tradingview.com/markets/stocks-india/market-movers-active/" target="_blank" rel="noopener noreferrer">Open India market ↗</a></div>
