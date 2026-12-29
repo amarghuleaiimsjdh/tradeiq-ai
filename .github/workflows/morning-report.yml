@@ -8,6 +8,8 @@ on:
       - "scripts/fetch_news.py"
       - "tests/test_news.py"
       - "tests/test_scanner.cjs"
+      - "tests/test_morning_top6.cjs"
+      - "assets/morning-top6.js"
       - "tests/test_intraday_visibility.cjs"
       - "scripts/groww_private_bridge.py"
       - "tests/test_groww_bridge.py"
@@ -22,8 +24,8 @@ on:
       - ".github/workflows/morning-report.yml"
   workflow_dispatch:
   schedule:
-    # 08:45 IST morning preparation; 09:25 IST pre-open-window news.
-    - cron: '15,55 3 * * 1-5'
+    # 08:45, 09:05 and 09:25 IST: headlines before the 09:30 trader review.
+    - cron: '15,35,55 3 * * 1-5'
     # NSE full-day: every five minutes 09:30–15:25 IST (04:00–09:55 UTC).
     - cron: '*/5 4-9 * * 1-5'
     # Final market-close news check at 15:30 IST. GitHub scheduling is best effort.
@@ -52,7 +54,7 @@ jobs:
       - name: Run mathematical/report unit tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Check JavaScript calculation and scanner tests
-        run: node --test tests/test_calc.cjs tests/test_scanner.cjs tests/test_longterm_markets.cjs tests/test_intraday_visibility.cjs tests/test_forex_scanner.cjs
+        run: node --test tests/test_calc.cjs tests/test_scanner.cjs tests/test_longterm_markets.cjs tests/test_intraday_visibility.cjs tests/test_forex_scanner.cjs tests/test_morning_top6.cjs
       - name: Collect attributed public headline links
         run: python scripts/fetch_news.py
       - name: Generate validated data-aware report
