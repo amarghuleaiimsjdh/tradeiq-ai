@@ -5,6 +5,7 @@ RSS headlines are attributed and linked, not analyzed as bullish/bearish signals
 No NSE price quotes are collected, copied or inferred here.
 """
 import json
+import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -29,7 +30,22 @@ TERMS = {
     "MARUTI": "Maruti Suzuki shares stock",
 }
 
-def parse_feed(xml_bytes, now):
+NAME_MATCH = {
+    "RELIANCE": r"\breliance\b",
+    "TCS": r"\btcs\b|tata consultancy",
+    "HDFCBANK": r"hdfc bank|hdfcbank",
+    "ICICIBANK": r"icici bank|icicibank",
+    "INFY": r"\binfosys\b|\binfy\b",
+    "SBIN": r"state bank of india|\bsbi\b|\bsbin\b",
+    "BHARTIARTL": r"airtel|\bbharti\b",
+    "ITC": r"\bitc\b",
+    "LT": r"larsen|l&t",
+    "AXISBANK": r"axis bank|axisbank",
+    "WIPRO": r"\bwipro\b",
+    "MARUTI": r"\bmaruti\b",
+}
+
+def parse_feed(xml_bytes, now, symbol=None):
     root = ET.fromstring(xml_bytes)
     result = []
     for item in root.findall(".//channel/item")[:15]:
@@ -38,6 +54,10 @@ def parse_feed(xml_bytes, now):
         source = " ".join((item.findtext("source") or "Unknown publisher").split())[:70]
         pubdate = (item.findtext("pubDate") or "").strip()
         if not (headline and url.startswith("https://news.google.com/")):
+            continue
+        if symbol and not re.search(NAME_MATCH[symbol], headline, re.IGNORECASE):
+            continue
+        if re.search(r"(Live NSE:|Stock Price & Chart|Historical Share Price|Share Price History)", headline, re.IGNORECASE):
             continue
         try:
             moment = parsedate_to_datetime(pubdate).astimezone(timezone.utc)
@@ -61,7 +81,7 @@ def generate(now=None, opener=None):
         try:
             with opener(request, timeout=8) as response:
                 content = response.read(220_000)
-            entries[symbol] = parse_feed(content, now)
+            entries[symbol] = parse_feed(content, now, symbol)
         except (OSError, ValueError, ET.ParseError, TimeoutError) as error:
             entries[symbol] = []
             failures.append(symbol + ": " + type(error).__name__)
