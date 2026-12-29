@@ -2,7 +2,7 @@
 
 ## What the website currently supports
 
-TradeIQ displays the current official NSE NIFTY 50, BANK NIFTY, NIFTY Next 50 and NIFTY Midcap 50 constituent groups, plus a separately labelled starter watchlist. It can rank five evidence-checked BUY/SHORT scenarios and compute mathematical 1:3 entry, stop and target levels from a valid authenticated market-data source.
+TradeIQ displays the current official NSE NIFTY 500, NIFTY 50, BANK NIFTY, NIFTY Next 50 and NIFTY Midcap 50 constituent groups, plus a separately labelled starter watchlist. It can rank five evidence-checked BUY/SHORT scenarios and compute mathematical 1:3 entry, stop and target levels from a valid authenticated market-data source.
 
 **A real-time broker/exchange five-minute OHLCV feed has NOT been connected.** The TradingView market quotes widget is a separate, potentially delayed chart and cannot be scraped to generate trade signals. Until approved market candles are available, five blank or NO SIGNAL rows are correct.
 
