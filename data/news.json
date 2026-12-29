@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T10:21:28Z",
+  "generated_at": "2026-12-29T10:22:27Z",
   "data_type": "public_news_headline_links_only",
   "source": "Google News RSS / linked publishers",
   "status": "ok",
@@ -8,16 +8,16 @@
   "items_by_symbol": {
     "RELIANCE": [
       {
-        "headline": "Reliance Industries Q2FY27 Results: EBITDA beats estimates by 9%; GS maintains Buy - scanx.trade",
-        "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPc19xMzRtYVpXcGc5aklTVlhXcjlqZHJzalBiaDZkNmRhNkFaVFhqajhwZ21GZWlJRjJnbHN5MFdlNzRERWM0YmN4Q0xSZ090Ql9fSXFyRi1wZ2RDWnVOcm8ybjhMN1NXbl9IUzE3UFk4aDQ5MFh0T2M5Rl9uVFM0Q1pEUEZZNUppN3JVbEoxMXhvNEdCcEc4Q3hSSlI3b3c1UV9PWUc0LUZSNDJNQkRJNkpGSjFtRVBRYXlJU3MzY1FaQzA?oc=5",
-        "published_at": "2026-12-28T22:29:51Z"
-      },
-      {
         "headline": "Reliance Industries Limited takes direct 50.94% Network18 stake - Multibagg AI",
         "publisher": "Multibagg AI",
         "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOd3lXbGR2R0RXZnl4dEdyNVJXN3N1Yy1IbDNHbGZ6ekFPU192OEIzWHh5emVER0xKZkxqT3ZsRy1hbjc0cWJDYVhXd3V1bVVvTTJGZXYxX094RV9iWjNmQk9xdU5Jb3JCRjFka1RkSFVtOHMtQ3o4S3UwUkl2Q3o4aTNSN2RnQTgyZGx0X2Q4NjE0TkJMSmhNc0JGSHJjM3ZwLVVWdE93?oc=5",
         "published_at": "2026-12-29T04:47:36Z"
+      },
+      {
+        "headline": "Reliance Industries seeks nod for ₹1.45 lakh crore RPTs and new business - scanx.trade",
+        "publisher": "scanx.trade",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVzV0bnNBRGVqOWVYX0ZXdjQyVUF1dlVpaDVfQVBfQWpXejBHZ29ETUZPTFQyWjZUUERVbU5XcWZMMUh5V216RFR0aFA1NUI4NFd1Q0E4NHdqVm1VNGNzYWNHeXlzUWZaeEt5NTdXX3prajdaUElRclgyX2YtN1NZNllUYURNQmhDWkZXemtJcHJCcmtCVGVpSUhraGdySW5KTEstRHNqTzRxblpuTTBwcldGWQ?oc=5",
+        "published_at": "2026-12-28T22:29:42Z"
       },
       {
         "headline": "Stocks to Watch Today: Yes Bank, Bank of India, Axis Bank, Bharat Forge, Reliance Industries and More on 28 December 2026 - Kotak Neo",
@@ -206,12 +206,6 @@
         "publisher": "scanx.trade",
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObmNIUm9LUGZEdDNfZ2FPWXE2U21zUEV3M1FGdDhoRVBGUno1M0RhVmpITVZ1ZDJZNzZXeVBMNTVoTXdhXzE5eHNvbVdRM003ZERLZ1ppc1hGX28zdXpadVBkMGNkaXNQNU43djJGQmZFWHVDdWU3Y2x1ZlZNci1TZzFpb3BiMURsTmhDZFFIWEszbVljamkzeEgtcGJrYjgya1UyQ3lHekJMbzNNZks5Sl9rS1NjVUhpZzhWSg?oc=5",
         "published_at": "2026-12-28T22:31:02Z"
-      },
-      {
-        "headline": "Ex-Wipro employee failed UPSC 4 times. But her husband did not give up, took over household duties. In 5th - The Economic Times",
-        "publisher": "The Economic Times",
-        "url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxNV1k4bmFOYXlSQmNfWmxzX0o2VFZHZ3Nrd1hsNUxJQTFic1Z1cVBBcHhMZHBiSWR5V0tvbmNqOFYxSnhqZ29vdnR3SjNFTHE1dVJZdVRHam50REQ3QktwdmhjSDM3OVA5ZUxla0tQTVBVWEM3NjNYOFpKdTF6QTZmTVNTMWU2TmVhc1ZUaTZRVEVrVEpkckdJUUNIbC1DbWlwZW5zenNIUXZaQTFnc016bjBJcnlEWm1TQWRVQmcxelRySW5kQUoxZE4tNDRSelRwRHRaVWY3d085RGZJaTJ5WWo4aGVyTzlJT01xSkhPOXlkVGxSVEdWUWp3VzFTcENESEloT1Fmalk5UThhSE1keXBrS09ibk1iZUJESTcybWZUd3JJV0c5cDIzcm9QMnZZVWRzb1RSNlFsQk5SYTE3WUZmMXFvajJCczMxSWJwTi1SN0JqZVBF0gHXAkFVX3lxTE1XWThuYU5heVJCY19abHNfSjZUVkdnc2t3WGw1TElBMWJzVnVxUEFweExkcGJJZHlXS29uY2o4VjFKeGpnb292dHdKM0VMcTV1Ull1VEdqbnRERDdCS3B2aGNIMzc5UDllTGVrS1BNUFVYQzc2M1g4Wkp1MXpBNmZNU1MxZTZOZWFzVlRpNlFURWtUSmRyR0lRQ0hsLUNtaXBlbnN6c0hRdlpBMWdzTXpuMElyeURabVNBZFVCZzF6VHJJbmRBSjFkTi00NFJ6VHBEdFpVZjd3TzlEZklpMnlZajhoZXJPOUlPTXFKSE85eWRUbFJUR1ZRandXMVNwQ0RISWhPUWZqWTlROGFITWR5cGtLT2JuTWJlQkRJNzJtZlR3cklXRzlwMjNyb1AydllVZHNvVFI2UWxCTlJhMTdZRmYxcW9qMkJzMzFJYnBOLVI3QmplUEU?oc=5",
-        "published_at": "2026-12-29T07:34:00Z"
       }
     ],
     "MARUTI": [
