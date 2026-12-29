@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T10:03:42Z",
+  "generated_at": "2026-12-29T10:20:08Z",
   "data_type": "public_news_headline_links_only",
   "source": "Google News RSS / linked publishers",
   "status": "ok",
@@ -96,7 +96,7 @@
       {
         "headline": "Sensex Today Trades Higher | Nifty Above 25,400 | Bharat Elec & Infosys Top Gainer - Equitymaster",
         "publisher": "Equitymaster",
-        "url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxNOGlPVXNIRU9GMUFLV1BSQmJibUVfTkpKTWpqMVR1c2FPZER6OE9jSnpnLUZZNnl0RG4tYjdyWlBnV25CSkZnVlpwd0tBb0pGcklJOS01MTZYQjczeFY3R1FNUDF2ZGxSNUFQbWxYa2FlRzJsQUNqdXRYemZtWXoxRUVqN3lUZVMzTmRrSk5UQUlGRmo3bW5vRGxXcjVINlNGY0FRQ1d6WjQ5bTd1YkVkWkxiYnphbW5WRDI4ejJNM2E3ZGd4d3M1NkhBY2pXWVJXaDB5eUQwWkVDY3ZDNHhyRy0zaWx2VVQxQmZlLVdMLWF6eXJmcGRIRWQtN0o1aTFXckc4OGhOOXVuZ2RFWnRsQUN0aFA2aXJmaGV2ZFR6NGpITTktSldxM0VQSC1LdzVCaGhFQVpHMVR2S01qb3lBSmlEdFhpRlk?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxNOGRfcWJsbmotNzlHM0hPQjdMSGQ0RnRBLUkzQmpXaWxLRmY5bzZXNHZlaDVvbkNQM3B2M0FQSTdBYVFlV2Vxck00ek54T2MwbTJRYUR5YndMOGZYSWlfM0ZJMHZvMHVSbW1lMXhuSkluQVA0NVI3ZkdkWTZOR1BENXh6YTBjSDZqaTk5Q0p3eERKQ1JERnlRcjZlTHVIRHk4UEowVTAyUFlGRV9sRW9mXzhXT3VQVFozLTd5MWRIUUV1LUJxcGhmTzIxYURjeUlmNmFPUDN6d0d5TlpwOFRBTTNhNmtPWUVvSmFrMG1GRzhMenc2Z2RTYkpIa2pmRUU5ZllCVDB6TWJJOG1UYmMteFppV0UzX2RzOEtVdmFDN3NHSXE4bFZ3U0NTY1hNUTlSWVhiaTBsdmwxZw?oc=5",
         "published_at": "2026-12-29T04:51:31Z"
       }
     ],
@@ -210,16 +210,16 @@
     ],
     "MARUTI": [
       {
-        "headline": "Maruti Suzuki FY26 Results: ₹140 Dividend, Record Revenue & Investor Call - scanx.trade",
-        "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSTRXbzVDaVJpRWUzcTd5S2p4bnRXVlNmYWtZTmFFQlhzV25tVXhNVzVFQUtpTWlhUndrMnh0czB2SjNMR2s1UVBoSjhSZlMxT0J0eFFRX2pfWWxHYzFPZjlmMUN5OUxKVXpNeUl4dmliOElRZHFsb2g3U01rWUJDZ18tekFlZHB6UU0xMFZ3bW9oTnRFdDNFR2JKT1g0WnFtY25FLThkdnJ0MDQ?oc=5",
-        "published_at": "2026-12-28T23:27:12Z"
-      },
-      {
         "headline": "P/E at 30.76 vs Industry's 24.95: What the Data Shows for Maruti Suzuki India Ltd - MarketsMojo",
         "publisher": "MarketsMojo",
         "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQOUhDWVp6aEdoTUh2dnhNV3phZXp0MjBwYkJjOVJtT0tVQ1MwMWJENm9CSnI0RHIyMkJIaUJPdWRrQy00NExHRXRlWHNBRW5yR0sxR0luMUR5ZHZsV3dnZjdiWXZ1V1htUEFjdnZCZkh0WHhIenVWSGdjT1lhNWdCUVdKNU1GOGR6STNQRDJEa1pScWtpNXNCOVo3QjFIVkNIWG1VSUtIMVZycl9Qb3VJOG1pVGFPM1VCN1RROG1rRzBxa2c?oc=5",
         "published_at": "2026-12-29T03:51:02Z"
+      },
+      {
+        "headline": "Maruti Suzuki India slides Monday, underperforms market - MarketWatch",
+        "publisher": "MarketWatch",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNY3BBXzF3M3NTV0JJVkVoTmFFMkhvT01lOU1iMmRMYlQ5UXcyVllSQTkwaHhRWDlBTk44aGFpUlIydXV0dTV4Um5ZZkVPOG5ra1FiTnVXbGJFeDlfaENUV2QzRzlBR2RFS2tZY2RmTm4xMUtOcTZ5WHVoekJZZmlWcEt6R1prellVSUNBdVJuV19PZFhWdXFRbHNpQVFKcjFUcUpNU3EweENxdmdTTFFB?oc=5",
+        "published_at": "2026-12-28T10:33:00Z"
       }
     ]
   },
