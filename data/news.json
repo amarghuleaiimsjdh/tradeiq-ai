@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T09:34:52Z",
+  "generated_at": "2026-12-29T09:35:35Z",
   "data_type": "public_news_headline_links_only",
   "source": "Google News RSS / linked publishers",
   "status": "ok",
@@ -88,16 +88,16 @@
         "published_at": "2026-12-29T04:41:39Z"
       },
       {
-        "headline": "Infosys (INFY) Paid ₹1,800 a Share to Buy Back; Now ₹1,084 - FourWeekMBA",
-        "publisher": "FourWeekMBA",
-        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1IQVRGNzVUZFdscGhtQi1fREZzemVvT0x6ZnVHZTBVWi1KY1VoclNPcWdHdjFJRFk4YU44dGptTlYzOUNZR0diWUc0WXI5VHoyRWFMSHJMdGFKTWVyNzhyNWR5Y29rRVFSc3hicDdGdkFKUnpWU1QtMnRldVQ?oc=5",
-        "published_at": "2026-12-29T08:28:13Z"
-      },
-      {
         "headline": "BT Opening Bell: Sensex falls 200 pts, Nifty below 25,300; BEL, PowerGrid, Infosys top losers - Business Today",
         "publisher": "Business Today",
         "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNVEx3WHMxWlFCeGgyNmM2S3RKZWExQ3Q0TjRzZDNqUkhWTUZkc1lwM2cweFZadHV3Wjd6WUZjeTA3TE9VV0Jya2diLUJhMldyRm9tNWtOblNha3ZZb0Y4UlMwdTdpTXMyeEZQVVFjNk85TzBIZDJiWTlWY3liX0VUSEdQM3BLTndVVHR3ckI0TTMxZFRham91eTBoSEhWdlVCS0FOdzJnTzFWalNYSnI2S2c2VkxocUhTNjlHaXpsd1JmZGNpaEtzMkk2NWhBdVE1VWJ5akk2YV9MVkFndHIyVzRDZGVKNFBsTEpv0gHwAUFVX3lxTE0yMUFYOHIwakVBU3hzZ1lYT19acElMRDU0S3RSNTRDdjkxc2k4TnB2ODUwY25LQllBOW5VbEJJOXBOWHo1RDhpeVdXUkFhWm9HTURVSXBJTkNKRzl5NTdURnBBdGZfVGpQUi1SMmRYaFFBNUZGMWhLSXVUYVF5Znl1ZWdGWVFGV1dsVkhpd2dwaXRqVHVIcHFFWFBRSnYxdmdhMndMaERWZ1VGaTBKVU9SQXhEbWZaaDRuelVvTHVnQS1ic1VNam12dlFhcXRmRXlXSnpyaDh1WjlZVVFMMXAzdWRiV0gzZ0lDVDJIMFhocg?oc=5",
         "published_at": "2026-12-29T04:11:51Z"
+      },
+      {
+        "headline": "Sensex Today Trades Higher | Nifty Above 25,400 | Bharat Elec & Infosys Top Gainer - Equitymaster",
+        "publisher": "Equitymaster",
+        "url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxNOGlPVXNIRU9GMUFLV1BSQmJibUVfTkpKTWpqMVR1c2FPZER6OE9jSnpnLUZZNnl0RG4tYjdyWlBnV25CSkZnVlpwd0tBb0pGcklJOS01MTZYQjczeFY3R1FNUDF2ZGxSNUFQbWxYa2FlRzJsQUNqdXRYemZtWXoxRUVqN3lUZVMzTmRrSk5UQUlGRmo3bW5vRGxXcjVINlNGY0FRQ1d6WjQ5bTd1YkVkWkxiYnphbW5WRDI4ejJNM2E3ZGd4d3M1NkhBY2pXWVJXaDB5eUQwWkVDY3ZDNHhyRy0zaWx2VVQxQmZlLVdMLWF6eXJmcGRIRWQtN0o1aTFXckc4OGhOOXVuZ2RFWnRsQUN0aFA2aXJmaGV2ZFR6NGpITTktSldxM0VQSC1LdzVCaGhFQVpHMVR2S01qb3lBSmlEdFhpRlk?oc=5",
+        "published_at": "2026-12-29T04:51:31Z"
       }
     ],
     "SBIN": [
@@ -216,22 +216,16 @@
     ],
     "MARUTI": [
       {
-        "headline": "Maruti Suzuki India Ltd. Futures: Live Maruti Suzuki India Ltd. Futures Contract Prices - NDTV Profit",
-        "publisher": "NDTV Profit",
-        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9kTnltQkZ5eFVlaVhWc1pqdllHczBrY3dFTXBUalBtdW5UbXpyUEU4SHJtYnp0SV9CeHQ5ZnZFUXpiVUV4S3B3SDdwTXFvWVVrMUJCMGNiRGQwMW5SQ2ltdWdTWGY1eEFha1E?oc=5",
-        "published_at": "2026-12-29T06:32:57Z"
-      },
-      {
-        "headline": "Maruti Suzuki FY26 Results: ₹140 Dividend, Record Revenue & Investor Call - scanx.trade",
-        "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSTRXbzVDaVJpRWUzcTd5S2p4bnRXVlNmYWtZTmFFQlhzV25tVXhNVzVFQUtpTWlhUndrMnh0czB2SjNMR2s1UVBoSjhSZlMxT0J0eFFRX2pfWWxHYzFPZjlmMUN5OUxKVXpNeUl4dmliOElRZHFsb2g3U01rWUJDZ18tekFlZHB6UU0xMFZ3bW9oTnRFdDNFR2JKT1g0WnFtY25FLThkdnJ0MDQ?oc=5",
-        "published_at": "2026-12-28T23:27:12Z"
-      },
-      {
         "headline": "P/E at 30.76 vs Industry's 24.95: What the Data Shows for Maruti Suzuki India Ltd - MarketsMojo",
         "publisher": "MarketsMojo",
         "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQOUhDWVp6aEdoTUh2dnhNV3phZXp0MjBwYkJjOVJtT0tVQ1MwMWJENm9CSnI0RHIyMkJIaUJPdWRrQy00NExHRXRlWHNBRW5yR0sxR0luMUR5ZHZsV3dnZjdiWXZ1V1htUEFjdnZCZkh0WHhIenVWSGdjT1lhNWdCUVdKNU1GOGR6STNQRDJEa1pScWtpNXNCOVo3QjFIVkNIWG1VSUtIMVZycl9Qb3VJOG1pVGFPM1VCN1RROG1rRzBxa2c?oc=5",
         "published_at": "2026-12-29T03:51:02Z"
+      },
+      {
+        "headline": "Maruti Suzuki India slides Monday, underperforms market - MarketWatch",
+        "publisher": "MarketWatch",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNY3BBXzF3M3NTV0JJVkVoTmFFMkhvT01lOU1iMmRMYlQ5UXcyVllSQTkwaHhRWDlBTk44aGFpUlIydXV0dTV4Um5ZZkVPOG5ra1FiTnVXbGJFeDlfaENUV2QzRzlBR2RFS2tZY2RmTm4xMUtOcTZ5WHVoekJZZmlWcEt6R1prellVSUNBdVJuV19PZFhWdXFRbHNpQVFKcjFUcUpNU3EweENxdmdTTFFB?oc=5",
+        "published_at": "2026-12-28T10:33:00Z"
       }
     ]
   },
