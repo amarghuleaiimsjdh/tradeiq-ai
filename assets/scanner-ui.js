@@ -113,6 +113,15 @@ async function refreshApprovedFeed(){
  render();
 }
 function renderTopFive(ranked){
+ const privateSignals=verifiedGrowwTechnical(localGrowwSession);
+ if(privateSignals.length){
+  const table=$('scanner-five-results'),summary=$('scanner-five-summary'),time=$('scanner-five-time'),tag=$('scanner-five-feed-status');
+  if(table)table.innerHTML=privateSignals.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+esc(x.symbol)+'</strong></td><td><span class="scanner-side '+(x.side==='BUY'?'buy':'short')+'">'+x.side+'</span></td><td class="scanner-number">'+cash(x.entry)+'</td><td class="scanner-number">'+cash(x.stop)+'</td><td class="scanner-number">'+cash(x.target)+'</td><td class="scanner-why"><b>TECHNICAL WATCH</b> · News unverified · '+x.score+'/100 checklist</td></tr>').join('');
+  if(summary)summary.textContent=privateSignals.length+' Groww private technical setups · trade calls NOT independently news-verified';
+  if(time)time.textContent='Verified private price source; independent news, broker permissions and fill prices MUST be checked. Not a 99.999999% accurate trading system.';
+  if(tag)tag.textContent='GROWW PRIVATE · TECHNICAL ONLY';
+  return;
+ }
  const ready=ranked.filter(x=>x.ready&&['BUY','SHORT'].includes(x.side)).slice(0,5);
  const table=$('scanner-five-results'),summary=$('scanner-five-summary'),time=$('scanner-five-time');
  if(!table)return;
@@ -125,6 +134,48 @@ function renderTopFive(ranked){
  table.innerHTML=ready.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+esc(x.symbol)+'</strong><small class="muted"> '+esc(nameOf(x.symbol))+'</small></td><td><span class="scanner-side '+(x.side==='BUY'?'buy':'short')+'">'+esc(x.side)+'</span></td><td class="scanner-number">'+cash(x.entry)+'</td><td class="scanner-number">'+cash(x.stop)+'</td><td class="scanner-number">'+cash(x.target)+'</td><td>'+x.score+'/100 · <b>CHECKLIST PASSED</b></td></tr>').join('');
  if(summary)summary.textContent=ready.length+' of 5 eligible morning setups · ranked across '+S.WATCH.length+' tracked symbols';
  if(time)time.textContent='Five-minute opening-range breakout checks are reliable only after relevant completed market candles arrive. Scores describe conditions, not probabilities.';
+}
+
+
+/* Groww personal market data is accessible only from a localhost-only companion.
+   Never send Groww tokens to the GitHub Pages website or publish client data to a repo. */
+const GROWW_PRIVATE_ENDPOINT='http://127.0.0.1:8765/feed';
+let localGrowwSession=null,localGrowwCheckedAt=0;
+function verifiedGrowwTechnical(feed){
+ if(!feed||feed.private_session!==true||feed.source!=='Groww personal account · private localhost only')return [];
+ if(!dateTimeRecent(feed.generated_at,10*60000)||!Array.isArray(feed.signals)||feed.signals.length>5)return [];
+ const today=S.clockIST().day,day=String(feed.as_of_ist||'').slice(0,10);
+ if(day!==today)return [];
+ const result=[];
+ for(const s of feed.signals){
+  if(!s||!S.WATCH.includes(s.symbol)||!['BUY','SHORT'].includes(s.side)||s.status!=='TECHNICAL_WATCH_NEWS_UNVERIFIED')continue;
+  const nums=['entry','stop','target','score'].map(k=>Number(s[k]));
+  if(nums.some(x=>!Number.isFinite(x)||x<=0))continue;
+  const [entry,stop,target,score]=nums,risk=Math.abs(entry-stop);
+  if(risk<=0||score>100||risk/entry>0.015)continue;
+  if(s.side==='BUY'&&!(stop<entry&&target>entry)||s.side==='SHORT'&&!(stop>entry&&target<entry))continue;
+  if(Math.abs(Math.abs(target-entry)/risk-3)>0.06)continue;
+  result.push({symbol:s.symbol,side:s.side,entry,stop,target,score});
+ }
+ return result.sort((a,b)=>b.score-a.score).slice(0,5);
+}
+async function refreshGrowwBridge(){
+ let response=null;
+ try{
+  const res=await fetch(GROWW_PRIVATE_ENDPOINT,{cache:'no-store',mode:'cors'});
+  if(!res.ok)throw Error('Private Groww bridge unavailable');
+  response=await res.json();
+ }catch{/* Local loopback permissions or bridge not running; keep public dashboard functional. */}
+ localGrowwSession=response&&response.private_session===true?response:null;
+ localGrowwCheckedAt=Date.now();
+ const tag=$('scanner-groww-status'),description=$('scanner-groww-desc'),checked=$('scanner-groww-checked');
+ if(tag)tag.textContent=localGrowwSession?'PRIVATE BRIDGE FOUND':'NOT CONNECTED';
+ if(description)description.textContent=localGrowwSession?
+   (localGrowwSession.status==='initializing'?'Groww private scanner is fetching authorised market candles…':
+    (localGrowwSession.scanned||0)+' symbols checked in the private session; '+verifiedGrowwTechnical(localGrowwSession).length+' technical setups available. Read news separately before trading.'):
+   'Private Groww feed not connected or unavailable to this browser. No live trading recommendations are generated.';
+ if(checked)checked.textContent='Last bridge check '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST · local browser only';
+ render();
 }
 
 const REFRESH_EVERY_MS=5*60*1000;
@@ -169,7 +220,7 @@ async function fiveMinuteRefresh(){
  lastCheckedAt=Date.now();nextRefreshAt=lastCheckedAt+REFRESH_EVERY_MS;
  const status=$('scanner-refresh-status');if(status)status.textContent='Checking latest news and saved stock inputs…';
  renderRefreshClock();render();
- try{await refreshUniverse();await Promise.allSettled([refreshNews(),refreshApprovedFeed()]);}finally{
+ try{await refreshUniverse();await Promise.allSettled([refreshNews(),refreshApprovedFeed(),refreshGrowwBridge()]);}finally{
   refreshing=false;
   const completed=$('scanner-refresh-status');
   if(completed)completed.textContent='5-minute research check complete · '+S.WATCH.length+' stocks visible';
@@ -258,6 +309,6 @@ function renderNews(){
  if(!list.length){el.innerHTML='<p class="hint">No fresh attributed headlines are available from the automated feed. Browse the source directly; do not assume there is no news.</p><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://news.google.com/search?q=Indian%20NSE%20stocks">Open Google News ↗</a>';return;}
  el.innerHTML=list.slice(0,8).map(a=>'<div class="scanner-news-item"><a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'"><span class="news-sym">'+esc(a.symbol)+'</span>'+esc(a.headline||'Read publisher article')+' ↗</a><small>'+esc(a.publisher||'Publisher')+' · '+esc(new Date(a.published_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))+' IST</small></div>').join('');
 }
-function init(){if(!$('scanner-results'))return;load();setupManual();$('scanner-index-filter').addEventListener('change',e=>{indexMode=e.target.value;render();});$('scanner-index-search').addEventListener('input',e=>{indexSearch=e.target.value;render();});embedNseQuotes();render();fiveMinuteRefresh();window.addEventListener('focus',()=>{render();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();});setInterval(render,60000);setInterval(()=>{renderRefreshClock();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();},1000);}
+function init(){if(!$('scanner-results'))return;load();setupManual();$('scanner-groww-check').addEventListener('click',refreshGrowwBridge);$('scanner-index-filter').addEventListener('change',e=>{indexMode=e.target.value;render();});$('scanner-index-search').addEventListener('input',e=>{indexSearch=e.target.value;render();});embedNseQuotes();render();fiveMinuteRefresh();window.addEventListener('focus',()=>{render();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();});setInterval(render,60000);setInterval(()=>{renderRefreshClock();if(Date.now()>=nextRefreshAt)fiveMinuteRefresh();},1000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
