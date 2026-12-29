@@ -38,7 +38,7 @@ The zero-order-placement Python module is in **scripts/groww_private_bridge.py**
        try { $env:GROWW_ACCESS_TOKEN = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr) }
        finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr) }
 
-5. Start the service (only after 09:35 IST during exchange hours):
+5. Start the service during NSE's regular session, from approximately 09:35 until 15:30 IST (the first 5-minute breakout confirmation is normally available after 09:35):
 
        python scripts/groww_private_bridge.py --max-symbols 500
 
