@@ -8,6 +8,7 @@ on:
       - "scripts/fetch_news.py"
       - "tests/test_news.py"
       - "tests/test_scanner.cjs"
+      - "tests/test_intraday_visibility.cjs"
       - "assets/scanner-core.js"
       - "assets/longterm-core.js"
       - "assets/markets-core.js"
@@ -47,7 +48,7 @@ jobs:
       - name: Run mathematical/report unit tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Check JavaScript calculation and scanner tests
-        run: node --test tests/test_calc.cjs tests/test_scanner.cjs tests/test_longterm_markets.cjs
+        run: node --test tests/test_calc.cjs tests/test_scanner.cjs tests/test_longterm_markets.cjs tests/test_intraday_visibility.cjs
       - name: Collect attributed public headline links
         run: python scripts/fetch_news.py
       - name: Generate validated data-aware report
