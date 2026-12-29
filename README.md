@@ -5,6 +5,14 @@
 Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 
 
+## Full NSE market hours & global FX reference scanning (v6)
+
+The equity scanning restriction to 09:30–10:30 IST has been removed. **NSE CASH normal hours are 09:15–15:30 IST on exchange trading days.** Opening-range data is gathered 09:15–09:30; the first completed 09:30–09:35 five-minute candle becomes usable after 09:35. Fresh data can qualify through the afternoon; candidate scores expire when market data becomes stale or the session ends. The browser reloads available approved inputs every five minutes. GitHub's weekday public-news schedule now runs every five minutes 09:30–15:30 IST, best effort (not a guaranteed 5-minute market-data feed). **No intraday signal will be manufactured if the Groww account is not connected.**
+
+The **Forex desk** now has an independent five-minute FX research section for USDINR, EURINR, GBPINR, JPYINR, EURUSD, GBPUSD and USDJPY reference pairs. Global FX spot reference markets generally operate 24 hours a day across the working week (with venue/broker exceptions), **not according to the NSE stock timetable**. The scanner uses completed, current UTC-stamped, five-minute OHLC candles from user-imported permitted CSV or a separately licensed feed, and checks a previous-20-bar breakout, SMA trend and ATR14 stop-loss; a **1:3 target is only mathematical**. Download the CSV template directly in Forex. An empty/stale feed displays NO SIGNAL. TradingView's embedded FX charts do not automatically supply prices to the scanner.
+
+**Groww's own help centre says currency trading is currently not supported**, and Groww's Trading API currently lists CASH/FNO support, not Forex. Therefore the personal Groww API adapter does not power the Forex desk. Indian residents must only trade foreign exchange through permitted, appropriately authorised channels and instruments in accordance with RBI/FEMA rules. Global spot reference market hours do not imply that an offshore platform or CFD is permitted.
+
 ## Groww private market-data adapter (v5)
 
 The user trades with **Groww**, whose official paid trading API provides current quote data and five-minute historical candles (see https://groww.in/trade-api and https://groww.in/trade-api/docs/curl/backtesting).
@@ -27,11 +35,11 @@ On opening the scanner, Top 5 shows up to five strongest **checklist-qualified**
 
 ## Stock of the day, long-term research, forex and commodities (v3)
 
-**Intraday Stock of the Day (Morning scanner)**: Identifies ONE highest-ranked 09:30–10:30 IST BUY or SHORT research candidate only when fresh manual/CSV prices, opening-range breakout, VWAP, previous close, volume guardrail and checked news stance all pass. Otherwise: **No verified Stock of the Day**. A ranking score is not win probability. Intraday research universe: official NIFTY 50, BANK NIFTY, NIFTY Next 50, NIFTY Midcap 50, plus an additional starter watchlist; verified membership and publish dates appear in data/universe.json. This does NOT include every stock on NSE.
+**Intraday Stock of the Day (Full-session scanner)**: Identifies ONE highest-ranked 09:30–15:30 IST BUY or SHORT research candidate only when fresh manual/CSV prices, opening-range breakout, VWAP, previous close, volume guardrail and checked news stance all pass. Otherwise: **No verified Stock of the Day**. A ranking score is not win probability. Intraday research universe: official NIFTY 50, BANK NIFTY, NIFTY Next 50, NIFTY Midcap 50, plus an additional starter watchlist; verified membership and publish dates appear in data/universe.json. This does NOT include every stock on NSE.
 
 **Long-term investor desk (Long-term stock research)**: Ranks those 12 stocks using 200+ historical daily OHLC bars, SMA50/SMA200 trend, 50-session support reference, P/E, ROE, debt/equity, sales and profit growth, free cash flow, verified source URL and financial data age. The user imports daily prices via Stock research and records dated financial reports from company/stock-exchange filings. Only complete, recent, source-checked research qualifies for a top focus stock. Bank and financial-sector accounting and peer comparisons need independent review. The 1:3 level is illustrative risk math, NOT a return estimate.
 
-**Forex desk**: Reference TradingView charts for USDINR, EURINR, GBPINR and JPYINR plus LONG/SHORT 1:3 risk planning on user-entered actual contract inputs. A spot reference chart is not a broker-executable contract. Indian residents must follow RBI-permitted forex channels and purposes.
+**Forex desk**: Five-minute OHLC CSV technical research for seven reference pairs, plus TradingView reference charts and LONG/SHORT 1:3 risk planning on user-entered actual contract inputs. A spot reference chart is not a broker-executable contract. Indian residents must follow RBI-permitted forex channels and purposes.
 
 **Commodity desk**: MCX reference futures charts for gold, silver, crude oil, natural gas and copper, plus LONG/SHORT 1:3 planning. Verify contract month, exact lot/multiplier, tick value, required margin and expiry with the exchange/broker. Displayed reference charts are neither a licensed quote API nor execution instructions.
 
@@ -44,11 +52,11 @@ The **Morning intraday scanner now displays the official NIFTY 500, NIFTY 50, BA
 
 - When the page is open, a JavaScript timer checks saved snapshots and **reloads the latest published public news feed every five minutes**; the UI shows time since the last check and a countdown. Price-data validation is recalculated every minute to expire stale candidates.
 - The site shows a **separate TradingView Market Quotes widget** previewing a limited subset of NIFTY symbols, while every scanned stock has its own provider chart link. The widget has provider-controlled timing, availability and latency; TradeIQ does not read its quote values.
-- GitHub Actions is scheduled to collect company-news headline links at roughly 08:45, 09:25, and then **every five minutes from 09:30 to 10:30 IST on weekdays**. GitHub Actions is best effort, may skip/delay scheduled runs, and does not guarantee a published news update at every interval.
+- GitHub Actions is scheduled to collect company-news headline links at roughly 08:45, 09:25, and then **every five minutes from 09:30 to 15:30 IST on weekdays**. GitHub Actions is best effort, may skip/delay scheduled runs, and does not guarantee a published news update at every interval.
 - The timer **cannot produce live or five-minute NSE trading prices** by itself. For automatic price-driven shortlist updates, an appropriately licensed broker/exchange API and secure server integration would be necessary. The current free static GitHub Pages version supports manually entered broker snapshots or separately imported licensed OHLCV CSV, never fabricated quotes or win probabilities.
 - An embedded chart or watchlist might show delayed exchange prices. Use the broker's executable price to confirm a real market entry, stop and risk limits.
 
-## Morning intraday workflow (09:30–10:30 IST)
+## Full-session intraday workflow (09:15–15:30 IST)
 
 1. Open the website: the **Morning intraday scanner** is now the home page. Read the IST session indicator and market direction.
 2. Upload your own, authorized **5-minute intraday OHLCV CSV** covering 09:15, 09:20, 09:25 and 09:30+ (columns: `Symbol,Datetime,Open,High,Low,Close,Volume,PrevClose`). `PrevClose` is needed unless historical daily CSV was separately imported under Stock research.
@@ -61,14 +69,14 @@ The **Morning intraday scanner now displays the official NIFTY 500, NIFTY 50, BA
 ## Features
 
 - New responsive morning intraday scanner with top long/short candidates, 0–100 **setup checklist score (not win probability)**, mathematically calculated 1:3 levels, daily-context integration, news checks, short-side planning and CSV/manual market data input.
-- Public headline link monitor for 12 companies, attributed to linked publishers, best effort updates near 08:45 and 09:25, then every 5 minutes from 09:30 through 10:30 IST weekdays. No headline sentiment is invented.
+- Public headline link monitor for 12 companies, attributed to linked publishers, best effort updates near 08:45 and 09:25, then every 5 minutes from 09:30 through 15:30 IST weekdays. No headline sentiment is invented.
 
 - Responsive dark dashboard; 12 NSE stock watchlist in the older Overview page; NIFTY 50 and BANK NIFTY third-party TradingView embeds (quotes may be delayed/unavailable).
 - Optional *user-provided authorized* historical daily CSV import for local charts, SMA20, SMA50, Wilder RSI14, Wilder ATR14, 20-day support/resistance and source-date warnings.
 - Long-only ₹100,000 virtual paper account, manually entered hypothetical prices, cash and holding validation, cost-basis accounting, realized P&L.
 - Journal saved in localStorage, exported as CSV or backed up/restored as JSON.
 - Risk/reward and cash- and risk-capped position sizing calculators.
-- Scheduled morning plus intraday news/report workflow approximately **08:45 and 09:25, then every 5 minutes 09:30–10:30 IST Mon–Fri**, also manual `workflow_dispatch`. GitHub may delay or skip scheduled runs. The generator checks authorized input and *never invents* prices or trades.
+- Scheduled morning plus intraday news/report workflow approximately **08:45 and 09:25, then every 5 minutes 09:30–15:30 IST Mon–Fri**, also manual `workflow_dispatch`. GitHub may delay or skip scheduled runs. The generator checks authorized input and *never invents* prices or trades.
 - About, Contact, Privacy and Risk Disclaimer pages. No payments, ads, trackers, account creation, real trading or promises.
 
 ## Free deployment
@@ -101,7 +109,7 @@ GitHub Actions runs are best effort and may be late or skipped. For manual execu
 
 - TradingView widget market quotes cannot be extracted or used as a market-data API.
 - Morning report is non-advisory historical commentary, not stock recommendations.
-- **09:30–10:30 IST long/short candidate ranking is implemented**, but it requires imported or manually observed session prices; it is not an automated licensed live-price stock recommendation service.
+- **09:30–15:30 IST long/short candidate ranking is implemented**, but it requires imported or manually observed session prices; it is not an automated licensed live-price stock recommendation service.
 - News headline links are collected from Google News RSS where reachable, with source attribution and publication times. They are not validated as true or bullish/bearish until you check the publisher. For recommendations to others or commercialization, seek applicable SEBI/legal and exchange-licensing review first.
 - Browser clearing loses local journal unless exported. Paper prices are manually entered and not real execution prices. Taxes, slippage, fees and corporate actions are not modelled.
 
