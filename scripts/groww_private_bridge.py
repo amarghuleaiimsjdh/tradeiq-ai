@@ -187,6 +187,7 @@ class GrowwClient:
         return parse_candles(data, now)
 
 def scan_once(client, symbols, now=None, limit=5):
+    explicit_clock = now is not None
     now = clock_ist(now)
     result = []
     failures = 0
@@ -202,7 +203,7 @@ def scan_once(client, symbols, now=None, limit=5):
                     result.append(signal)
             except (ValueError, OSError, TimeoutError, KeyError, TypeError, AttributeError):
                 failures += 1
-    checked = clock_ist(now) if now is not None else clock_ist()
+    checked = now if explicit_clock else clock_ist()
     fresh = []
     for item in result:
         try:
