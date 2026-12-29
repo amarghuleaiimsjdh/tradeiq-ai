@@ -27,3 +27,13 @@ test('after NSE regular close, no newly trade-ready signals are shown',()=>{
  const r=S.analyse({...base,minute:925},{now:afterClose,newsBias:'positive'});
  assert.equal(r.ready,false);
 });
+
+test('a started but unfinished exchange 5-minute bar cannot trigger a trade-ready setup',()=>{
+ const early=new Date('2026-12-29T04:01:00Z'); // 09:31 IST
+ const x=S.analyse({...base,source:'APPROVED 5-MIN FEED · exchange provider'},{now:early,newsBias:'positive'});
+ assert.equal(x.ready,false);
+});
+test('completed five-minute exchange bar can pass at 09:35 IST',()=>{
+ const complete=S.analyse({...base,source:'APPROVED 5-MIN FEED · exchange provider'},{now,newsBias:'positive'});
+ assert.equal(complete.ready,true);
+});
