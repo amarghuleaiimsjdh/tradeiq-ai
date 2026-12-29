@@ -5,9 +5,17 @@
 Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 
 
+## Expanded intraday universe & Top 5 setup status (v4)
+
+The intraday scanner uses data/universe.json to follow four official public NSE index constituent files: **NIFTY 50, BANK NIFTY, NIFTY Next 50 and NIFTY Midcap 50**. Its curated STARTER group is shown separately and is **not** a verified index-membership list. Overlap is deduplicated: the latest refresh on 29 December 2026 included 186 unique NSE ticker symbols, of which 50 NIFTY 50, 14 BANK NIFTY, 50 Next 50 and 50 Midcap 50 (group counts overlap). Updates can change the total. The official membership refresh is scheduled near 08:40 IST Mon–Fri using scripts/fetch_universe.py and the dedicated universe-update workflow.
+
+On opening the scanner, Top 5 shows up to five strongest **checklist-qualified** current-session BUY or SHORT setups, in rank order, with **Entry, Stop and mathematical 1:3 Target**. The panel shows five **NO SIGNAL** placeholders when no sufficiently fresh and verified market data is connected. It never fabricates five recommendations to fill a list, and it may legitimately show fewer than five qualified setups. Intra-session news and user-supplied snapshots are checked every five minutes while the website is open. This is not a calibrated trade-success prediction.
+
+**Automatic execution-grade data remains a missing integration.** The placeholder data/scanner-feed.json is intentionally not_connected; a secure authorised provider must deliver complete 5-minute OHLCV, previous close and verified news checks. To connect live data safely without publishing private broker credentials or violating public-market-data display rights, see docs/MARKET_DATA_CONNECTION.md. The earliest fully confirmed 09:30 five-minute bar typically completes about **09:35 IST**, so an exact 09:30 trade-ready list based on closed 09:30 bars is not technically possible.
+
 ## Stock of the day, long-term research, forex and commodities (v3)
 
-**Intraday Stock of the Day (Morning scanner)**: Identifies ONE highest-ranked 09:30–10:30 IST BUY or SHORT research candidate only when fresh manual/CSV prices, opening-range breakout, VWAP, previous close, volume guardrail and checked news stance all pass. Otherwise: **No verified Stock of the Day**. A ranking score is not win probability. Current monitored universe: 12 NSE shares, not the entire exchange.
+**Intraday Stock of the Day (Morning scanner)**: Identifies ONE highest-ranked 09:30–10:30 IST BUY or SHORT research candidate only when fresh manual/CSV prices, opening-range breakout, VWAP, previous close, volume guardrail and checked news stance all pass. Otherwise: **No verified Stock of the Day**. A ranking score is not win probability. Intraday research universe: official NIFTY 50, BANK NIFTY, NIFTY Next 50, NIFTY Midcap 50, plus an additional starter watchlist; verified membership and publish dates appear in data/universe.json. This does NOT include every stock on NSE.
 
 **Long-term investor desk (Long-term stock research)**: Ranks those 12 stocks using 200+ historical daily OHLC bars, SMA50/SMA200 trend, 50-session support reference, P/E, ROE, debt/equity, sales and profit growth, free cash flow, verified source URL and financial data age. The user imports daily prices via Stock research and records dated financial reports from company/stock-exchange filings. Only complete, recent, source-checked research qualifies for a top focus stock. Bank and financial-sector accounting and peer comparisons need independent review. The 1:3 level is illustrative risk math, NOT a return estimate.
 
@@ -20,10 +28,10 @@ Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 
 ## Five-minute intraday watchlist refresh (visibility fix)
 
-The **Morning intraday scanner now permanently displays all 12 NSE symbols**, with a provider chart link and a company news link even if the user has not imported any prices. The cards are pre-rendered into the static HTML, so there is no blank results table solely because price inputs have not arrived.
+The **Morning intraday scanner now displays the official NIFTY 50, BANK NIFTY, Next 50 and Midcap 50 universe, plus additional labelled starter symbols**, with a provider chart link and a company news link even if the user has not imported any prices. The cards are pre-rendered into the static HTML, so there is no blank results table solely because price inputs have not arrived.
 
 - When the page is open, a JavaScript timer checks saved snapshots and **reloads the latest published public news feed every five minutes**; the UI shows time since the last check and a countdown. Price-data validation is recalculated every minute to expire stale candidates.
-- The site shows a **separate TradingView Market Quotes widget** for the twelve symbols. The widget has provider-controlled timing, availability and latency; TradeIQ does not read its quote values.
+- The site shows a **separate TradingView Market Quotes widget** previewing a limited subset of NIFTY symbols, while every scanned stock has its own provider chart link. The widget has provider-controlled timing, availability and latency; TradeIQ does not read its quote values.
 - GitHub Actions is scheduled to collect company-news headline links at roughly 08:45, 09:25, and then **every five minutes from 09:30 to 10:30 IST on weekdays**. GitHub Actions is best effort, may skip/delay scheduled runs, and does not guarantee a published news update at every interval.
 - The timer **cannot produce live or five-minute NSE trading prices** by itself. For automatic price-driven shortlist updates, an appropriately licensed broker/exchange API and secure server integration would be necessary. The current free static GitHub Pages version supports manually entered broker snapshots or separately imported licensed OHLCV CSV, never fabricated quotes or win probabilities.
 - An embedded chart or watchlist might show delayed exchange prices. Use the broker's executable price to confirm a real market entry, stop and risk limits.
@@ -43,7 +51,7 @@ The **Morning intraday scanner now permanently displays all 12 NSE symbols**, wi
 - New responsive morning intraday scanner with top long/short candidates, 0–100 **setup checklist score (not win probability)**, mathematically calculated 1:3 levels, daily-context integration, news checks, short-side planning and CSV/manual market data input.
 - Public headline link monitor for 12 companies, attributed to linked publishers, best effort updates near 08:45 and 09:25, then every 5 minutes from 09:30 through 10:30 IST weekdays. No headline sentiment is invented.
 
-- Responsive dark dashboard; 12 NSE stock watchlist; NIFTY 50 and BANK NIFTY third-party TradingView embeds (quotes may be delayed/unavailable).
+- Responsive dark dashboard; 12 NSE stock watchlist in the older Overview page; NIFTY 50 and BANK NIFTY third-party TradingView embeds (quotes may be delayed/unavailable).
 - Optional *user-provided authorized* historical daily CSV import for local charts, SMA20, SMA50, Wilder RSI14, Wilder ATR14, 20-day support/resistance and source-date warnings.
 - Long-only ₹100,000 virtual paper account, manually entered hypothetical prices, cash and holding validation, cost-basis accounting, realized P&L.
 - Journal saved in localStorage, exported as CSV or backed up/restored as JSON.
