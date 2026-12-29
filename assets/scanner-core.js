@@ -2,6 +2,13 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.TradeIQScanner=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const WATCH=['RELIANCE','TCS','HDFCBANK','ICICIBANK','INFY','SBIN','BHARTIARTL','ITC','LT','AXISBANK','WIPRO','MARUTI'];
+function configureUniverse(symbols){
+ if(!Array.isArray(symbols)||symbols.length<10||symbols.length>600)throw Error('Invalid NSE universe');
+ const valid=[...new Set(symbols.filter(s=>typeof s==='string'&&/^[A-Z0-9&._-]{2,30}$/.test(s)))];
+ if(valid.length<10)throw Error('Valid symbol universe is too small');
+ WATCH.splice(0,WATCH.length,...valid);
+ return WATCH.length;
+}
 const nf=n=>Number.isFinite(Number(n))?Number(n):NaN;
 function csvFields(line){let out=[],s='',quoted=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(quoted&&line[i+1]==='"'){s+='"';i++;}else quoted=!quoted;}else if(c===','&&!quoted){out.push(s.trim());s='';}else s+=c;}if(quoted)throw Error('Unclosed CSV quote');out.push(s.trim());return out;}
 function clockIST(date=new Date()){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);const v=Object.fromEntries(parts.map(x=>[x.type,x.value]));return {day:v.year+'-'+v.month+'-'+v.day,minute:Number(v.hour)*60+Number(v.minute),hhmm:v.hour+':'+v.minute};}
@@ -87,5 +94,5 @@ function analyse(snapshot,context={}){
  return {symbol,side,score:Math.min(100,Math.round(score)),ready:flags.length===0&&during,flags,day,minute,price,entry:price,stop,target,riskPct,ratio:3,source:snapshot.source||'MANUAL',rvol,news,trendAligned:!!trendAligned,reason:flags.length?flags.join(' · '):'Checklist passed; monitor execution and slippage'};
 }
 function rank(snapshots,context={}){const result=[];for(const snapshot of Object.values(snapshots||{})){try{result.push(analyse(snapshot,{...context,newsBias:context.newsBySymbol?.[snapshot.symbol]||'unchecked',daily:context.dailyBySymbol?.[snapshot.symbol]}));}catch(e){result.push({symbol:String(snapshot.symbol||'?'),side:'WAIT',score:0,ready:false,reason:e.message});}}return result.sort((a,b)=>Number(b.ready)-Number(a.ready)||b.score-a.score);}
-return {WATCH,clockIST,parseSessionCSV,fromBars,dailyStats,analyse,rank};
+return {WATCH,configureUniverse,clockIST,parseSessionCSV,fromBars,dailyStats,analyse,rank};
 });
