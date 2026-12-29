@@ -24,7 +24,7 @@ function parseSessionCSV(input){
   if(!WATCH.includes(symbol))continue;
   const match=/^(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})$/.exec(stamp);if(!match)throw Error('Datetime must be YYYY-MM-DD HH:MM (IST)');
   const d=new Date(match[1]+'T00:00:00Z');if(Number.isNaN(d.valueOf())||d.toISOString().slice(0,10)!==match[1])throw Error('Invalid session date');
-  const minute=Number(match[2])*60+Number(match[3]);if(minute<555||minute>930||minute%5!==0)throw Error('Bars must start 09:15–15:30 IST on 5-minute boundaries');
+  const minute=Number(match[2])*60+Number(match[3]);if(minute<555||minute>925||minute%5!==0)throw Error('Bars must start 09:15–15:25 IST on 5-minute boundaries');
   const [o,h,l,c,v]=['open','high','low','close','volume'].map(k=>Number(f[positions[k]]));
   if(![o,h,l,c,v].every(Number.isFinite)||Math.min(o,h,l,c)<=0||v<0||h<Math.max(o,c,l)||l>Math.min(o,c,h))throw Error('Invalid OHLCV for '+symbol);
   const key=symbol+'|'+stamp;if(seen.has(key))throw Error('Duplicate bar '+key);seen.add(key);
@@ -37,7 +37,7 @@ function parseSessionCSV(input){
 }
 function fromBars(symbol,bars,history){
  if(!WATCH.includes(symbol)||!Array.isArray(bars)||bars.length<4)return null;
- const start=bars.filter(b=>b.minute>=555&&b.minute<570),later=bars.filter(b=>b.minute>=570);
+ const start=bars.filter(b=>b.minute>=555&&b.minute<570),later=bars.filter(b=>b.minute>=570&&b.minute<=925);
  if(start.length<3||later.length<1)return null;
  const orHigh=Math.max(...start.map(b=>b.high)),orLow=Math.min(...start.map(b=>b.low));
  const seen=new Set(bars.map(b=>b.minute));if(![555,560,565].every(x=>seen.has(x)))return null;
@@ -60,8 +60,8 @@ function analyse(snapshot,context={}){
  const {symbol,day,minute}=snapshot;
  const price=nf(snapshot.price),orHigh=nf(snapshot.orHigh),orLow=nf(snapshot.orLow),vwap=nf(snapshot.vwap),prevClose=nf(snapshot.prevClose),rvol=nf(snapshot.rvol);
  if(![price,orHigh,orLow,vwap,prevClose,rvol].every(Number.isFinite)||Math.min(price,orHigh,orLow,vwap,prevClose)<=0||rvol<0||orHigh<=orLow)throw Error(symbol+': need valid current price, opening range, VWAP, previous close and relative volume');
- const now=clockIST(context.now||new Date()),age=(now.minute-minute),during=now.minute>=570&&now.minute<=630;
- const fresh=day===now.day&&age>=0&&age<=15&&minute>=570&&minute<=630;
+ const now=clockIST(context.now||new Date()),age=(now.minute-minute),weekday=new Date(now.day+'T12:00:00Z').getUTCDay(),during=weekday>0&&weekday<6&&now.minute>=570&&now.minute<930;
+ const fresh=day===now.day&&age>=0&&age<=10&&minute>=570&&minute<=925;
  const news=(context.newsBias||'unchecked').toLowerCase();
  const market=(context.marketBias||'neutral').toLowerCase();
  const stats=dailyStats(context.daily);
@@ -72,7 +72,7 @@ function analyse(snapshot,context={}){
  const isLong=side==='BUY',stop=isLong?Math.min(orHigh,vwap):Math.max(orLow,vwap);
  const risk=Math.abs(price-stop),target=isLong?price+3*risk:price-3*risk,riskPct=100*risk/price;
  const flags=[];
- if(!fresh)flags.push('Data not fresh for the live 09:30–10:30 IST window');
+ if(!fresh)flags.push('Current-session data must be no older than 10 minutes during NSE hours');
  if(rvol<1.2)flags.push('Relative volume below 1.2x');
  if(riskPct>1.5||riskPct<0.05)flags.push('Stop distance outside 0.05–1.5% guardrail');
  if(!Number.isFinite(target)||target<=0)flags.push('Invalid 1:3 target');
