@@ -61,7 +61,9 @@ function analyse(snapshot,context={}){
  const price=nf(snapshot.price),orHigh=nf(snapshot.orHigh),orLow=nf(snapshot.orLow),vwap=nf(snapshot.vwap),prevClose=nf(snapshot.prevClose),rvol=nf(snapshot.rvol);
  if(![price,orHigh,orLow,vwap,prevClose,rvol].every(Number.isFinite)||Math.min(price,orHigh,orLow,vwap,prevClose)<=0||rvol<0||orHigh<=orLow)throw Error(symbol+': need valid current price, opening range, VWAP, previous close and relative volume');
  const now=clockIST(context.now||new Date()),age=(now.minute-minute),weekday=new Date(now.day+'T12:00:00Z').getUTCDay(),during=weekday>0&&weekday<6&&now.minute>=570&&now.minute<930;
- const fresh=day===now.day&&age>=0&&age<=10&&minute>=570&&minute<=925;
+ const candleBased=/5-MIN|FEED/i.test(String(snapshot.source||''));
+ const completed=!candleBased||now.minute>=minute+5;
+ const fresh=day===now.day&&age>=0&&age<=10&&minute>=570&&minute<=925&&completed;
  const news=(context.newsBias||'unchecked').toLowerCase();
  const market=(context.marketBias||'neutral').toLowerCase();
  const stats=dailyStats(context.daily);
