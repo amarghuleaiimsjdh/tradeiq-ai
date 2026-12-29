@@ -20,3 +20,28 @@
 .scanner-checks{margin:1px 0 25px}.scanner-check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:14px}.scanner-check-grid span{font-size:.8rem;color:#b6cee2;border:1px solid #263e52;border-radius:8px;padding:10px 13px;background:#101f30}
 @media(max-width:1100px){.scanner-hero{flex-direction:column;align-items:flex-start}.scanner-session{max-width:none;width:100%}.scanner-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.scanner-picks{grid-template-columns:1fr;gap:12px}.scanner-hero{padding:20px}.scanner-form{gap:10px}.scanner-check-grid{grid-template-columns:1fr}.scanner-tools{gap:12px}.scanner-session{min-width:0}}
+
+/* Five-minute intraday watchlist: visible even with no approved quote feed. */
+.scanner-quick-watchlist,.scanner-market-quotes{margin-bottom:20px}
+.scanner-live-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #274559;background:#101e30;padding:12px 14px;border-radius:10px;margin:13px 0 17px}
+.scanner-live-row>div:first-child{display:flex;flex-direction:column;gap:4px}
+.scanner-live-row strong{font-size:.83rem;color:#c5e6ff}
+.scanner-live-row small{font-size:.75rem;color:#99b2ca}
+.scanner-next-refresh{display:flex;align-items:center;gap:9px;font-size:.79rem;color:#93dfc1;font-variant-numeric:tabular-nums}
+.scanner-live-dot{width:8px;height:8px;background:#36d7a2;border-radius:50%;box-shadow:0 0 0 4px #1e604446}
+.scanner-symbol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.scanner-symbol-card{min-width:0;background:#0c1a2b;border:1px solid #294157;border-radius:11px;padding:13px;display:flex;flex-direction:column;gap:7px}
+.scanner-symbol-top{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.scanner-symbol-top strong{font-size:.86rem;color:#f0f7ff;letter-spacing:.01em}
+.scanner-symbol-top .scanner-side{font-size:.61rem;padding:4px 6px}
+.scanner-symbol-card p{font-size:.76rem;color:#a9bfd1;margin:0;min-height:18px;line-height:1.5}
+.scanner-symbol-price{display:flex;flex-direction:column;gap:4px;margin-top:3px}
+.scanner-symbol-price b{font-size:1.06rem;color:#e4f4ff;line-height:1.3}
+.scanner-symbol-price small{font-size:.7rem;color:#8ca8bf}
+.scanner-symbol-links{display:flex;gap:11px;flex-wrap:wrap;padding-top:9px;margin-top:auto;border-top:1px solid #273e53}
+.scanner-symbol-links a{color:#83d5ff;font-weight:650;font-size:.71rem;text-decoration:none}
+.scanner-symbol-links a:hover{text-decoration:underline}
+.scanner-tv-quotes{min-height:480px;height:480px;width:100%;overflow:hidden;border-radius:10px;background:#101b2c}
+@media(max-width:1250px){.scanner-symbol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:790px){.scanner-symbol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:470px){.scanner-symbol-grid{grid-template-columns:1fr}.scanner-symbol-card{gap:5px}.scanner-symbol-card p{min-height:0}.scanner-tv-quotes{height:440px;min-height:440px}}
