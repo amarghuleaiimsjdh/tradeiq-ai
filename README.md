@@ -4,6 +4,22 @@
 
 Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 
+## 09:30 AM Top 6 NSE morning research watchlist
+
+Home page now has **Top 6 stocks to watch at 9:30 AM** above the existing technical scanner. It always shows six monitored research names, but the system differentiates:
+
+- **NEWS WATCH - PRICE UNVERIFIED:** recent attributed stories are available (36-hour article window, last RSS refresh within 24 hours). A mention is never interpreted as a BUY or SHORT signal.
+- **BASE WATCH - NO VERIFIED CATALYST:** benchmark NSE research names filled in only when fewer than six have fresh source-attributed stories. No profitable-stock claim.
+- **VERIFIED TECHNICAL SETUP:** fresh current-session opening range, VWAP, relative volume, previous close and news verification all pass. Only here does it display BUY/SHORT with entry, stop and the mathematical 1:3 target.
+
+Scheduled headline runs target **08:45, 09:05 and 09:25 IST**, then every five minutes during normal equity hours. GitHub Actions scheduled runs can be delayed or skipped; the browser checks data and news every five minutes. The opening range runs **09:15-09:30 IST**, but a complete 09:30 five-minute bar cannot exist until approximately 09:35. A 09:30 breakout therefore requires a separately verified live broker quote.
+
+The news monitor currently covers 12 specifically tracked NSE companies; the separate NSE universe browser covers 500+ symbols. There is NO licensed real-time NSE quote feed connected to the public website. Neither the exchange nor broker data is silently scraped or redistributed. The optional Groww local bridge needs the owner's independently authorised account/API and local companion, described in docs/GROWW_PRIVATE_SETUP.md.
+
+**No assured-profits claim:** Six research candidates are NOT six predicted winners. If actual prices or verified catalysts are unavailable, their status clearly remains WATCH / WAIT.
+
+
+
 
 ## Full NSE market hours & global FX reference scanning (v6)
 
