@@ -62,6 +62,20 @@ class PrivateGrowwTests(unittest.TestCase):
         self.assertEqual(len(r["signals"]),1)
         self.assertFalse(r["market_data_rights_confirmed"])
         self.assertTrue(r["private_session"])
+    def test_full_day_noon_nse_candle(self):
+        today = dt.datetime(2026, 12, 29, 12, 5, tzinfo=IST)
+        bar_data = candles()
+        bar_data["payload"]["candles"].append(
+            ["2026-12-29T12:00:00", 100.8, 101.6, 100.7, 101.4, 100000, None]
+        )
+        rows = parse_candles(bar_data, today)
+        signal = technical_candidate("RELIANCE", rows, today)
+        self.assertIsNotNone(signal)
+        self.assertEqual(signal["side"], "BUY")
+    def test_nse_after_close_no_new_signal(self):
+        now = dt.datetime(2026, 12, 29, 15, 31, tzinfo=IST)
+        b = parse_candles(candles(), now)
+        self.assertIsNone(technical_candidate("RELIANCE", b, now))
     def test_session_closed(self):
         r=public_status(dt.datetime(2026,12,29,9,28,tzinfo=IST))
         self.assertEqual(r["signals"],[])
