@@ -22,6 +22,7 @@ function renderPick(id,item,side){
 
 let universeGroups={STARTER:S.WATCH.slice()},universeStatus='starter_unverified',universeTimestamp=null;
 let automaticFeed={status:'not_connected',generated_at:null,source:null},indexMode='ALL',indexSearch='';
+let widgetSymbolsKey='';
 function nameOf(symbol){return NAMES[symbol]||symbol;}
 function filteredUniverse(){
  const group=indexMode==='ALL'?null:(universeGroups[indexMode]||[]);
@@ -52,6 +53,8 @@ async function refreshUniverse(){
   const sourceGroups=data.groups&&typeof data.groups==='object'?data.groups:{};
   universeGroups=Object.fromEntries(Object.entries(sourceGroups).filter(([group,values])=>typeof group==='string'&&Array.isArray(values)).map(([group,values])=>[group,values.filter(x=>typeof x==='string'&&seen.has(x))]));
   universeStatus=data.status||'starter_unverified';universeTimestamp=data.generated_at||null;
+  const nextWidgetSet=(universeGroups.NIFTY50?.length?universeGroups.NIFTY50:S.WATCH).slice(0,25).join(',');
+  if(widgetSymbolsKey!==nextWidgetSet)embedNseQuotes();
   const selected=$('scanner-symbol').value;
   $('scanner-symbol').innerHTML=S.WATCH.map(symbol=>'<option value="'+esc(symbol)+'">'+esc(symbol)+' · '+esc(nameOf(symbol))+'</option>').join('');
   if(S.WATCH.includes(selected))$('scanner-symbol').value=selected;
@@ -114,14 +117,14 @@ function renderTopFive(ranked){
  const table=$('scanner-five-results'),summary=$('scanner-five-summary'),time=$('scanner-five-time');
  if(!table)return;
  if(!ready.length){
-  table.innerHTML='<tr><td colspan="7"><b>No verified trade-ready stock today.</b> No fresh, complete broker/exchange-authorised candles and independently checked news are available. The list below is for research only—not five automatic BUY/SELL calls.</td></tr>';
+  table.innerHTML=[1,2,3,4,5].map(i=>'<tr><td>'+i+'</td><td>Awaiting authorised quotes</td><td><span class="scanner-side wait">NO SIGNAL</span></td><td>—</td><td>—</td><td>—</td><td class="scanner-why">Complete current-session candles and independent news checks required.</td></tr>').join('');
   if(summary)summary.textContent='Top 5 unavailable · '+S.WATCH.length+' symbols covered for research';
   if(time)time.textContent=automaticFeed.status==='connected'?'Provider: '+automaticFeed.source+' · missing one or more confirmation checks':'Licensed 5-minute NSE feed not connected. Quotes displayed by third-party widgets cannot be used for automatic calculations.';
   return;
  }
  table.innerHTML=ready.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+esc(x.symbol)+'</strong><small class="muted"> '+esc(nameOf(x.symbol))+'</small></td><td><span class="scanner-side '+(x.side==='BUY'?'buy':'short')+'">'+esc(x.side)+'</span></td><td class="scanner-number">'+cash(x.entry)+'</td><td class="scanner-number">'+cash(x.stop)+'</td><td class="scanner-number">'+cash(x.target)+'</td><td>'+x.score+'/100 · <b>CHECKLIST PASSED</b></td></tr>').join('');
  if(summary)summary.textContent=ready.length+' of 5 eligible morning setups · ranked across '+S.WATCH.length+' tracked symbols';
- if(time)time.textContent='Data verified against latest observed 5-minute candles · Each score describes criteria, not win probability.';
+ if(time)time.textContent='Five-minute opening-range breakout checks are reliable only after relevant completed market candles arrive. Scores describe conditions, not probabilities.';
 }
 
 const REFRESH_EVERY_MS=5*60*1000;
@@ -151,11 +154,12 @@ function renderRefreshClock(){
 }
 function embedNseQuotes(){
  const wrap=$('scanner-tv-quotes');if(!wrap)return;
+ widgetSymbolsKey=(universeGroups.NIFTY50?.length?universeGroups.NIFTY50:S.WATCH).slice(0,25).join(',');
  wrap.replaceChildren();
  const widget=document.createElement('div');widget.className='tradingview-widget-container';widget.style.cssText='width:100%;height:100%';wrap.appendChild(widget);
  const source=document.createElement('script');source.type='text/javascript';source.async=true;
  source.src='https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js';
- source.textContent=JSON.stringify({width:'100%',height:'100%',symbolsGroups:[{name:'NSE stock watchlist',symbols:S.WATCH.slice(0,25).map(symbol=>({name:'NSE:'+symbol,displayName:symbol}))}],showSymbolLogo:true,isTransparent:true,colorTheme:'dark',locale:'en'});
+ source.textContent=JSON.stringify({width:'100%',height:'100%',symbolsGroups:[{name:'NSE stock watchlist',symbols:(universeGroups.NIFTY50?.length?universeGroups.NIFTY50:S.WATCH).slice(0,25).map(symbol=>({name:'NSE:'+symbol,displayName:symbol}))}],showSymbolLogo:true,isTransparent:true,colorTheme:'dark',locale:'en'});
  source.onerror=()=>{widget.replaceChildren();const p=document.createElement('p');p.className='hint';p.textContent='Third-party market-quotes display unavailable. Individual provider charts remain available on the stock cards.';widget.appendChild(p);};
  widget.appendChild(source);
 }
