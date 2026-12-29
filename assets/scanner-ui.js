@@ -24,6 +24,12 @@ function render(){
  const buy=ranked.find(x=>x.side==='BUY'&&x.ready)||ranked.find(x=>x.side==='BUY');
  const short=ranked.find(x=>x.side==='SHORT'&&x.ready)||ranked.find(x=>x.side==='SHORT');
  renderPick('scanner-top-buy',buy,'BUY');renderPick('scanner-top-short',short,'SHORT');
+ const winner=ranked.find(x=>x.ready&&['BUY','SHORT'].includes(x.side));
+ const focus=$('scanner-stock-day');
+ if(focus){
+   if(!winner){focus.innerHTML='<p><b>No verified Stock of the Day.</b> The 12-stock monitored NSE universe has no data-complete, fresh 09:30–10:30 setup. Add current prices, check the source news and verify the broker chart.</p>';}
+   else{focus.innerHTML='<h2>'+esc(winner.symbol)+' · '+esc(winner.side)+' <span class="lt-grade">'+winner.score+'/100 setup score</span></h2><p>Highest-ranked checklist-passed candidate from the 12 monitored NSE symbols, based only on available verified-by-user inputs. Not a sure winner or a model-estimated probability.</p><div class="scanner-day-kpis"><span>ENTRY <b>'+cash(winner.entry)+'</b></span><span>STOP <b>'+cash(winner.stop)+'</b></span><span>1:3 TARGET <b>'+cash(winner.target)+'</b></span><span>Time '+esc(String(Math.floor(winner.minute/60)).padStart(2,'0')+':'+String(winner.minute%60).padStart(2,'0'))+' IST</span></div>';}
+ }
  const good=ranked.filter(x=>x.ready).length;
  $('scanner-price-state').textContent=ranked.length?good+' checklist-passed · '+ranked.length+' studied':'No validated NSE session snapshots';
  $('scanner-last-updated').textContent=ranked.length?'No automated quote feed. Inputs must be no more than 15 minutes old.':'Add broker snapshots or authorized 5-minute CSV to rank.';
