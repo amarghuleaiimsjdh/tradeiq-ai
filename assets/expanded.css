@@ -1,0 +1,22 @@
+
+/* TradeIQ AI v3: long-horizon research & asset-class research desks */
+.lt-focus-panel,.scanner-day-focus{margin-bottom:20px;border-top:3px solid #48d9b2;background:linear-gradient(132deg,#172d3d 5%,#0e1b2e 78%)}
+.lt-focus-panel h2,.scanner-day-focus h2{margin:7px 0;font-size:clamp(1.3rem,2.4vw,1.95rem)}
+.lt-focus-panel p,.scanner-day-focus p{font-size:.86rem;color:#bad0e1;line-height:1.6}
+.lt-grade{display:inline-flex;align-items:center;background:#173d34;color:#79eac3;border-radius:9px;padding:5px 11px;font-size:.95rem;font-weight:750;vertical-align:middle}
+.lt-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0}
+.lt-stats>span{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid #2b455b;border-radius:10px;background:#102335;color:#9cb8ce;line-height:1.4;font-size:.68rem;font-weight:650;letter-spacing:.025em}
+.lt-stats strong{color:#e8f5ff;font-weight:780;font-size:1rem;letter-spacing:0;overflow-wrap:anywhere}
+.lt-strip{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 15px;flex-wrap:wrap}
+.lt-strip p{color:#8fb1c9;font-size:.82rem;margin:0}
+.lt-lower{margin-top:20px}.lt-check{display:flex;gap:10px;align-items:flex-start;text-transform:none!important;font-weight:500!important;letter-spacing:0!important;line-height:1.5!important;font-size:.82rem!important;color:#c4d7e7}
+.lt-check input{width:auto!important;margin-top:4px;accent-color:#41d8a6}
+.lt-explain{display:block;min-width:175px;line-height:1.48;color:#aabed2;font-size:.75rem}
+.lt-result{margin:16px 0;padding:12px;border:1px solid #28445a;border-radius:11px;background:#101e2c}
+.lt-asset-tags{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.lt-asset-tags span{border:1px solid #2c465e;background:#122439;border-radius:7px;padding:8px 12px;color:#c9e1f2;font-size:.8rem}
+.scanner-day-focus .scanner-day-kpis{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.scanner-day-focus .scanner-day-kpis span{padding:9px 11px;border-radius:8px;border:1px solid #2d485c;background:#0d2231;color:#d1eafb;font-size:.82rem}
+.scanner-day-focus .scanner-day-kpis b{color:#84edc1}
+@media(max-width:850px){.lt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.lt-stats{grid-template-columns:1fr 1fr;gap:7px}.lt-stats>span{padding:9px;font-size:.63rem}.lt-stats strong{font-size:.88rem}.lt-lower{gap:12px}}
