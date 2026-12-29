@@ -1,17 +1,30 @@
 # TradeIQ AI Amar & Trilok
 
-**TradeIQ AI Amar & Trilok** — India-first, free educational market research and virtual paper trading. No broker connection.
+**TradeIQ AI Amar & Trilok** — India-first, free 09:30–10:30 IST intraday **long and short setup scanner**, technical research, attributed company-news monitoring and virtual paper trading. No broker connection.
 
 Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 
+## Morning intraday workflow (09:30–10:30 IST)
+
+1. Open the website: the **Morning intraday scanner** is now the home page. Read the IST session indicator and market direction.
+2. Upload your own, authorized **5-minute intraday OHLCV CSV** covering 09:15, 09:20, 09:25 and 09:30+ (columns: `Symbol,Datetime,Open,High,Low,Close,Volume,PrevClose`). `PrevClose` is needed unless historical daily CSV was separately imported under Stock research.
+3. Alternatively, open the selected broker chart and manually enter observed price, 09:15–09:30 opening high/low, VWAP, previous close, volume ratio and **your verified news direction**.
+4. The scanner ranks **both BUY and SHORT candidates** by observed opening-range confirmation, VWAP, previous close, volume pace, imported daily trend, manual NIFTY direction and verified news stance. News headlines do not automatically determine sentiment.
+5. A trade checklist passes only with timely data (current session, latest 15 minutes), a confirmed opening-range breakout, acceptable stop distance, volume and verified news. A mathematical **1:3** entry/stop/target is shown on either side; risk and potential reward do not predict win rate or fill quality.
+
+**Important:** On GitHub Pages there is **no licensed automatic NSE intraday quote feed**. The site NEVER invents automatic stock picks. If prices are missing or stale it explicitly displays **no trade-ready candidate**. The user must supply legally obtained input. Google News RSS headline links are fetched best-effort in scheduled GitHub Actions; feed availability can vary and publication times are shown. Market news is not an execution signal.
+
 ## Features
+
+- New responsive morning intraday scanner with top long/short candidates, 0–100 **setup checklist score (not win probability)**, mathematically calculated 1:3 levels, daily-context integration, news checks, short-side planning and CSV/manual market data input.
+- Public headline link monitor for 12 companies, attributed to linked publishers, best effort updates around 08:45, 09:25, 09:40, 09:55, 10:10 and 10:25 IST weekdays. No headline sentiment is invented.
 
 - Responsive dark dashboard; 12 NSE stock watchlist; NIFTY 50 and BANK NIFTY third-party TradingView embeds (quotes may be delayed/unavailable).
 - Optional *user-provided authorized* historical daily CSV import for local charts, SMA20, SMA50, Wilder RSI14, Wilder ATR14, 20-day support/resistance and source-date warnings.
 - Long-only ₹100,000 virtual paper account, manually entered hypothetical prices, cash and holding validation, cost-basis accounting, realized P&L.
 - Journal saved in localStorage, exported as CSV or backed up/restored as JSON.
 - Risk/reward and cash- and risk-capped position sizing calculators.
-- Scheduled report generator at approximately **08:45 IST Mon–Fri** (`03:15 UTC`), also manual `workflow_dispatch`. The generator checks authorized input and *never invents* prices or trades.
+- Scheduled morning plus intraday news/report workflow approximately **08:45, 09:25, 09:40, 09:55, 10:10, 10:25 IST Mon–Fri**, also manual `workflow_dispatch`. GitHub may delay or skip scheduled runs. The generator checks authorized input and *never invents* prices or trades.
 - About, Contact, Privacy and Risk Disclaimer pages. No payments, ads, trackers, account creation, real trading or promises.
 
 ## Free deployment
@@ -26,9 +39,11 @@ python -m http.server 8000
 node --test tests/test_calc.cjs
 python -m unittest discover -s tests -p 'test_*.py' -v
 python scripts/generate_report.py
+node --test tests/test_scanner.cjs
+python scripts/fetch_news.py # optional: needs network and can leave unavailable status
 ```
 
-No npm install, data API, paid services or Python third-party dependencies are required.
+No npm install, paid services or third-party Python packages are required. Optional news refresh needs network access; live market quotes require properly licensed market input.
 
 ## Daily report and source permissions
 
@@ -42,14 +57,16 @@ GitHub Actions runs are best effort and may be late or skipped. For manual execu
 
 - TradingView widget market quotes cannot be extracted or used as a market-data API.
 - Morning report is non-advisory historical commentary, not stock recommendations.
-- Intraday data and trading signals from 09:45–10:30 IST are **not implemented**.
-- No email/news feed is claimed. For reliable stock-specific advisories or commercialization, seek Indian SEBI/legal and exchange-licensing review first.
+- **09:30–10:30 IST long/short candidate ranking is implemented**, but it requires imported or manually observed session prices; it is not an automated licensed live-price stock recommendation service.
+- News headline links are collected from Google News RSS where reachable, with source attribution and publication times. They are not validated as true or bullish/bearish until you check the publisher. For recommendations to others or commercialization, seek applicable SEBI/legal and exchange-licensing review first.
 - Browser clearing loses local journal unless exported. Paper prices are manually entered and not real execution prices. Taxes, slippage, fees and corporate actions are not modelled.
 
 ## Project structure
 
 - `index.html` — single-page site with accessible hash-based pages.
-- `assets/style.css`, `assets/app.js`, `assets/calc.js` — UI and independently testable calculation engine.
+- `assets/style.css`, `assets/app.js`, `assets/calc.js` — legacy dashboard and independently testable calculation engine.
+- `assets/scanner.css`, `assets/scanner-ui.js`, `assets/scanner-core.js` — morning intraday user interface, ranker, CSV parsing and pure long/short calculation routines.
+- `scripts/fetch_news.py`, `data/news.json` — best-effort recent attributed public headline links, no automatic sentiment labels.
 - `data/report.json`, `data/sources.json`, `data/prices/` — transparent report status and opt-in licensed daily input.
 - `scripts/generate_report.py` — deterministic report generator.
 - `tests/` — JS and Python automated arithmetic, indicators, and edge-case tests.
@@ -62,3 +79,10 @@ TradeIQ AI is for education and paper trading only. It is **not** a registered r
 ## Founder contact
 
 For feedback: https://github.com/amarghuleaiimsjdh/tradeiq-ai/issues/new — never post personal or financial credentials.
+
+## Compliance and provider references
+
+- [NSE market-data use & sharing policy](https://www.nseindia.com/static/market-data/nse-data-policy) — verify rights for any published price data.
+- [NSE real-time market data subscription](https://www.nse.in/static/market-data/real-time-data-subscription).
+- [SEBI Investor: Research Analysts](https://investor.sebi.gov.in/research_analyst.html) — analyst recommendations can involve registration and disclosures.
+- [GitHub Actions schedule limitations](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) — time-based jobs can be delayed or dropped.
