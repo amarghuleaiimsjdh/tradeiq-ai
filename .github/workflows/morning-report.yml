@@ -1,10 +1,14 @@
-name: TradeIQ AI morning research brief
+name: TradeIQ AI morning and intraday research updates
 on:
   # Bootstrap/recalculate when report logic or approved inputs change.
   push:
     branches: [main]
     paths:
       - "scripts/generate_report.py"
+      - "scripts/fetch_news.py"
+      - "tests/test_news.py"
+      - "tests/test_scanner.cjs"
+      - "assets/scanner-core.js"
       - "data/sources.json"
       - "data/prices/**"
       - ".github/workflows/morning-report.yml"
@@ -12,7 +16,9 @@ on:
   schedule:
     # 03:15 UTC = 08:45 India Standard Time (UTC+05:30), Mon-Fri.
     # GitHub Actions schedule is best effort: can be delayed or skipped.
-    - cron: '15 3 * * 1-5'
+    - cron: '15,55 3 * * 1-5'
+    # 09:40, 09:55, 10:10, 10:25 IST on weekdays (UTC 04:10–04:55).
+    - cron: '10,25,40,55 4 * * 1-5'
 permissions:
   contents: read
 concurrency:
@@ -36,17 +42,23 @@ jobs:
           python-version: '3.12'
       - name: Run mathematical/report unit tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Check JavaScript calculation and scanner tests
+        run: node --test tests/test_calc.cjs tests/test_scanner.cjs
+      - name: Collect attributed public headline links
+        run: python scripts/fetch_news.py
       - name: Generate validated data-aware report
         run: python scripts/generate_report.py
-      - name: Validate report JSON
-        run: python -m json.tool data/report.json > /dev/null
+      - name: Validate report and headline JSON
+        run: |
+          python -m json.tool data/report.json > /dev/null
+          python -m json.tool data/news.json > /dev/null
       - name: Commit report when changed
         shell: bash
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/report.json
+          git add data/report.json data/news.json
           if git diff --cached --quiet; then
             echo 'Report is unchanged.'
           else
