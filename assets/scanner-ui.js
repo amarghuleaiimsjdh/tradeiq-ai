@@ -42,7 +42,7 @@ async function refreshUniverse(){
   const response=await fetch('data/universe.json?check='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('No published universe yet');
   const data=await response.json();
-  if(!Array.isArray(data.symbols)||data.symbols.length<10||data.symbols.length>600)throw Error('Invalid published universe');
+  if(!Array.isArray(data.symbols)||data.symbols.length<10||data.symbols.length>900)throw Error('Invalid published universe');
   const names=[],seen=new Set();
   for(const item of data.symbols){
    if(typeof item?.symbol!=='string'||! /^[A-Z0-9&._-]{2,30}$/.test(item.symbol)||seen.has(item.symbol))continue;
@@ -79,7 +79,7 @@ async function refreshApprovedFeed(){
  for(const [symbol,p] of Object.entries(snapshots)){if(String(p?.source||'').startsWith('APPROVED 5-MIN FEED'))delete snapshots[symbol];}
  if(authenticated&&data.bars_by_symbol&&typeof data.bars_by_symbol==='object'){
   const today=S.clockIST().day;
-  const hist=dailyHistory(),limit=S.WATCH.slice(0,600);
+  const hist=dailyHistory(),limit=S.WATCH.slice(0,900);
   for(const symbol of limit){
    const bars=data.bars_by_symbol[symbol];
    if(!Array.isArray(bars)||bars.length<4||bars.length>90)continue;
