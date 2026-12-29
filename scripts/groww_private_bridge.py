@@ -8,6 +8,7 @@ API subscription/permission must already be active on the user's Groww account.
 Official endpoint: https://groww.in/trade-api/docs/curl/backtesting
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
 import json
 import math
@@ -160,6 +161,7 @@ class GrowwClient:
         self.token = token
         self.opener = opener or urllib.request.urlopen
         self.last_request = 0.0
+        self.rate_lock = threading.Lock()
     def fetch(self, symbol, now=None):
         now = clock_ist(now)
         start = (now - dt.timedelta(days=9)).strftime("%Y-%m-%d 09:15:00")
@@ -169,13 +171,14 @@ class GrowwClient:
             "groww_symbol": "NSE-" + symbol,
             "start_time": start, "end_time": end, "candle_interval": "5minute"
         })
-        elapsed = time.monotonic() - self.last_request
-        if elapsed < MIN_SECONDS_BETWEEN_CALLS:
-            time.sleep(MIN_SECONDS_BETWEEN_CALLS-elapsed)
+        with self.rate_lock:
+            elapsed = time.monotonic() - self.last_request
+            if elapsed < MIN_SECONDS_BETWEEN_CALLS:
+                time.sleep(MIN_SECONDS_BETWEEN_CALLS-elapsed)
+            self.last_request = time.monotonic()
         request = urllib.request.Request(API_URL + "?" + query, headers={
             "Accept":"application/json", "Authorization":"Bearer "+self.token,
             "X-API-VERSION":"1.0", "User-Agent":"TradeIQ-LocalPersonalResearch/1.0"})
-        self.last_request = time.monotonic()
         with self.opener(request, timeout=12) as response:
             raw = response.read(500000)
         data = json.loads(raw)
@@ -187,14 +190,18 @@ def scan_once(client, symbols, now=None, limit=5):
     now = clock_ist(now)
     result = []
     failures = 0
-    for symbol in symbols:
-        try:
-            bars = client.fetch(symbol, now)
-            signal = technical_candidate(symbol, bars, now)
-            if signal:
-                result.append(signal)
-        except (ValueError, OSError, TimeoutError, KeyError, TypeError):
-            failures += 1
+    def scan_one(symbol):
+        bars = client.fetch(symbol, now)
+        return technical_candidate(symbol, bars, now)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs = [pool.submit(scan_one, symbol) for symbol in symbols]
+        for task in as_completed(jobs):
+            try:
+                signal = task.result()
+                if signal:
+                    result.append(signal)
+            except (ValueError, OSError, TimeoutError, KeyError, TypeError, AttributeError):
+                failures += 1
     result.sort(key=lambda s: (-s["score"], s["risk_pct"], s["symbol"]))
     return {"status": "local_private" if result else "no_qualified_setup",
             "source": "Groww personal account · private localhost only",
@@ -222,6 +229,7 @@ def serve(port, max_symbols, do_once=False):
     def run_forever():
         nonlocal latest
         while True:
+            started = time.monotonic()
             now=clock_ist()
             if now.weekday()<5 and 575 <= now.hour*60+now.minute <= 630:
                 fresh=scan_once(client,symbols,now)
@@ -230,7 +238,7 @@ def serve(port, max_symbols, do_once=False):
             with lock:
                 latest=fresh
             if do_once: break
-            time.sleep(SCAN_SECONDS)
+            time.sleep(max(0, SCAN_SECONDS - (time.monotonic() - started)))
     if do_once:
         run_forever()
         with lock:
