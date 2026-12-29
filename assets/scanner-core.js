@@ -11,6 +11,7 @@ function parseSessionCSV(input){
  const head=csvFields(lines.shift()).map(x=>x.toLowerCase().replace(/[^a-z]/g,''));
  const find=k=>{const i=head.indexOf(k);if(i<0)throw Error('Required column missing: '+k);return i;};
  const positions=Object.fromEntries(['symbol','datetime','open','high','low','close','volume'].map(x=>[x,find(x)]));
+ const prevIndex=head.indexOf('prevclose');
  const bySymbol={},seen=new Set();
  for(const line of lines){const f=csvFields(line);const symbol=(f[positions.symbol]||'').toUpperCase(),stamp=(f[positions.datetime]||'').replace('T',' ');
   if(!WATCH.includes(symbol))continue;
@@ -20,7 +21,9 @@ function parseSessionCSV(input){
   const [o,h,l,c,v]=['open','high','low','close','volume'].map(k=>Number(f[positions[k]]));
   if(![o,h,l,c,v].every(Number.isFinite)||Math.min(o,h,l,c)<=0||v<0||h<Math.max(o,c,l)||l>Math.min(o,c,h))throw Error('Invalid OHLCV for '+symbol);
   const key=symbol+'|'+stamp;if(seen.has(key))throw Error('Duplicate bar '+key);seen.add(key);
-  (bySymbol[symbol]??=[]).push({day:match[1],minute,open:o,high:h,low:l,close:c,volume:v});
+  const previous=prevIndex>=0&&f[prevIndex]!==''?Number(f[prevIndex]):NaN;
+  if(prevIndex>=0&&f[prevIndex]!==''&&(!Number.isFinite(previous)||previous<=0))throw Error('Invalid PrevClose for '+symbol);
+  (bySymbol[symbol]??=[]).push({day:match[1],minute,open:o,high:h,low:l,close:c,volume:v,prevClose:previous});
  }
  for(const [symbol,bars] of Object.entries(bySymbol)){bars.sort((a,b)=>a.day.localeCompare(b.day)||a.minute-b.minute);const day=bars[bars.length-1].day;bySymbol[symbol]=bars.filter(b=>b.day===day);if(bySymbol[symbol].length<4)delete bySymbol[symbol];}
  return bySymbol;
@@ -37,7 +40,7 @@ function fromBars(symbol,bars,history){
  const prev=Array.isArray(history)?history.filter(x=>x.date<latest.day).slice(-1)[0]:null;
  const earlyVol=start.reduce((a,b)=>a+b.volume,0)/3;
  const recentVol=later.slice(-3).reduce((a,b)=>a+b.volume,0)/Math.min(3,later.length);
- return {symbol,day:latest.day,minute:latest.minute,price:latest.close,orHigh,orLow,vwap,prevClose:prev?Number(prev.close):NaN,rvol:earlyVol>0?recentVol/earlyVol:NaN,source:'5-MIN CSV',bars:bars.length};
+ return {symbol,day:latest.day,minute:latest.minute,price:latest.close,orHigh,orLow,vwap,prevClose:prev?Number(prev.close):(Number.isFinite(latest.prevClose)?latest.prevClose:NaN),rvol:earlyVol>0?recentVol/earlyVol:NaN,source:'5-MIN CSV · VOLUME PACE',bars:bars.length};
 }
 function dailyStats(raw){
  if(!Array.isArray(raw)||raw.length<20)return null;
