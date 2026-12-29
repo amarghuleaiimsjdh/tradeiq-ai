@@ -1,8 +1,21 @@
 # TradeIQ AI Amar & Trilok
 
-**TradeIQ AI Amar & Trilok** — India-first, free 09:30–10:30 IST intraday **long and short setup scanner**, technical research, attributed company-news monitoring and virtual paper trading. No broker connection.
+**TradeIQ AI Amar & Trilok** — India-first, free intraday Stock of the Day scanner, long-term research focus list, forex and MCX commodity reference charts, 1:3 calculators, attributed news and educational paper trading. No broker connection.
 
 Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
+
+
+## Stock of the day, long-term research, forex and commodities (v3)
+
+**Intraday Stock of the Day (Morning scanner)**: Identifies ONE highest-ranked 09:30–10:30 IST BUY or SHORT research candidate only when fresh manual/CSV prices, opening-range breakout, VWAP, previous close, volume guardrail and checked news stance all pass. Otherwise: **No verified Stock of the Day**. A ranking score is not win probability. Current monitored universe: 12 NSE shares, not the entire exchange.
+
+**Long-term investor desk (Long-term stock research)**: Ranks those 12 stocks using 200+ historical daily OHLC bars, SMA50/SMA200 trend, 50-session support reference, P/E, ROE, debt/equity, sales and profit growth, free cash flow, verified source URL and financial data age. The user imports daily prices via Stock research and records dated financial reports from company/stock-exchange filings. Only complete, recent, source-checked research qualifies for a top focus stock. Bank and financial-sector accounting and peer comparisons need independent review. The 1:3 level is illustrative risk math, NOT a return estimate.
+
+**Forex desk**: Reference TradingView charts for USDINR, EURINR, GBPINR and JPYINR plus LONG/SHORT 1:3 risk planning on user-entered actual contract inputs. A spot reference chart is not a broker-executable contract. Indian residents must follow RBI-permitted forex channels and purposes.
+
+**Commodity desk**: MCX reference futures charts for gold, silver, crude oil, natural gas and copper, plus LONG/SHORT 1:3 planning. Verify contract month, exact lot/multiplier, tick value, required margin and expiry with the exchange/broker. Displayed reference charts are neither a licensed quote API nor execution instructions.
+
+**No guarantees**: This website does NOT auto-discover profitable stocks, certify a definite winner, project a success probability, scrape paid/exchange prices or execute live orders. Missing data means no qualified pick. The manual/CSV research tools need no paid subscription; inputs are stored locally in the browser.
 
 ## Morning intraday workflow (09:30–10:30 IST)
 
@@ -39,7 +52,7 @@ python -m http.server 8000
 node --test tests/test_calc.cjs
 python -m unittest discover -s tests -p 'test_*.py' -v
 python scripts/generate_report.py
-node --test tests/test_scanner.cjs
+node --test tests/test_scanner.cjs tests/test_longterm_markets.cjs
 python scripts/fetch_news.py # optional: needs network and can leave unavailable status
 ```
 
@@ -66,6 +79,9 @@ GitHub Actions runs are best effort and may be late or skipped. For manual execu
 - `index.html` — single-page site with accessible hash-based pages.
 - `assets/style.css`, `assets/app.js`, `assets/calc.js` — legacy dashboard and independently testable calculation engine.
 - `assets/scanner.css`, `assets/scanner-ui.js`, `assets/scanner-core.js` — morning intraday user interface, ranker, CSV parsing and pure long/short calculation routines.
+- `assets/longterm-core.js`, `assets/longterm-ui.js` — long-term quality-gated research focus and rankings.
+- `assets/markets-core.js`, `assets/markets-ui.js`, `assets/expanded.css` — forex and MCX reference views, risk math and responsive styling.
+- `tests/test_longterm_markets.cjs` — quality-gate and forex/commodity risk math tests.
 - `scripts/fetch_news.py`, `data/news.json` — best-effort recent attributed public headline links, no automatic sentiment labels.
 - `data/report.json`, `data/sources.json`, `data/prices/` — transparent report status and opt-in licensed daily input.
 - `scripts/generate_report.py` — deterministic report generator.
@@ -86,3 +102,6 @@ For feedback: https://github.com/amarghuleaiimsjdh/tradeiq-ai/issues/new — nev
 - [NSE real-time market data subscription](https://www.nse.in/static/market-data/real-time-data-subscription).
 - [SEBI Investor: Research Analysts](https://investor.sebi.gov.in/research_analyst.html) — analyst recommendations can involve registration and disclosures.
 - [GitHub Actions schedule limitations](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) — time-based jobs can be delayed or dropped.
+
+- [RBI Forex FAQ](https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=146): eligible transactions and authorised channels.
+- [MCX datafeed](https://www.mcxindia.com/technology/datafeed): exchange market data display rights and authorised feeds.
