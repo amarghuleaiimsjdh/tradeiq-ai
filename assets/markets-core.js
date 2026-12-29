@@ -2,6 +2,9 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.TradeIQMarkets=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const ASSETS=[
+ {key:'EURUSD',name:'EUR / USD (global reference)',market:'FOREX',chart:'FX:EURUSD',unit:'USD per euro · reference only'},
+ {key:'GBPUSD',name:'GBP / USD (global reference)',market:'FOREX',chart:'FX:GBPUSD',unit:'USD per pound · reference only'},
+ {key:'USDJPY',name:'USD / JPY (global reference)',market:'FOREX',chart:'FX:USDJPY',unit:'JPY per US dollar · reference only'},
  {key:'USDINR',name:'USD / INR',market:'FOREX',chart:'FX_IDC:USDINR',unit:'₹ per US dollar'},
  {key:'EURINR',name:'EUR / INR',market:'FOREX',chart:'FX_IDC:EURINR',unit:'₹ per euro'},
  {key:'GBPINR',name:'GBP / INR',market:'FOREX',chart:'FX_IDC:GBPINR',unit:'₹ per pound'},
