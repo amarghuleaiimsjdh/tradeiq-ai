@@ -7,7 +7,7 @@ Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 
 ## Expanded intraday universe & Top 5 setup status (v4)
 
-The intraday scanner uses data/universe.json to follow four official public NSE index constituent files: **NIFTY 50, BANK NIFTY, NIFTY Next 50 and NIFTY Midcap 50**. Its curated STARTER group is shown separately and is **not** a verified index-membership list. Overlap is deduplicated: the latest refresh on 29 December 2026 included 186 unique NSE ticker symbols, of which 50 NIFTY 50, 14 BANK NIFTY, 50 Next 50 and 50 Midcap 50 (group counts overlap). Updates can change the total. The official membership refresh is scheduled near 08:40 IST Mon–Fri using scripts/fetch_universe.py and the dedicated universe-update workflow.
+The intraday scanner uses data/universe.json to follow five official public NSE index constituent files: **NIFTY 500, NIFTY 50, BANK NIFTY, NIFTY Next 50 and NIFTY Midcap 50**. Its curated STARTER group is shown separately and is **not** a verified index-membership list. Overlap is deduplicated: the latest refresh on 29 December 2026 included 508 unique NSE ticker symbols, including 500 NIFTY 500 constituents, 50 NIFTY 50, 14 BANK NIFTY, 50 Next 50 and 50 Midcap 50 constituents (group counts overlap). Updates can change the total. The official membership refresh is scheduled near 08:40 IST Mon–Fri using scripts/fetch_universe.py and the dedicated universe-update workflow.
 
 On opening the scanner, Top 5 shows up to five strongest **checklist-qualified** current-session BUY or SHORT setups, in rank order, with **Entry, Stop and mathematical 1:3 Target**. The panel shows five **NO SIGNAL** placeholders when no sufficiently fresh and verified market data is connected. It never fabricates five recommendations to fill a list, and it may legitimately show fewer than five qualified setups. Intra-session news and user-supplied snapshots are checked every five minutes while the website is open. This is not a calibrated trade-success prediction.
 
@@ -28,7 +28,7 @@ On opening the scanner, Top 5 shows up to five strongest **checklist-qualified**
 
 ## Five-minute intraday watchlist refresh (visibility fix)
 
-The **Morning intraday scanner now displays the official NIFTY 50, BANK NIFTY, Next 50 and Midcap 50 universe, plus additional labelled starter symbols**, with a provider chart link and a company news link even if the user has not imported any prices. The cards are pre-rendered into the static HTML, so there is no blank results table solely because price inputs have not arrived.
+The **Morning intraday scanner now displays the official NIFTY 500, NIFTY 50, BANK NIFTY, Next 50 and Midcap 50 universe, plus additional labelled starter symbols**, with a provider chart link and a company news link even if the user has not imported any prices. The cards are pre-rendered into the static HTML, so there is no blank results table solely because price inputs have not arrived.
 
 - When the page is open, a JavaScript timer checks saved snapshots and **reloads the latest published public news feed every five minutes**; the UI shows time since the last check and a countdown. Price-data validation is recalculated every minute to expire stale candidates.
 - The site shows a **separate TradingView Market Quotes widget** previewing a limited subset of NIFTY symbols, while every scanned stock has its own provider chart link. The widget has provider-controlled timing, availability and latency; TradeIQ does not read its quote values.
