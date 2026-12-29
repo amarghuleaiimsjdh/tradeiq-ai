@@ -5,6 +5,18 @@
 Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 
 
+## Groww private market-data adapter (v5)
+
+The user trades with **Groww**, whose official paid trading API provides current quote data and five-minute historical candles (see https://groww.in/trade-api and https://groww.in/trade-api/docs/curl/backtesting).
+
+**IMPORTANT STATUS: the live Groww account has not been authenticated or connected.** The public GitHub Pages site continues to show NO SIGNAL until a valid feed is connected. There is no basis to claim 99.999999% accuracy or any guaranteed profits.
+
+TradeIQ now includes a **private, localhost-only research companion** at scripts/groww_private_bridge.py; it uses an access token supplied privately via the machine's GROWW_ACCESS_TOKEN environment variable. It scans NIFTY 500 5-minute OHLCV for *technical* breakout scenarios, calculates hypothetical BUY/SHORT entry, stop and 1:3 target, and returns up to five technical watch candidates only after fresh completed market candles. **Company news is not independently verified by this private technical bridge.**
+
+For Windows, download/clone the repo and use scripts/start_groww_scanner.cmd, which opens a hidden-token PowerShell prompt and runs the local companion if Python is installed. For setup, market-data fees and privacy requirements, read **docs/GROWW_PRIVATE_SETUP.md**. The website's Groww connector badge only turns active if the local companion is running and the browser permits the localhost request. Browser security restrictions may block it. This is a research-only tool; it contains **no broker order-placement calls**.
+
+Groww's API access is published at ₹499 plus taxes per month; its free trial does not include live/historical market candles. We have not subscribed on the user's behalf and have not accessed the user's brokerage credentials. Any personal API usage must comply with Groww's terms. A private broker account's market data must not be published to public data/scanner-feed.json without redistribution rights.
+
 ## Expanded intraday universe & Top 5 setup status (v4)
 
 The intraday scanner uses data/universe.json to follow five official public NSE index constituent files: **NIFTY 500, NIFTY 50, BANK NIFTY, NIFTY Next 50 and NIFTY Midcap 50**. Its curated STARTER group is shown separately and is **not** a verified index-membership list. Overlap is deduplicated: the latest refresh on 29 December 2026 included 508 unique NSE ticker symbols, including 500 NIFTY 500 constituents, 50 NIFTY 50, 14 BANK NIFTY, 50 Next 50 and 50 Midcap 50 constituents (group counts overlap). Updates can change the total. The official membership refresh is scheduled near 08:40 IST Mon–Fri using scripts/fetch_universe.py and the dedicated universe-update workflow.
