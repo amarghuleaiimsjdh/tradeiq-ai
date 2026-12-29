@@ -202,6 +202,17 @@ def scan_once(client, symbols, now=None, limit=5):
                     result.append(signal)
             except (ValueError, OSError, TimeoutError, KeyError, TypeError, AttributeError):
                 failures += 1
+    checked = clock_ist(now) if now is not None else clock_ist()
+    fresh = []
+    for item in result:
+        try:
+            stamp = dt.datetime.strptime(item["observed_at"], "%Y-%m-%d %H:%M IST").replace(tzinfo=IST)
+        except (ValueError, KeyError):
+            continue
+        age = (checked - (stamp + dt.timedelta(minutes=5))).total_seconds()
+        if checked.weekday() < 5 and checked.date() == stamp.date() and 0 <= age <= 600 and            575 <= checked.hour*60+checked.minute <= 630:
+            fresh.append(item)
+    result = fresh
     result.sort(key=lambda s: (-s["score"], s["risk_pct"], s["symbol"]))
     return {"status": "local_private" if result else "no_qualified_setup",
             "source": "Groww personal account · private localhost only",
@@ -232,7 +243,7 @@ def serve(port, max_symbols, do_once=False):
             started = time.monotonic()
             now=clock_ist()
             if now.weekday()<5 and 575 <= now.hour*60+now.minute <= 630:
-                fresh=scan_once(client,symbols,now)
+                fresh=scan_once(client,symbols)
             else:
                 fresh=public_status(now)
             with lock:
