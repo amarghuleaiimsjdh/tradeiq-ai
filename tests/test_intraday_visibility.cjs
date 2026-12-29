@@ -16,7 +16,7 @@ test('twelve NSE cards render in the static page before JavaScript',()=>{
 test('intraday home shows symbols, provider quotes and no claim of verified prices',()=>{
  for(const id of ['scanner-symbol-grid','scanner-tv-quotes','scanner-refresh-countdown','scanner-results'])assert.ok(html.includes('id="'+id+'"'));
  assert.match(html,/DATA NEEDED/);
- assert.match(html,/Quotes.*TradingView/);
+ assert.match(html,/market quotes .* TradingView/i);
 });
 test('in-browser five-minute refresh is wired to public news fetch and existing research',()=>{
  assert.match(js,/REFRESH_EVERY_MS=5\*60\*1000/);
