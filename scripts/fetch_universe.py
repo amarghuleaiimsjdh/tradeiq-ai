@@ -82,6 +82,7 @@ def update(existing=None, loader=None, now=None):
     verified = {}
     groups = {"STARTER": old_groups.get("STARTER", [])}
     errors = []
+    retained_verified = False
     for group, filename in GROUPS.items():
         try:
             members = (loader or fetch_csv)(filename)
@@ -93,6 +94,7 @@ def update(existing=None, loader=None, now=None):
             # Carry forward previously published official memberships, but flag stale.
             if old.get("verified_index_membership") is True and group in old_groups:
                 groups[group] = old_groups[group]
+                retained_verified = True
     starter = [s for s in groups["STARTER"] if isinstance(s, str) and SYMBOL_PATTERN.fullmatch(s)]
     groups["STARTER"] = sorted(set(starter))
     valid_groups = {g: list(dict.fromkeys(x for x in members if SYMBOL_PATTERN.fullmatch(x)))
@@ -105,9 +107,9 @@ def update(existing=None, loader=None, now=None):
     return {
         "schema_version": 2,
         "generated_at": stamp,
-        "status": "ok" if len(verified) == len(GROUPS) else ("partial" if verified else "starter_unverified"),
+        "status": "ok" if len(verified) == len(GROUPS) else ("partial" if verified else ("stale" if retained_verified else "starter_unverified")),
         "source": "Official NSE Indices constituent CSV; STARTER group is separately curated and not verified for index membership",
-        "verified_index_membership": bool(verified),
+        "verified_index_membership": bool(verified) or retained_verified,
         "verified_groups_this_run": sorted(verified),
         "groups": valid_groups,
         "symbols": [{"symbol": s, "name": old_names.get(s, s), "indices": inverse[s]} for s in symbols],
