@@ -1,0 +1,65 @@
+name: Refresh NSE index membership
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_universe.py"
+      - "tests/test_universe.py"
+      - ".github/workflows/universe-update.yml"
+  workflow_dispatch:
+  schedule:
+    # 08:40 IST weekdays, best-effort; public source may be delayed or blocked.
+    - cron: '10 3 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: tradeiq-universe
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate universe parser
+        run: python -m unittest discover -s tests -p test_universe.py -v
+      - name: Read public official constituent CSVs
+        run: python scripts/fetch_universe.py
+      - name: Check JSON integrity
+        run: python -m json.tool data/universe.json >/dev/null
+      - name: Update the public universe safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/universe.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: refresh official NSE universe memberships'
+          for i in 1 2 3; do
+            git fetch origin main
+            git rebase -X theirs origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          echo '::warning::Unable to publish updated universe this run'
+      - name: Upload public website to GitHub Pages
+        uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+        id: deploy
+    environment:
+      name: github-pages
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
