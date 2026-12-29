@@ -1,0 +1,18 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const L=require('../assets/longterm-core.js');
+const M=require('../assets/markets-core.js');
+const day='2026-12-29';
+const end=new Date('2026-12-28T00:00:00Z').getTime();
+const bars=Array.from({length:260},(_,i)=>{const date=new Date(end-(259-i)*86400000).toISOString().slice(0,10),price=100+i*.2;return {date,open:price-.2,high:price+1,low:price-1,close:price};});
+const financials={pe:23,roe:19,de:0.3,salesGrowth:18,profitGrowth:23,fcf:2000,asOf:'2026-10-15',source:'https://www.bseindia.com/filings',verified:true};
+test('fresh, 200+ bars and financial statements lead to research-ready result',()=>{const x=L.evaluate('RELIANCE',bars,financials,{today:day});assert.equal(x.ready,true);assert.equal(x.score,100);assert.ok(x.stop<x.close);assert.ok(Math.abs((x.target-x.close)/(x.close-x.stop)-3)<1e-9);});
+test('no future winner without historical data',()=>{const x=L.evaluate('RELIANCE',[],financials,{today:day});assert.equal(x.ready,false);assert.equal(x.close,null);assert.equal(x.status,'DATA NEEDED');});
+test('unverified filings prohibit research-ready label',()=>{const x=L.evaluate('RELIANCE',bars,{...financials,verified:false},{today:day});assert.equal(x.ready,false);assert.ok(x.issues.some(z=>/verification/i.test(z)));});
+test('expired price history cannot produce long-term focus',()=>{const shifted=bars.map(b=>({...b,date:new Date(Date.parse(b.date+'T00:00:00Z')-40*86400000).toISOString().slice(0,10)}));assert.equal(L.evaluate('RELIANCE',shifted,financials,{today:day}).ready,false);});
+test('dated source and positive cash flow required',()=>{assert.equal(L.evaluate('RELIANCE',bars,{...financials,source:'http://example.com',fcf:-1},{today:day}).ready,false);});
+test('long-term rank prefers verified stock',()=>{const r=L.rank({RELIANCE:bars},{RELIANCE:financials},{today:day});assert.equal(r[0].symbol,'RELIANCE');assert.equal(r[0].ready,true);assert.equal(r.filter(x=>x.ready).length,1);});
+test('forex long gives 1:3 target and risk budget',()=>{const x=M.plan({asset:'USDINR',side:'LONG',entry:86,stop:85.8,multiplier:1000,riskBudget:1000});assert.equal(x.contracts,5);assert.ok(Math.abs(x.target-86.6)<1e-9);assert.ok(Math.abs(x.unitReward/x.unitRisk-3)<1e-9);});
+test('commodity short gives 1:3 target',()=>{const x=M.plan({asset:'GOLD',side:'SHORT',entry:110000,stop:110200,multiplier:10,riskBudget:10000});assert.equal(x.target,109400);assert.equal(x.contracts,5);});
+test('invalid side and stop are rejected',()=>{assert.throws(()=>M.plan({asset:'USDINR',side:'SHORT',entry:85,stop:84,multiplier:1,riskBudget:1000}),/SHORT needs stop above/);assert.throws(()=>M.plan({asset:'GOLD',side:'LONG',entry:100,stop:99,multiplier:0,riskBudget:1000}),/positive finite/);});
+test('reference universe contains forex and MCX commodity categories',()=>{assert.ok(M.ASSETS.filter(a=>a.market==='FOREX').length>=4);assert.ok(M.ASSETS.filter(a=>a.market==='COMMODITY').length>=5);});
