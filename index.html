@@ -56,6 +56,24 @@
             <div class="scanner-session"><strong id="scanner-session-state">Checking IST session…</strong><small id="scanner-session-note">Signals require verified current-session input.</small></div>
           </div>
           <div class="notice scanner-notice"><span class="notice-icon">⚑</span><span><b>All verified index symbols are shown. No auto-buy calls or invented market prices.</b> Prices come only from your own manually entered or legally obtained intraday CSV data. The browser checks news and existing ranking inputs every five minutes; provider quote display is separate. Scheduled news collection is best effort, not guaranteed real time. A high setup score is <b>not</b> a win probability; 1:3 is a price-distance calculation, not an assured outcome.</span></div>
+          
+          <article class="panel scanner-six-desk" id="scanner-six-desk" aria-labelledby="scanner-six-title">
+            <div class="panel-title">
+              <div><p class="eyebrow">NSE PRE-MARKET + OPENING 15 MINUTES · 09:30 AM REVIEW</p><h2 id="scanner-six-title">Your Top 6 Stocks to Watch at 9:30 AM</h2><p>Six research candidates selected from recent company news, with first 15-minute price/volume confirmation only when independently verified. This is not a profit guarantee or automatic BUY/SELL advice.</p></div>
+              <span class="tiny-tag" id="scanner-six-timestamp">NEWS CHECK PENDING</span>
+            </div>
+            <div class="scanner-six-bar">
+              <div><strong id="scanner-six-summary">Preparing six morning research candidates</strong><small id="scanner-six-source">News checks scheduled for 08:45 and 09:25 IST; GitHub scheduling is best effort.</small></div>
+              <button type="button" id="scanner-six-refresh" class="outline-button compact-button">Recheck watchlist ↻</button>
+            </div>
+            <div class="watchlist-wrap">
+              <table class="watchlist-table scanner-six-table">
+                <thead><tr><th>#</th><th>NSE STOCK</th><th>WHY WATCH</th><th>09:15–09:30</th><th>SIDE</th><th>ENTRY</th><th>STOP</th><th>1:3 TARGET</th><th>NEWS</th></tr></thead>
+                <tbody id="scanner-six-results"><tr><td colspan="9">Loading the latest news watchlist. Only validated price data can produce actual setup levels.</td></tr></tbody>
+              </table>
+            </div>
+            <p class="hint">At 09:30 the opening 15-minute range is only just complete; a 09:30–09:35 five-minute candle cannot be confirmed until 09:35. A 09:30 breakout needs a fresh broker live quote. No licensed live NSE feed is connected by default. A stock on this news watchlist is NOT a predicted winner.</p>
+          </article>
           <article class="panel scanner-groww-connection">
             <div class="panel-title"><div><p class="eyebrow">GROWW · YOUR PRIVATE MARKET DATA</p><h2>Groww live-data bridge</h2><p>Ready to connect securely to your own paid Groww API. Never enter access tokens in this public website.</p></div><span class="tiny-tag" id="scanner-groww-status">NOT CONNECTED</span></div>
             <div class="scanner-live-row">
@@ -462,6 +480,7 @@
   <script src="assets/markets-core.js?v=20261229-fullsession-v2"></script>
   <script src="assets/forex-scanner-core.js?v=20261229-fullsession-v2"></script>
   <script src="assets/app.js?v=20261229-fullsession-v2" defer></script>
+  <script src="assets/morning-top6.js?v=20261229-six-v1" defer></script>
   <script src="assets/scanner-ui.js?v=20261229-fullsession-v2" defer></script>
   <script src="assets/longterm-ui.js?v=20261229-fullsession-v2" defer></script>
   <script src="assets/markets-ui.js?v=20261229-fullsession-v2" defer></script>
