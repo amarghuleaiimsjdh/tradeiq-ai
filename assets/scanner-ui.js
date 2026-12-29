@@ -19,6 +19,112 @@ function renderPick(id,item,side){
  el.innerHTML='<h3>'+esc(item.symbol)+' <span class="scanner-score">'+esc(item.score)+'/100</span></h3><p><b>'+esc(active)+'</b> · '+esc(item.source||'Manual input')+'</p>'+values+'<p>'+esc(item.reason||'')+'</p><a class="text-link" href="'+newsLink(item.symbol)+'" target="_blank" rel="noopener noreferrer">Verify '+esc(item.symbol)+' headlines ↗</a>';
 }
 
+
+let universeGroups={STARTER:S.WATCH.slice()},universeStatus='starter_unverified',universeTimestamp=null;
+let automaticFeed={status:'not_connected',generated_at:null,source:null},indexMode='ALL',indexSearch='';
+function nameOf(symbol){return NAMES[symbol]||symbol;}
+function filteredUniverse(){
+ const group=indexMode==='ALL'?null:(universeGroups[indexMode]||[]);
+ const groupSet=group?new Set(group):null;
+ const q=indexSearch.trim().toLowerCase();
+ return S.WATCH.filter(symbol=>(!groupSet||groupSet.has(symbol))&&(!q||symbol.toLowerCase().includes(q)||nameOf(symbol).toLowerCase().includes(q)));
+}
+function updateUniverseStatus(){
+ const total=S.WATCH.length,listed=filteredUniverse().length;
+ const count=$('scanner-universe-count'),size=$('scanner-universe-size'),source=$('scanner-universe-source');
+ if(count)count.textContent=listed+' displayed · '+total+' NSE tickers available for research';
+ if(size)size.textContent=total+' SYMBOLS';
+ if(source)source.textContent=universeStatus==='ok'?'Official constituent files checked '+(universeTimestamp?new Date(universeTimestamp).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'}):'recently'):universeStatus==='partial'?'Partial official index membership; check current NSE constituents':'Starter list only; official index membership not yet verified';
+}
+async function refreshUniverse(){
+ try{
+  const response=await fetch('data/universe.json?check='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw Error('No published universe yet');
+  const data=await response.json();
+  if(!Array.isArray(data.symbols)||data.symbols.length<10||data.symbols.length>600)throw Error('Invalid published universe');
+  const names=[],seen=new Set();
+  for(const item of data.symbols){
+   if(typeof item?.symbol!=='string'||! /^[A-Z0-9&._-]{2,30}$/.test(item.symbol)||seen.has(item.symbol))continue;
+   names.push(item.symbol);seen.add(item.symbol);
+   if(typeof item.name==='string'&&item.name.length<160)NAMES[item.symbol]=item.name;
+  }
+  S.configureUniverse(names);
+  const sourceGroups=data.groups&&typeof data.groups==='object'?data.groups:{};
+  universeGroups=Object.fromEntries(Object.entries(sourceGroups).filter(([group,values])=>typeof group==='string'&&Array.isArray(values)).map(([group,values])=>[group,values.filter(x=>typeof x==='string'&&seen.has(x))]));
+  universeStatus=data.status||'starter_unverified';universeTimestamp=data.generated_at||null;
+  const selected=$('scanner-symbol').value;
+  $('scanner-symbol').innerHTML=S.WATCH.map(symbol=>'<option value="'+esc(symbol)+'">'+esc(symbol)+' · '+esc(nameOf(symbol))+'</option>').join('');
+  if(S.WATCH.includes(selected))$('scanner-symbol').value=selected;
+  readCurrentSymbol();
+  updateUniverseStatus();
+  render();
+ }catch(e){
+  const el=$('scanner-universe-source');if(el)el.textContent='Official index list unavailable; showing the known starter symbols. '+e.message;
+  updateUniverseStatus();
+ }
+}
+function dateTimeRecent(iso,maxMilliseconds){const t=Date.parse(iso||'');return Number.isFinite(t)&&t<=Date.now()+60000&&Date.now()-t>=0&&Date.now()-t<=maxMilliseconds;}
+async function refreshApprovedFeed(){
+ let data;
+ try{
+  const response=await fetch('data/scanner-feed.json?check='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw Error('Licensed feed not published');
+  data=await response.json();
+ }catch{data=null;}
+ const authenticated=data&&data.status==='ok'&&data.market_data_rights_confirmed===true&&typeof data.source==='string'&&data.source.length>=3&&dateTimeRecent(data.generated_at,9*60000);
+ automaticFeed=authenticated?{status:'connected',source:data.source,generated_at:data.generated_at}:{status:'not_connected',source:null,generated_at:null};
+ // A previous broker-feed sample may be obsolete; never silently carry it across a refresh.
+ for(const [symbol,p] of Object.entries(snapshots)){if(String(p?.source||'').startsWith('APPROVED 5-MIN FEED'))delete snapshots[symbol];}
+ if(authenticated&&data.bars_by_symbol&&typeof data.bars_by_symbol==='object'){
+  const today=S.clockIST().day;
+  const hist=dailyHistory(),limit=S.WATCH.slice(0,600);
+  for(const symbol of limit){
+   const bars=data.bars_by_symbol[symbol];
+   if(!Array.isArray(bars)||bars.length<4||bars.length>90)continue;
+   try{
+    const validated=bars.map(b=>{
+     const x={day:String(b.day||''),minute:Number(b.minute),open:Number(b.open),high:Number(b.high),low:Number(b.low),close:Number(b.close),volume:Number(b.volume)};
+     if(x.day!==today||!Number.isInteger(x.minute)||x.minute<555||x.minute>630||x.minute%5!==0)throw Error('Time');
+     if(![x.open,x.high,x.low,x.close,x.volume].every(Number.isFinite)||Math.min(x.open,x.high,x.low,x.close)<=0||x.high<Math.max(x.open,x.close,x.low)||x.low>Math.min(x.open,x.close,x.high)||x.volume<0)throw Error('OHLCV');
+     return x;
+    });
+    validated.sort((a,b)=>a.minute-b.minute);
+    if(validated.some((v,i)=>i&&v.minute===validated[i-1].minute))continue;
+    const approvedClose=Number(data.previous_closes?.[symbol]);
+    if(!(approvedClose>0))continue;
+    validated[validated.length-1].prevClose=approvedClose;
+    const snap=S.fromBars(symbol,validated,hist[symbol]);
+    if(!snap)continue;
+    if(!Number.isFinite(snap.prevClose)||snap.prevClose<=0)continue;
+    // Do not replace an owner's intentional manual snapshot.
+    if(snapshots[symbol]?.source==='MANUAL')continue;
+    snapshots[symbol]={...snap,source:'APPROVED 5-MIN FEED · '+data.source.slice(0,80)};
+    const reviewed=data.news_checks?.[symbol];
+    if(reviewed&&['positive','negative','neutral'].includes(reviewed.bias)&&typeof reviewed.source_url==='string'&&/^https:\/\//.test(reviewed.source_url)&&dateTimeRecent(reviewed.checked_at,36*3600000)){
+      newsBySymbol[symbol]=reviewed.bias;
+    }
+   }catch{continue;}
+  }
+ }
+ const status=$('scanner-five-feed-status');
+ if(status)status.textContent=automaticFeed.status==='connected'?'AUTHORIZED FEED · CHECK TIMESTAMP':'NO LICENSED 5-MIN FEED';
+ render();
+}
+function renderTopFive(ranked){
+ const ready=ranked.filter(x=>x.ready&&['BUY','SHORT'].includes(x.side)).slice(0,5);
+ const table=$('scanner-five-results'),summary=$('scanner-five-summary'),time=$('scanner-five-time');
+ if(!table)return;
+ if(!ready.length){
+  table.innerHTML='<tr><td colspan="7"><b>No verified trade-ready stock today.</b> No fresh, complete broker/exchange-authorised candles and independently checked news are available. The list below is for research only—not five automatic BUY/SELL calls.</td></tr>';
+  if(summary)summary.textContent='Top 5 unavailable · '+S.WATCH.length+' symbols covered for research';
+  if(time)time.textContent=automaticFeed.status==='connected'?'Provider: '+automaticFeed.source+' · missing one or more confirmation checks':'Licensed 5-minute NSE feed not connected. Quotes displayed by third-party widgets cannot be used for automatic calculations.';
+  return;
+ }
+ table.innerHTML=ready.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+esc(x.symbol)+'</strong><small class="muted"> '+esc(nameOf(x.symbol))+'</small></td><td><span class="scanner-side '+(x.side==='BUY'?'buy':'short')+'">'+esc(x.side)+'</span></td><td class="scanner-number">'+cash(x.entry)+'</td><td class="scanner-number">'+cash(x.stop)+'</td><td class="scanner-number">'+cash(x.target)+'</td><td>'+x.score+'/100 · <b>CHECKLIST PASSED</b></td></tr>').join('');
+ if(summary)summary.textContent=ready.length+' of 5 eligible morning setups · ranked across '+S.WATCH.length+' tracked symbols';
+ if(time)time.textContent='Data verified against latest observed 5-minute candles · Each score describes criteria, not win probability.';
+}
+
 const REFRESH_EVERY_MS=5*60*1000;
 let lastCheckedAt=0,nextRefreshAt=Date.now()+REFRESH_EVERY_MS,refreshing=false;
 function providerChartUrl(symbol){return 'https://in.tradingview.com/chart/?symbol='+encodeURIComponent('NSE:'+symbol);}
