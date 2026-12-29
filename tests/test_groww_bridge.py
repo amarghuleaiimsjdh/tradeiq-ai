@@ -30,7 +30,7 @@ class PrivateGrowwTests(unittest.TestCase):
     def test_first_candle_not_completed_at_open(self):
         now=dt.datetime(2026,12,29,9,30,tzinfo=IST)
         b=parse_candles(candles(),now)
-        self.assertFalse(any(x["minute"]>=570 for x in b))
+        self.assertFalse(any(x["day"]=="2026-12-29" and x["minute"]>=570 for x in b))
         self.assertIsNone(technical_candidate("RELIANCE",b,now))
     def test_buy_technical_signal(self):
         bars=parse_candles(candles(),NOW)
