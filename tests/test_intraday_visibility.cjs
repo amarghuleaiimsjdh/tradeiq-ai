@@ -51,7 +51,7 @@ test('five-minute countdown, licensed feed reader and actual data freshness safe
  assert.match(js,/setInterval\(\(\)=>\{renderRefreshClock\(\)/);
 });
 test('weekday news check runs every 5 minutes in morning, not a live quote scraper',()=>{
- assert.match(yaml,/- cron: '\*\/5 4 \* \* 1-5'/);
- assert.match(yaml,/- cron: '0 5 \* \* 1-5'/);
+ assert.match(yaml,/- cron: '\*\/5 4-9 \* \* 1-5'/);
+ assert.match(yaml,/- cron: '0 10 \* \* 1-5'/);
  assert.match(yaml,/python scripts\/fetch_news.py/);
 });
