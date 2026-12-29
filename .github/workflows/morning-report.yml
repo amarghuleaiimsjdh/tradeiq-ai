@@ -62,8 +62,21 @@ jobs:
           if git diff --cached --quiet; then
             echo 'Report is unchanged.'
           else
-            git commit -m 'chore: update daily market-data availability report'
-            git push origin HEAD:main
+            git commit -m 'chore: update weekday news and report'
+            # Rebase on current main because source edits can land while RSS refresh runs.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push origin HEAD:main; then
+                echo "Published refreshed news and report."
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Main changed repeatedly; feed was not published."
+                exit 1
+              fi
+              sleep 2
+            done
           fi
 
   # Commits made with GITHUB_TOKEN do not start another push workflow.
