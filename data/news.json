@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T06:23:32Z",
+  "generated_at": "2026-12-30T06:24:36Z",
   "data_type": "public_news_headline_links_only",
   "source": "Google News RSS / linked publishers",
   "status": "ok",
@@ -180,6 +180,12 @@
         "publisher": "The Economic Times",
         "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOVmZNUGtuZnlOQU1wc2h6UTYxc1g5VGZMSE4ydExnM2hWNEV2RWQxdERSd3FlVTRBN2VnRVM1ZjFRRERnY3hpelBoMzRHUzVaSEQ1eGFxZDg1SlhBcjV6ZWtmV0g1ZVpoZi1Gd2tueGVmbEYxNzVyYVBBc1lLUWZ3QUtkc3B4eW5ySkk3UUZWeXZvVFRkb3lTTzRoWWFjaTVlXzN2aDUyNFNlajd0WHVfTEI1WFdSWFcwVjVOblVVT3hTbnNLWjFzRnBaNUhDR2thN0c5TU1OOUpXa1oxclhJckpZQk1zamxZb1hDY0hIUFNRdw?oc=5",
         "published_at": "2026-12-29T15:21:23Z"
+      },
+      {
+        "headline": "Axis Bank Limited Issues 94,321 New Equity Shares Under ESOP and RSU Scheme - kalkine.co.uk",
+        "publisher": "kalkine.co.uk",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMWdtdnFSNmM5RjU4ZHJZSzdSRzE1WTVQTkVEUUg2N2RINUpZRDlQZ0JzdWEtSWdUYkxFUlpKcU1sQXZzbmE0VWFGRnBHeDhkWThCbkRiZndhYTNJRXpWU3BHUDNwZjlKbkJYcTJBUXhsd2VkbEF3WUZwZlpVQkljc3M2N3BNUmd4M2Z5cV9KZ1dqT1N2enNwZXFtNm1GMnBDWWZHLXBDTU0tZWJsZGFVT04xWjJ6dw?oc=5",
+        "published_at": "2026-12-29T12:43:00Z"
       }
     ],
     "WIPRO": [
