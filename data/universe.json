@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T09:54:09Z",
+  "generated_at": "2026-12-30T10:32:37Z",
   "status": "ok",
   "source": "Official NSE Indices constituent CSV; STARTER group is separately curated and not verified for index membership",
   "verified_index_membership": true,
