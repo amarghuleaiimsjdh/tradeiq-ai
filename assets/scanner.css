@@ -134,3 +134,34 @@
 .auto-connection-note strong{color:#c9f4e8}
 .auto-connection-note a{font-size:inherit}
 @media(max-width:760px){.auto-signal-desk .panel-title{flex-direction:column;align-items:flex-start}.auto-signal-bar{flex-direction:column;align-items:flex-start}.auto-signal-controls{width:100%;flex-wrap:wrap;justify-content:space-between}.auto-signal-table .auto-empty{min-width:240px}}
+
+/* Single-link screenshot-style signal panel, populated only from the verified broker source. */
+.auto-focus-card{border:1px solid #2d576a;border-radius:14px;overflow:hidden;background:#0c1b2b;margin:14px 0 18px}
+.auto-focus-empty{padding:24px 22px;background:linear-gradient(115deg,#0e2c3e,#0d1728 80%);min-height:170px}
+.auto-focus-empty h3{font-size:1.3rem;color:#e5f7ff;line-height:1.3;margin:17px 0 9px}
+.auto-focus-empty p{font-size:.83rem;color:#b7d0dd;line-height:1.65;max-width:700px}
+.auto-focus-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.auto-focus-indicator{display:inline-flex;padding:6px 10px;border:1px solid #397d8c;background:#163a4c;border-radius:16px;color:#8cdbec;font-size:.69rem;letter-spacing:.055em;font-weight:800}
+.auto-focus-confirmed{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);gap:0}
+.auto-focus-chart{padding:26px;min-height:310px;background:radial-gradient(circle at 85% 20%,#174354,#0c1b2b 62%);display:flex;flex-direction:column;align-items:flex-start;gap:15px;border-right:1px solid #295169}
+.auto-focus-chart h3{font-size:2rem;margin:10px 0 0;color:#e1f8ff;letter-spacing:-.045em}
+.auto-focus-chart p{font-size:.83rem;line-height:1.6;color:#b4d7e1}
+.auto-focus-chart .outline-button{margin-top:auto}
+.auto-focus-chart .muted{font-size:.7rem}
+.auto-focus-news{padding:13px;border:1px solid #2d5161;background:#102b3a;border-radius:9px;width:100%;display:grid;gap:9px;font-size:.78rem;line-height:1.5;color:#bed8e3}
+.auto-focus-news strong{font-size:.68rem;letter-spacing:.045em;color:#86c7de}
+.auto-focus-news a{font-size:.78rem}
+.auto-focus-ticket{padding:24px 26px;background:linear-gradient(135deg,#152838 0%,#182735 100%)}
+.auto-focus-confirmed.long .auto-focus-ticket{border-top:3px solid #45dc9b}
+.auto-focus-confirmed.short .auto-focus-ticket{border-top:3px solid #f28d9b}
+.auto-focus-ticket h3{font-size:2rem;margin:12px 0 15px;color:#74e6b8;letter-spacing:-.045em}
+.auto-focus-confirmed.short .auto-focus-ticket h3{color:#f89ba7}
+.auto-focus-level{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #33495a;padding:11px 0}
+.auto-focus-level span{font-size:.81rem;color:#bbd3df}
+.auto-focus-level strong{font-size:1rem;color:#eefaff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.auto-focus-level.stop strong{color:#ff9eab}.auto-focus-level.target strong{color:#76eab5}
+.auto-focus-score{display:flex;flex-direction:column;gap:4px;margin-top:15px;border-top:1px solid #436274;padding-top:13px;color:#91e9be}
+.auto-focus-score strong{font-size:.76rem;letter-spacing:.02em}
+.auto-focus-score span{color:#b9d7db;font-size:.72rem}
+.auto-focus-risk{margin-top:12px!important;font-size:.73rem!important;line-height:1.55!important;color:#9ebdca!important}
+@media(max-width:940px){.auto-focus-confirmed{grid-template-columns:1fr}.auto-focus-chart{min-height:0;border-right:none;border-bottom:1px solid #295169}.auto-focus-ticket{padding:21px}.auto-focus-chart{padding:21px}}
