@@ -1,10 +1,13 @@
 import datetime as dt
+import io
+import json
+import urllib.parse
 import sys, unittest
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from groww_private_bridge import parse_candles, technical_candidate, previous_close, scan_once, public_status, IST
+from groww_private_bridge import parse_candles, technical_candidate, previous_close, scan_once, public_status, IST, GrowwClient, API_URL
 
 NOW=dt.datetime(2026,12,29,9,40,tzinfo=IST)
 
@@ -22,6 +25,21 @@ def candles(up=True):
     return {"status":"SUCCESS","payload":{"candles":prev+result}}
 
 class PrivateGrowwTests(unittest.TestCase):
+    def test_live_client_uses_current_documented_5min_candle_endpoint(self):
+        captured=[]
+        def fake_open(request,timeout=12):
+            captured.append(request.full_url)
+            return io.BytesIO(json.dumps(candles()).encode())
+        client=GrowwClient('dummy-secret-never-exposed', opener=fake_open)
+        bars=client.fetch('RELIANCE',NOW)
+        self.assertEqual(len(bars),8)
+        self.assertEqual(API_URL,'https://api.groww.in/v1/historical/candles')
+        url=urllib.parse.urlparse(captured[0])
+        params=urllib.parse.parse_qs(url.query)
+        self.assertEqual(params['groww_symbol'],['NSE-RELIANCE'])
+        self.assertEqual(params['candle_interval'],['5minute'])
+        self.assertEqual(params['exchange'],['NSE'])
+        self.assertNotIn('dummy-secret',captured[0])
     def test_candles_persist_no_private_keys(self):
         bars=parse_candles(candles(),NOW)
         self.assertEqual(len(bars),8)
