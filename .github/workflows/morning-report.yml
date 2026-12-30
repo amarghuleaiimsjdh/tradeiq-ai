@@ -99,6 +99,9 @@ jobs:
   # Deploy the new report within this workflow instead.
   deploy:
     needs: report
+    concurrency:
+      group: tradeiq-pages-deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: read
