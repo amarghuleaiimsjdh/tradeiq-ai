@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "date_ist": "2026-12-30",
+  "created_for": "TradeIQ AI Amar & Trilok — manual NSE morning research upload",
+  "status": "NEWS_WATCH_ONLY",
+  "verified_current_session_nse_ohlcv": false,
+  "last_verified_trade_price": null,
+  "universe": "NSE listed cash equity; five names selected for news salience, NOT guaranteed profitability",
+  "selection_method": "Company-specific announcements published before market open on 30 Dec 2026, corroborated across market-news reports. No real-time quote/09:15–09:30 candle or live VWAP was independently obtained.",
+  "required_confirmation": "Only mark BUY when a completed 5-minute candle closes above first 15-minute high AND price is above verified VWAP with adequate volume. Only mark SHORT when a completed 5-minute candle closes below first 15-minute low AND price below VWAP with adequate volume. Check actual broker quote, market direction, liquidity, spread and news; otherwise WAIT.",
+  "risk_reward_policy": "Risk/reward 1:3 is computed ONLY from user-verified entry and stop. Long target = entry + 3 × (entry − stop); short target = entry − 3 × (stop − entry). Never fill numbers from an invented exchange price.",
+  "stocks": [
+    {
+      "rank": 1,
+      "symbol": "IRFC",
+      "name": "Indian Railway Finance Corporation",
+      "news_bias": "Potentially positive, unconfirmed by price",
+      "reason": "State GST demand of approximately ₹396.91 crore reportedly reduced to ₹50,000.",
+      "source_title": "ET Markets — 30 Dec 2026, 06:00 IST",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-waaree-energies-rbl-bank-indigo-irfc-ge-shipping-and-juniper-green-energy/articleshow/137154365.cms",
+      "direction": "WAIT",
+      "entry": null,
+      "stop": null,
+      "target": null
+    },
+    {
+      "rank": 2,
+      "symbol": "RBLBANK",
+      "name": "RBL Bank",
+      "news_bias": "Potentially positive, unconfirmed by price",
+      "reason": "Maharashtra tax department reportedly dropped an approximately ₹173.08 crore FY23 GST demand, including interest and penalty.",
+      "source_title": "ET Markets — 30 Dec 2026, 06:00 IST",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-waaree-energies-rbl-bank-indigo-irfc-ge-shipping-and-juniper-green-energy/articleshow/137154365.cms",
+      "direction": "WAIT",
+      "entry": null,
+      "stop": null,
+      "target": null
+    },
+    {
+      "rank": 3,
+      "symbol": "JIOFIN",
+      "name": "Jio Financial Services",
+      "news_bias": "Potentially positive, unconfirmed by price",
+      "reason": "Jio Allianz General Insurance joint venture reportedly received IRDAI registration to commence general insurance operations.",
+      "source_title": "Livemint — 30 Dec 2026, 07:12 IST",
+      "source_url": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-jio-financial-indigo-lic-irfc-shares-in-focus-on-wednesday-dec-30-full-list-here-11798593817075.html",
+      "direction": "WAIT",
+      "entry": null,
+      "stop": null,
+      "target": null
+    },
+    {
+      "rank": 4,
+      "symbol": "WAAREEENER",
+      "name": "Waaree Energies",
+      "news_bias": "Potentially positive, execution dependent",
+      "reason": "Solar glass joint venture and manufacturing/capex proposals; investors should also review changes to previously proposed projects.",
+      "source_title": "ET Markets — 30 Dec 2026, 06:00 IST",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-waaree-energies-rbl-bank-indigo-irfc-ge-shipping-and-juniper-green-energy/articleshow/137154365.cms",
+      "direction": "WAIT",
+      "entry": null,
+      "stop": null,
+      "target": null
+    },
+    {
+      "rank": 5,
+      "symbol": "INDIGO",
+      "name": "InterGlobe Aviation (IndiGo)",
+      "news_bias": "Mixed news; confirm direction",
+      "reason": "New international flight plans from Navi Mumbai; a separate customs-duty dispute was also reported. Price reaction could go either way.",
+      "source_title": "ET Markets — 30 Dec 2026, 06:00 IST",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-waaree-energies-rbl-bank-indigo-irfc-ge-shipping-and-juniper-green-energy/articleshow/137154365.cms",
+      "direction": "WAIT",
+      "entry": null,
+      "stop": null,
+      "target": null
+    }
+  ],
+  "disclaimer": "News watchlist, not investment advice. No profit is guaranteed; chart confirmation, brokerage rules, fees and slippage affect actual trades. Do not trade based solely on news."
+}
