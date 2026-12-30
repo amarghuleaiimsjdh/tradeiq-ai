@@ -9,6 +9,8 @@ on:
       - "tests/test_news.py"
       - "tests/test_scanner.cjs"
       - "tests/test_morning_top6.cjs"
+      - "tests/test_today_five.cjs"
+      - "assets/today-five.js"
       - "assets/morning-top6.js"
       - "tests/test_intraday_visibility.cjs"
       - "scripts/groww_private_bridge.py"
@@ -54,7 +56,7 @@ jobs:
       - name: Run mathematical/report unit tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Check JavaScript calculation and scanner tests
-        run: node --test tests/test_calc.cjs tests/test_scanner.cjs tests/test_longterm_markets.cjs tests/test_intraday_visibility.cjs tests/test_forex_scanner.cjs tests/test_morning_top6.cjs
+        run: node --test tests/test_calc.cjs tests/test_scanner.cjs tests/test_longterm_markets.cjs tests/test_intraday_visibility.cjs tests/test_forex_scanner.cjs tests/test_morning_top6.cjs tests/test_today_five.cjs
       - name: Collect attributed public headline links
         run: python scripts/fetch_news.py
       - name: Generate validated data-aware report
