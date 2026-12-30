@@ -12,6 +12,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    concurrency:
+      group: tradeiq-pages-deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
