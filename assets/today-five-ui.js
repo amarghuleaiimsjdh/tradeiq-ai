@@ -28,7 +28,7 @@ async function init(){
   const res=await fetch('data/today-five-2026-12-30.json?rev=1',{cache:'no-store'});
   if(!res.ok)throw Error('Dated NSE report unavailable');
   const data=await res.json();
-  if(!C.validateDay(data))return showUnavailable('This dated report is not for the current IST trading day.');
+  if(!C.validateDay(data)){const panel=$('today-five-desk');if(panel)panel.hidden=true;return;}
   const clean=data.stocks.filter(x=>x&&C.ALLOWED.has(x.symbol)&&x.direction==='WAIT'&&x.entry===null&&x.stop===null&&x.target===null);
   if(clean.length!==5||new Set(clean.map(x=>x.symbol)).size!==5)throw Error('Research list failed validation');
   box.innerHTML=clean.map(makeCard).join('');
