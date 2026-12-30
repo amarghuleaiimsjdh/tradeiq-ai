@@ -4,6 +4,18 @@
 
 Website: https://amarghuleaiimsjdh.github.io/tradeiq-ai/
 
+## ONE-LINK automatic NSE trading research dashboard — main homepage
+
+The permanent home link above now opens with **Automatic Intraday Signals** first. When an authorised current-session broker feed is connected on the same device, it shows up to five strongest qualifying NSE technical candidates **without any manually typed stock price**: BUY or SHORT direction, price-derived entry, stop loss, illustrative 1:3 target, risk %, previous-session closing price and % movement, opening-range bounds, VWAP and links to relevant recent company news.
+
+This does NOT provide a guaranteed-profits advisory. Source headlines are shown as context, not automatic bullish/bearish assertions. Signals are labelled as **technical research; news direction unverified**, unless a separate authorised upstream feed supplies validated news checks. Zero qualified setups is an acceptable outcome. Stale and inconsistent candles are rejected, not replaced with simulated quotes.
+
+**One-time activation still needed:** GitHub Pages is static and has **no active licensed NSE live-price feed**. The existing private Groww companion in `scripts/groww_private_bridge.py` scans authorised 5-minute candles and supplies browser-only local values at `http://127.0.0.1:8765/feed`. Authorise the market-data API through your own broker account and run the companion on the device with which you open the public URL; follow `docs/GROWW_PRIVATE_SETUP.md`. Never put tokens/OTP/passwords on the public website, GitHub repo, or chat. The first 09:30 five-minute candle is only complete around 09:35. On a phone, the phone's localhost will not see a companion running on your desktop. Browser and bridge auto-refresh while running; a service, desktop startup routine or authorised hosted broker backend is needed for unattended updates when your device is off.
+
+The public fallback feed (`data/scanner-feed.json`) remains disabled until a provider with lawful **public display/redistribution** permissions supplies it. Regular GitHub Actions updates news reports only; they do not generate real BUY/SELL prices. This distinction is intentional, per NSE market-data terms.
+
+
+
 ## 09:30 AM Top 6 NSE morning research watchlist
 
 Home page now has **Top 6 stocks to watch at 9:30 AM** above the existing technical scanner. It always shows six monitored research names, but the system differentiates:
