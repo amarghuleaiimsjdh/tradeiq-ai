@@ -5,7 +5,7 @@ Runs ONLY on 127.0.0.1. Groww token comes from an environment variable.
 No orders, no GitHub writes, no third-party resale or redistribution.
 API subscription/permission must already be active on the user's Groww account.
 
-Official historical 5-minute candle endpoint: https://groww.in/trade-api/docs/curl/historical-data
+Official current historical 5-minute candle endpoint: https://groww.in/trade-api/docs/curl/backtesting
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -22,7 +22,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 IST = ZoneInfo("Asia/Kolkata")
-API_URL = "https://api.groww.in/v1/historical/candle/range"
+API_URL = "https://api.groww.in/v1/historical/candles"
 ROOT = Path(__file__).resolve().parents[1]
 UNIVERSE_FILE = ROOT / "data" / "universe.json"
 ORIGIN = "https://amarghuleaiimsjdh.github.io"
@@ -174,8 +174,8 @@ class GrowwClient:
         end = now.strftime("%Y-%m-%d %H:%M:%S")
         query = urllib.parse.urlencode({
             "exchange": "NSE", "segment": "CASH",
-            "trading_symbol": symbol,
-            "start_time": start, "end_time": end, "interval_in_minutes": "5"
+            "groww_symbol": "NSE-" + symbol,
+            "start_time": start, "end_time": end, "candle_interval": "5minute"
         })
         with self.rate_lock:
             elapsed = time.monotonic() - self.last_request
