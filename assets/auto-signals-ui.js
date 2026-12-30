@@ -7,12 +7,37 @@ const money=n=>Number.isFinite(n)?'₹'+Number(n).toLocaleString('en-IN',{minimu
 const pct=n=>Number.isFinite(n)?(n>=0?'+':'')+n.toFixed(2)+'%':'—';
 let privateData=null,approvedData=null,newsData=null,working=false,lastChecked=0,active=false;
 async function getJSON(path,timeout=9000){const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),timeout);try{const resp=await fetch(path,{cache:'no-store',signal:ctrl.signal,mode:'cors'});if(!resp.ok)throw Error('Data not available');const data=await resp.json();return data&&typeof data==='object'?data:null;}catch{return null;}finally{clearTimeout(tm);}}
+function renderTopSignal(feed){
+ const area=$('auto-focus-card');if(!area)return;
+ const top=feed?.signals?.[0];const status=feed?.connected;
+ if(!status||!top){
+  const reason=status?'No stock passes current session breakout, volume and risk checks. NO TRADE is a valid outcome.':'The authorised real-time NSE market feed is not connected. Stock, BUY/SELL, entry, SL and target appear only after verified data arrives.';
+  area.innerHTML='<div class="auto-focus-empty"><div class="auto-focus-heading"><span class="auto-focus-indicator">AUTO SIGNAL · 1:3</span><span class="scanner-side wait">'+(status?'NO TRADE':'DATA NOT CONNECTED')+'</span></div><h3>Waiting for a qualifying NSE setup</h3><p>'+esc(reason)+'</p></div>';
+  return;
+ }
+ const buy=top.side==='BUY';
+ const chart='https://in.tradingview.com/chart/?symbol='+encodeURIComponent('NSE:'+top.symbol);
+ const first=top.headlines[0];
+ const news=first?'<a class="text-link" href="'+esc(first.url)+'" target="_blank" rel="noopener noreferrer">'+esc(first.headline)+' ↗</a>':'No independently verified direction from recent headlines';
+ const details=[
+  ['ENTRY PRICE',money(top.entry),'entry'],['STOP LOSS (SL)',money(top.stop),'stop'],['1:3 TARGET',money(top.target),'target'],['RISK / REWARD','1 : 3','ratio']
+ ].map(([label,value,cls])=>'<div class="auto-focus-level '+cls+'"><span>'+label+'</span><strong>'+esc(value)+'</strong></div>').join('');
+ const reason=(buy?'Breakout above opening range and VWAP':'Breakdown below opening range and VWAP')+' · '+(top.volumePace===null?'Volume pace not available':'Volume pace '+top.volumePace.toFixed(2)+'×')+' · '+(top.previousClose===null?'Previous close not available':'Previous close '+money(top.previousClose)+' ('+pct(top.changePct)+')');
+ area.innerHTML='<div class="auto-focus-confirmed '+(buy?'long':'short')+'">'+
+ '<div class="auto-focus-chart"><span class="auto-focus-indicator">TOP TECHNICAL SIGNAL · '+esc(top.observedAt)+'</span><h3>'+esc(top.symbol)+' · NSE</h3><p>'+esc(reason)+'</p><div class="auto-focus-news"><strong>NEWS & CATALYSTS</strong>'+news+'</div>'+
+ '<a class="outline-button compact-button" href="'+esc(chart)+'" target="_blank" rel="noopener noreferrer">View '+esc(top.symbol)+' reference chart ↗</a><small class="muted">Provider chart may be delayed and is not the signal data source.</small></div>'+
+ '<div class="auto-focus-ticket"><div class="auto-focus-heading"><span class="auto-focus-indicator">ACTIVE TECHNICAL WATCH</span><span class="scanner-side '+(buy?'buy':'short')+'">'+esc(top.side)+'</span></div>'+
+ '<h3>'+esc(top.side)+' '+esc(top.symbol)+'</h3>'+details+
+ '<div class="auto-focus-score"><strong>TECHNICAL CONDITIONS PASSED</strong><span>'+top.score+'/100 checklist score · NOT win probability</span></div>'+
+ '<p class="auto-focus-risk">Price action and volume checked against completed candles. '+(top.newsVerified?'News source externally checked.':'News direction is not verified.')+' Verify market liquidity, exact fill, slippage and stop execution with your broker before acting.</p></div></div>';
+}
 function statusLine(){
  const state=$('auto-signal-status'),summary=$('auto-signal-summary'),source=$('auto-signal-source'),button=$('auto-signal-check');
  if(!state||!summary||!source)return;
  const now=new Date();
  const privateR=core.parsePrivate(privateData,now),publicR=core.parseApproved(approvedData,scanner,now);
  const data=core.finalList({privateResult:privateR,approvedResult:publicR,news:newsData,now});
+ renderTopSignal(data);
  const t=core.timeIST(now);
  let connected=data.connected,isOpen=data.isTradingHour;
  state.textContent=connected?'● PRIVATE/AUTHORISED DATA CONNECTED':'● MARKET DATA NOT CONNECTED';
