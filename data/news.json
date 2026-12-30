@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T06:22:49Z",
+  "generated_at": "2026-12-30T06:23:32Z",
   "data_type": "public_news_headline_links_only",
   "source": "Google News RSS / linked publishers",
-  "status": "partial",
+  "status": "ok",
   "note": "Headline mentions do not prove direction, accuracy, causality, price movement or a trading edge. Verify the full publisher story.",
   "items_by_symbol": {
     "RELIANCE": [
@@ -52,6 +52,18 @@
         "publisher": "NDTV Profit",
         "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQLWE1QW5xeUp3eGx5bTJUWklsWkgxZXRaQ01FYks3eVJUa1dYOE1SSFFsYXFJSVJ6UW1QYkxwU0lCT2NvLUhrWUFkQjZLWk9EcFEyOW1ESDF3Q2dBd3hxVm1aOG5GOURYMG5JM290YjlSeXltaFZFV1pkZXpTUUY4bExqcGJmajliWGtzUmJOOGVFbjNYQU9UcHNTOEdSQndrbUJzQmNYMkFkZlJ2Z1BXb3lVNWZqRVFNX1F0YkxMQl9nQk5TMnNBRmVn0gHSAUFVX3lxTFBDWFZ4d3NOaTNoMS1UWVNGVktleFZERkdncDc5TGl4VU1HNnlMTHc2ZC1zVnlnVXl0UWpCZkNKYmtCQlcyalFaSWhmeXhKV3V3NVQ2LW4wX2dxTlI3VTBrMnRnQ19KQjBVT3JoZk1WcWFPcWd2SU1xVlgyV2RTdmtqWFFKVWFobEd4LTRLUFZ2XzdBMnhsdGRkdURFbzBBWTZOR2FqNVJObV9ZX1kzaTdGLU1nZ3I0ODFFVldjUV9PdDdOaEFXU1FqQl9WSDFEOTFnZw?oc=5",
         "published_at": "2026-12-29T07:42:22Z"
+      },
+      {
+        "headline": "HDFC Bank shares falls, annual streak at risk - BusinessLine",
+        "publisher": "BusinessLine",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQXpoRGNfOC1ZMkIybThiQ2ZLcExsdkZ1Wkg4UFpuZ0FUdHpCS1lhdFRUMXhNTE0wMlMzRlpOV2FJT2hRR082RGR3cXgzUGU0YVN1cnhhc0stMnpJbFJfWGZYb2VvRGx2bVczUnQyYVlmTXlGQ3prV0tRSmRfOGdXZWdWN3dpYW9KNFdWdlNwcnlVWTBBdHR3NWpjcE5XVGZLSG5NOVFHR09tRFRRWnJBNE8zOVJtXzTSAb4BQVVfeXFMTXNoWnhwN003UnNUb1JCd2l4a1Q5Vnh2c21rODZRZWpZUlpXcGZWcU5NQ0JrR0FWa19xWUx4UTFCcFdHNEhpVzI1Z0JKMjBUUndUa2ZGVHNuRUxaS2NsT3RsX0RwRWJzTUNZUm53dk1yMmtSWVhpRThxcmpjanE5VXBiS2stRlB0WG5mT1dXZzN3N0gySF8tYkotQkVEQWx3U0c2cE1lalpTZmNkN0pkOWhMN1NxMk5sYWxKaDZEQQ?oc=5",
+        "published_at": "2026-12-29T06:56:19Z"
+      },
+      {
+        "headline": "Markets may scale new highs in 2027: Axis Direct bets on HDFC Bank, 8 others with up to 54% upside - The Economic Times",
+        "publisher": "The Economic Times",
+        "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOUXljY2hyN1hTTnE5LVhmYzU5RHNoS0NsMVpKVTRfbzYtTF9iME96ODhjbEJxOEdPaHlyblExeFV1Sl82eWZqamRGQmpFM2hIWUstZ2dtM3ZLV18ydk03S2czaUpEaEFfSm1yVVRmOXBFYU5JMHZadUVRRHFGeDZ2LUpod3Y3a3hOUTdoNmNrV1VYaTZWYTY5dVRtRXFYcWs5LS1Pc3VCeTBhdXdzTHFhNThSLXFTWmtlNmZZSzVnZ1NjUmRaUGlBVGZfeFNrNEtLTC10LVRfeGd0ckFpdWIxLWVGVU1vZFBScmRJdmlvV1F6UW1VcndlcUN2NHJrZ9IBgwJBVV95cUxObVRmVzkxa25IeWlBV1JwMXVSSWxOcHZtVFpic21remZyWk83b1FoRDBydXVjLU04NVcxaWtQeDVfX2hQMTdEeWlueEc5ZXNrSGt0QWE5WkY5TjdIV0JaT2l1eERPTUZlRHJxZ2lNYTBtR1NwSmVRZlNvdl9qRzJfV21fOWd3SlY3WVRJV2NrZHN6NWJ5YXBIVWtqZkc1bVZ3dGNNREZJMEFzY05PS01tXzVrVEJ4Y2YzcjFrVzdScGx5UXItbDdIUS12TGJwWTI5Y0huOUVtTXkxeW80cUw3UXA5c2w3U0ZfMVhrM0NCOFlfNFNLVVFqSGpScFI5VnRVWHcw?oc=5",
+        "published_at": "2026-12-29T09:19:29Z"
       }
     ],
     "ICICIBANK": [
@@ -60,12 +72,6 @@
         "publisher": "Multibagg AI",
         "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQYkZUN0NHYmhlLUloQW1FcDBxbi0tTlQxSjQ4WlpMbGxxM3QxQmZiZ3hqX0xOb3daNHQ1U3hfTDFUcl95cXdfV25zNkdOVG5BRGwwQVlKcHdZOExpRFdQY1RGQ2FZZ3ZmUmJGZDRrV0Zxd3ZfdE42bkI1dTNFcXlWNDJNdzM?oc=5",
         "published_at": "2026-12-29T11:04:58Z"
-      },
-      {
-        "headline": "ICICI Bank Share Price Prediction for Tomorrow: Key Levels for 30 Dec 2026 - Univest",
-        "publisher": "Univest",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSGJDcHRyam9PU2c3aUFmTnVpYmtXU0NYa0ZCTWp0bjd4V0VHMEhxRU9FM0YtUUdJVVBGS29jelROSGhZbTBlQ3NNb01pQlFvdkU3dXJQUTQ3OWZpcHp5ODVYZ2xpRm9RSkFUcU1PZHJ1NFhaX2NNZjJEckpNSGlOOXVGakwyQWZoZkZaTkRrc0hZdw?oc=5",
-        "published_at": "2026-12-29T22:51:21Z"
       },
       {
         "headline": "ICICI Bank slips Tuesday, outperforms competitors - MarketWatch",
@@ -130,6 +136,12 @@
     ],
     "ITC": [
       {
+        "headline": "ITC, Dabur, Patanjali Foods down up to 46% in 2026: Are beaten-down FMCG stocks worth buying for 2027? - The Economic Times",
+        "publisher": "The Economic Times",
+        "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQVjZaS3dfVDhGSng1TXRuUmQtWWFlTFo1YWx3ZzNyVWo4cERkX19BTVlBaHJOQ1JTUWNNZVZNUDhsRmRldjluRktINUQxbnc0NUpSRmRGVFV2Uk5xbUs5Zl9RamdydldCaHEzcjA3TlYybUt1cXBuRW5tVk5adXFlaEFaalRGUFdIZEIyb2hmM2V0czBWNF90SlNEMUZOYVg4aXFlajZiOFhRWkstVlRLSmRxUlRTWVRZeU5yX0loOXg5NllxVXlvUnhfc2tPR3JjOTNpVGhMOHhqaTNuVTNQSGwtelp4T0dVX29UZ1Q2UjF5VkJaZldmU2hFMnVaTk1Z0gGGAkFVX3lxTE1QSW9FbW40bC0tazhzVzNYNFR5Nlp2ZVVibzdrN2lkSVNJSFhSOVVCZ2x1NENObTByeHNYTTlsSmxFY3lnRVpTa29qUXRJVWRNTkdTUkZqTTB0QjQ2ZGx0cmpNdUJGMng2b2dGb2p3clVqMXM4QkJYakJwbExUeDhES05oaUU0T1ZCbnQ4bU9kRTdLWU9GSmlONUtFM2M1azdpcmc2ZF91cEpoTGZUTkx6al9QUmdWaGtxMGN2SEpkQUcwUV81azFoWTY3bU96UEs1all1WXRrR3pqX081MkZCTzBMRkVCcWcyMDZGaWVJSEtKQkcxS3otUDUtX0dUcGZISlp0Vnc?oc=5",
+        "published_at": "2026-12-30T04:06:01Z"
+      },
+      {
         "headline": "ITC Neocloud Group Changes Company Website Effective Dec. 29, 2026 - TipRanks",
         "publisher": "TipRanks",
         "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNcm1SR0l3U3B5cjk5NXJSeTN6RW5DVndmTURiQnF1SHN0MGI2eEZyVzc3V1U3dlRpblBTLVhvU204b1ZHZmNJR2hCbjlGMmdmREZxbE5ZTVRORTNRUE4xMGtRR245RHhBU051Smp2cktJSFRvaVBzQV9SZWNlYktQZDZFNFlfWmRDbHREN2RpUFQ2c3k1Y1kyaXVPWVlYaXhUNGxqZUtjQnNyNnl6T3d5X2o3Qm81Q1U?oc=5",
@@ -168,15 +180,28 @@
         "publisher": "The Economic Times",
         "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOVmZNUGtuZnlOQU1wc2h6UTYxc1g5VGZMSE4ydExnM2hWNEV2RWQxdERSd3FlVTRBN2VnRVM1ZjFRRERnY3hpelBoMzRHUzVaSEQ1eGFxZDg1SlhBcjV6ZWtmV0g1ZVpoZi1Gd2tueGVmbEYxNzVyYVBBc1lLUWZ3QUtkc3B4eW5ySkk3UUZWeXZvVFRkb3lTTzRoWWFjaTVlXzN2aDUyNFNlajd0WHVfTEI1WFdSWFcwVjVOblVVT3hTbnNLWjFzRnBaNUhDR2thN0c5TU1OOUpXa1oxclhJckpZQk1zamxZb1hDY0hIUFNRdw?oc=5",
         "published_at": "2026-12-29T15:21:23Z"
-      },
-      {
-        "headline": "Axis Bank Limited Issues 94,321 New Equity Shares Under ESOP and RSU Scheme - kalkine.co.uk",
-        "publisher": "kalkine.co.uk",
-        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMWdtdnFSNmM5RjU4ZHJZSzdSRzE1WTVQTkVEUUg2N2RINUpZRDlQZ0JzdWEtSWdUYkxFUlpKcU1sQXZzbmE0VWFGRnBHeDhkWThCbkRiZndhYTNJRXpWU3BHUDNwZjlKbkJYcTJBUXhsd2VkbEF3WUZwZlpVQkljc3M2N3BNUmd4M2Z5cV9KZ1dqT1N2enNwZXFtNm1GMnBDWWZHLXBDTU0tZWJsZGFVT04xWjJ6dw?oc=5",
-        "published_at": "2026-12-29T12:43:00Z"
       }
     ],
-    "WIPRO": [],
+    "WIPRO": [
+      {
+        "headline": "Wipro (WIT) Paid ₹250 a Share in Its 2026 Buyback; Now ₹183 - FourWeekMBA",
+        "publisher": "FourWeekMBA",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB1eXlrd0hsS2JLMldudE9xckJHWFVNUWIycmNJN1RXQ1o5WXVHWk1lVWYwM3JKbWdERko3QWx1SFVnMm9fODh6NVZBVzZDSkVNWjZVMkJkOGVtMHhCQ2o4eVN4SVdkY2pGT3VF?oc=5",
+        "published_at": "2026-12-29T19:26:41Z"
+      },
+      {
+        "headline": "Wipro climbs Tuesday, outperforms competitors - MarketWatch",
+        "publisher": "MarketWatch",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNWhxOG5IMTdOTGZtSEtRYm13aDc4X21MeW5nM1dadzR3QUJ4QTh1b3RwRDk4M1hta0daMDJOcmYtNTU3RUNtU2ctN0FwNkNaaEZudTEtOTBORG5oZ1FxWFA1ZHlZSjZudzFXUnJZUHlwZC11V1FGSGd5VTlRMVZZTlVwYWNheGVtb0N1TE5OSmJ2dFl1U1FNclRNSUdyWkViUUE?oc=5",
+        "published_at": "2026-12-29T10:32:00Z"
+      },
+      {
+        "headline": "Infosys, TCS, Wipro Below Buyback Price; HCLTech Above - FourWeekMBA",
+        "publisher": "FourWeekMBA",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNUF2YmhNY2p1QlJVbXFuUDMzeksyMU5MMC1GZlRUMVI0RTItcmcyZG04TmFNM3JLNjI1N2JvczlBdnFDNVVPVlRPWkUzMU1zcGsya0M4MWlPaU1mZWtiMDFxV2RLUDVrR2UzTUhxaU9RLS1aSGpTWkNteUtmQlpwaVZn?oc=5",
+        "published_at": "2026-12-29T15:02:42Z"
+      }
+    ],
     "MARUTI": [
       {
         "headline": "Maruti Suzuki India - Negative Breakout: These 7 stocks closed below their 200-DMAs - The Economic Times",
@@ -192,7 +217,5 @@
       }
     ]
   },
-  "fetch_warnings": [
-    "WIPRO: HTTPError"
-  ]
+  "fetch_warnings": []
 }
