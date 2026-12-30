@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T05:05:32Z",
+  "generated_at": "2026-12-30T05:06:45Z",
   "data_type": "public_news_headline_links_only",
   "source": "Google News RSS / linked publishers",
   "status": "ok",
@@ -52,6 +52,12 @@
         "publisher": "NDTV Profit",
         "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQLWE1QW5xeUp3eGx5bTJUWklsWkgxZXRaQ01FYks3eVJUa1dYOE1SSFFsYXFJSVJ6UW1QYkxwU0lCT2NvLUhrWUFkQjZLWk9EcFEyOW1ESDF3Q2dBd3hxVm1aOG5GOURYMG5JM290YjlSeXltaFZFV1pkZXpTUUY4bExqcGJmajliWGtzUmJOOGVFbjNYQU9UcHNTOEdSQndrbUJzQmNYMkFkZlJ2Z1BXb3lVNWZqRVFNX1F0YkxMQl9nQk5TMnNBRmVn0gHSAUFVX3lxTFBDWFZ4d3NOaTNoMS1UWVNGVktleFZERkdncDc5TGl4VU1HNnlMTHc2ZC1zVnlnVXl0UWpCZkNKYmtCQlcyalFaSWhmeXhKV3V3NVQ2LW4wX2dxTlI3VTBrMnRnQ19KQjBVT3JoZk1WcWFPcWd2SU1xVlgyV2RTdmtqWFFKVWFobEd4LTRLUFZ2XzdBMnhsdGRkdURFbzBBWTZOR2FqNVJObV9ZX1kzaTdGLU1nZ3I0ODFFVldjUV9PdDdOaEFXU1FqQl9WSDFEOTFnZw?oc=5",
         "published_at": "2026-12-29T07:42:22Z"
+      },
+      {
+        "headline": "HDFC Bank shares falls, annual streak at risk - BusinessLine",
+        "publisher": "BusinessLine",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQXpoRGNfOC1ZMkIybThiQ2ZLcExsdkZ1Wkg4UFpuZ0FUdHpCS1lhdFRUMXhNTE0wMlMzRlpOV2FJT2hRR082RGR3cXgzUGU0YVN1cnhhc0stMnpJbFJfWGZYb2VvRGx2bVczUnQyYVlmTXlGQ3prV0tRSmRfOGdXZWdWN3dpYW9KNFdWdlNwcnlVWTBBdHR3NWpjcE5XVGZLSG5NOVFHR09tRFRRWnJBNE8zOVJtXzTSAb4BQVVfeXFMTXNoWnhwN003UnNUb1JCd2l4a1Q5Vnh2c21rODZRZWpZUlpXcGZWcU5NQ0JrR0FWa19xWUx4UTFCcFdHNEhpVzI1Z0JKMjBUUndUa2ZGVHNuRUxaS2NsT3RsX0RwRWJzTUNZUm53dk1yMmtSWVhpRThxcmpjanE5VXBiS2stRlB0WG5mT1dXZzN3N0gySF8tYkotQkVEQWx3U0c2cE1lalpTZmNkN0pkOWhMN1NxMk5sYWxKaDZEQQ?oc=5",
+        "published_at": "2026-12-29T06:56:19Z"
       }
     ],
     "ICICIBANK": [
@@ -124,6 +130,12 @@
     ],
     "ITC": [
       {
+        "headline": "ITC, Dabur, Patanjali Foods down up to 46% in 2026: Are beaten-down FMCG stocks worth buying for 2027? - The Economic Times",
+        "publisher": "The Economic Times",
+        "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNUElvRW1uNGwtLWs4c1czWDRUeTZadmVVYm83azdpZElTSUhYUjlVQmdsdTRDTm0wcnhzWE05bEpsRWN5Z0VaU2tvalF0SVVkTU5HU1JGak0wdEI0NmRsdHJqTXVCRjJ4Nm9nRm9qd3JVajFzOEJCWGpCcGxMVHg4REtOaGlFNE9WQm50OG1PZEU3S1lPRkppTjVLRTNjNWs3aXJnNmRfdXBKaExmVE5MempfUFJnVmhrcTBjdkhKZEFHMFFfNWsxaFk2N21PelBLNWpZdVl0a0d6al9PNTJGQk8wTEZFQnFnMjA2RmllSUhLSkJHMUt6LVA1LV9HVHBmSEpadFZ30gGGAkFVX3lxTE1QSW9FbW40bC0tazhzVzNYNFR5Nlp2ZVVibzdrN2lkSVNJSFhSOVVCZ2x1NENObTByeHNYTTlsSmxFY3lnRVpTa29qUXRJVWRNTkdTUkZqTTB0QjQ2ZGx0cmpNdUJGMng2b2dGb2p3clVqMXM4QkJYakJwbExUeDhES05oaUU0T1ZCbnQ4bU9kRTdLWU9GSmlONUtFM2M1azdpcmc2ZF91cEpoTGZUTkx6al9QUmdWaGtxMGN2SEpkQUcwUV81azFoWTY3bU96UEs1all1WXRrR3pqX081MkZCTzBMRkVCcWcyMDZGaWVJSEtKQkcxS3otUDUtX0dUcGZISlp0Vnc?oc=5",
+        "published_at": "2026-12-30T04:06:00Z"
+      },
+      {
         "headline": "ITC Neocloud Group Changes Company Website Effective Dec. 29, 2026 - TipRanks",
         "publisher": "TipRanks",
         "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNcm1SR0l3U3B5cjk5NXJSeTN6RW5DVndmTURiQnF1SHN0MGI2eEZyVzc3V1U3dlRpblBTLVhvU204b1ZHZmNJR2hCbjlGMmdmREZxbE5ZTVRORTNRUE4xMGtRR245RHhBU051Smp2cktJSFRvaVBzQV9SZWNlYktQZDZFNFlfWmRDbHREN2RpUFQ2c3k1Y1kyaXVPWVlYaXhUNGxqZUtjQnNyNnl6T3d5X2o3Qm81Q1U?oc=5",
@@ -164,6 +176,12 @@
         "publisher": "FourWeekMBA",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB1eXlrd0hsS2JLMldudE9xckJHWFVNUWIycmNJN1RXQ1o5WXVHWk1lVWYwM3JKbWdERko3QWx1SFVnMm9fODh6NVZBVzZDSkVNWjZVMkJkOGVtMHhCQ2o4eVN4SVdkY2pGT3VF?oc=5",
         "published_at": "2026-12-29T19:26:41Z"
+      },
+      {
+        "headline": "Infosys, TCS, Wipro Below Buyback Price; HCLTech Above - FourWeekMBA",
+        "publisher": "FourWeekMBA",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNUF2YmhNY2p1QlJVbXFuUDMzeksyMU5MMC1GZlRUMVI0RTItcmcyZG04TmFNM3JLNjI1N2JvczlBdnFDNVVPVlRPWkUzMU1zcGsya0M4MWlPaU1mZWtiMDFxV2RLUDVrR2UzTUhxaU9RLS1aSGpTWkNteUtmQlpwaVZn?oc=5",
+        "published_at": "2026-12-29T15:02:42Z"
       }
     ],
     "MARUTI": [
@@ -172,6 +190,12 @@
         "publisher": "The Economic Times",
         "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPaDF2UHRFWHlQbDU4VzJUckRDT05PcjRJVnNEckZvLXJfWldqMVNQYlJXY184eHk1N0VPQWVaN09NLW4zN1JQT2MwZVFOSFpWUnd6NTJOUVoteXV3NVVXSW14M0phUTljUUNRZXBkVm1yLUFnYTZEWFZDR1dOY1AzWTNBb2tNZ1Z3ZzM5cWlDTnlQV01LTmEtVjFlNGNNdDJuWHRQVEZPdU1oM3JMRDNRVUlwSTFPMWxCUFh4TTNxTWEwMzc2S01Td1FHcC1mNWZyUGFXSFlnY3FBaFNkYnpWeTJ6TFFaUUU?oc=5",
         "published_at": "2026-12-30T03:21:23Z"
+      },
+      {
+        "headline": "Maruti Suzuki India closed 1.42% lower on the Indian stock market - 재경일보",
+        "publisher": "재경일보",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1YemZNYzliLXltVDNtdy1QWDR0NzNBZGxQVFpnU3FTSmIwLXI0ekQ4aS1OclhMS1RmN0dNVkxaTmQ4eFlDVjdYUXQ1SkktNFRCR21ZSlpYaTlJX1F2Q0FGVERB?oc=5",
+        "published_at": "2026-12-30T03:10:13Z"
       },
       {
         "headline": "Key facts: Maruti Suzuki plans 7 nameplates by FY31; leads SUVs; inventory around 14 days - TradingView",
