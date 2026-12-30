@@ -1,18 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T15:28:11Z",
+  "generated_at": "2026-12-30T04:25:43Z",
   "data_type": "public_news_headline_links_only",
   "source": "Google News RSS / linked publishers",
-  "status": "partial",
+  "status": "ok",
   "note": "Headline mentions do not prove direction, accuracy, causality, price movement or a trading edge. Verify the full publisher story.",
   "items_by_symbol": {
     "RELIANCE": [
-      {
-        "headline": "Buy, Sell Or Hold: Reliance Industries, Cupid, L&T, Hitachi Energy And Dixon Tech — Ask Profit - NDTV Profit",
-        "publisher": "NDTV Profit",
-        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQdENDSmJrV3dQLUZQN3NPODNxaktSZUxoMHZXaTFKakUxeUdlSW0zYW5hYzcxT1BrRWhGOFFkdUFhTFJUNW9TczB0eXViWjBsZS1vZGM0SDlQbnJFSGVkaWV1MGp6eXpoaFEzTVJxY2xQeTFlZUJNVk9hTG15MHNBX3B3TE4xbkJhdFcyUTU3bVZLMlR6UDN4emI4bnJjQjBSNjlTenprZXNoWlhwd3pkbnFIX3BkTXRhOHpNRExhUENneDMyNVhLT05HONIB0wFBVV95cUxONHlSUGFiY3JQYWV2NS1zeXRPX1g2akZ0b05fRVJPcXV5a2xyR1c1Z2lIQzRzekNaTzdadlBvMFVFbUMzQWNMUFFjRV9weURLa2JIMWIzanZRRFo5VU9vTEg0eE5sWVl2bm4wWUJ1b2M5V01rbFpfZHR2QUdZZy1GbldCdEVoczZ5MC1wWEFjUl9rUGQtc2FuQ2plZHMtV1lyNU5ZbVpLMW5JS0JrSTc4bkZwWldtdUV4OHlZQXRYbm9mZmY2c3JWSXNTTWJqRi04RC1r?oc=5",
-        "published_at": "2026-12-29T14:20:25Z"
-      },
       {
         "headline": "Reliance Industries Limited takes direct 50.94% Network18 stake - Multibagg AI",
         "publisher": "Multibagg AI",
@@ -20,10 +14,16 @@
         "published_at": "2026-12-29T04:47:36Z"
       },
       {
-        "headline": "Reliance Industries seeks nod for ₹1.45 lakh crore RPTs and new business - scanx.trade",
-        "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVzV0bnNBRGVqOWVYX0ZXdjQyVUF1dlVpaDVfQVBfQWpXejBHZ29ETUZPTFQyWjZUUERVbU5XcWZMMUh5V216RFR0aFA1NUI4NFd1Q0E4NHdqVm1VNGNzYWNHeXlzUWZaeEt5NTdXX3prajdaUElRclgyX2YtN1NZNllUYURNQmhDWkZXemtJcHJCcmtCVGVpSUhraGdySW5KTEstRHNqTzRxblpuTTBwcldGWQ?oc=5",
-        "published_at": "2026-12-28T22:29:42Z"
+        "headline": "Buy, Sell Or Hold: Reliance Industries, Cupid, L&T, Hitachi Energy And Dixon Tech — Ask Profit - NDTV Profit",
+        "publisher": "NDTV Profit",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQdENDSmJrV3dQLUZQN3NPODNxaktSZUxoMHZXaTFKakUxeUdlSW0zYW5hYzcxT1BrRWhGOFFkdUFhTFJUNW9TczB0eXViWjBsZS1vZGM0SDlQbnJFSGVkaWV1MGp6eXpoaFEzTVJxY2xQeTFlZUJNVk9hTG15MHNBX3B3TE4xbkJhdFcyUTU3bVZLMlR6UDN4emI4bnJjQjBSNjlTenprZXNoWlhwd3pkbnFIX3BkTXRhOHpNRExhUENneDMyNVhLT05HONIB0wFBVV95cUxONHlSUGFiY3JQYWV2NS1zeXRPX1g2akZ0b05fRVJPcXV5a2xyR1c1Z2lIQzRzekNaTzdadlBvMFVFbUMzQWNMUFFjRV9weURLa2JIMWIzanZRRFo5VU9vTEg0eE5sWVl2bm4wWUJ1b2M5V01rbFpfZHR2QUdZZy1GbldCdEVoczZ5MC1wWEFjUl9rUGQtc2FuQ2plZHMtV1lyNU5ZbVpLMW5JS0JrSTc4bkZwWldtdUV4OHlZQXRYbm9mZmY2c3JWSXNTTWJqRi04RC1r?oc=5",
+        "published_at": "2026-12-29T14:20:25Z"
+      },
+      {
+        "headline": "Bikewo Green Tech’s Reliance Industries Contracts Rise to Rs 88.50 Crore - Dalal Street Investment Journal",
+        "publisher": "Dalal Street Investment Journal",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOamdMYzI0Tzk1RHdyMmdySmN6TFE0YnJCN1dFSFBNMlpvSGQyUDVDN1pxbks2YWRLLW11SlEyX3k4ZERmYjF6NkhlRHNSRVlYVWxwWGYwM0xHUm9SUUVKSWR6a295bWxqN3l3MEhIQkpFN3NTa0pSNlctT0FnbktFNjdUeEo3aGx0b1hLd3pmTVNkcTlwLURkelhfbkQtTXlWNlYza3lDdmc3enFLbEVNaEdMaWRTQmpBODNn?oc=5",
+        "published_at": "2026-12-29T11:26:33Z"
       }
     ],
     "TCS": [
@@ -34,16 +34,16 @@
         "published_at": "2026-12-29T11:44:28Z"
       },
       {
-        "headline": "TCS Share Price - Upstox",
-        "publisher": "Upstox",
-        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4xa3lkaFFielNzaEh0c3oxTzdzMzV1MDk5TzFMYnoweVkwWG02cVBRTHZSUmM2Q1JpYVpsN2l2VmZwMFpwUzI5cm5WOUFHSGE1c2ZsRjRTWWl3MmlNOGdQUmdkSlZLUUxqRUctcGVsdDA?oc=5",
-        "published_at": "2026-12-28T21:15:13Z"
+        "headline": "India's Top 50 Brands Gain 10% as TCS Leads Value List - Multibagg AI",
+        "publisher": "Multibagg AI",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSlhNNHdDczR2emdlNHdaT0xxa3dwck9GM3o3cjlzVXc1VXJBdUt2ZXNmY1NlZlMtUnNqQVloUGhmWlY3UUcxZWtXYWI0Wkd3azZBSW5RaU43NHo2RzBnRm1TT2ozSThtb3FKTzNCS0lrel8wWnpLUzFHSUNHNG04YUZR?oc=5",
+        "published_at": "2026-12-29T16:00:45Z"
       },
       {
-        "headline": "Tata Group's market cap falls Rs 3 lakh crore in 2026; TCS accounts for 88% of decline - Moneycontrol.com",
-        "publisher": "Moneycontrol.com",
-        "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNQTgzdWttSUtWSmhmS191eER3Z0N0OEQ4b2g0RW1YY0g3aW5vTlZUdmM5Q3pSd1JvaVN2SmJxUFBVZnkwemNBRUlYOXppaktiMHoxNVdYUTZNN19OZnhXdlE1TUpCT3FhTTVxU09pQWJ4Wmx1YnZTUHdrVHBraWFhV2FrbzUyWVlxd0lXTm9LT1B6UUZIUVctYVo4aHZZQVNRalExWUhZLWV4Z3UtR3RweUZWS0tnckttUmxaQmluY3RNQWxIYUJVb1JydG8xTk9EX292ckdJVWhKMnRWTGktZk9sRdIB6AFBVV95cUxPVzRYTWJnWEhFeFlVMjJQNnFpZnpRaFJtNV84S084T1cwR2lkYWtpS3lUZi1paWlGemctZTBYcVF1QVZEa1pNaUUxMkRSX3VveHVFT3hQM1NBTUdUbkhDbEtPdkUzU3J2LUpqcW9HUkQ1ZVB3bXlha19HQXVjMFU5YmxFdE5JeW9RRXNmOUhSVzRGU25GVDA0ZFZlUlVoeVJOMFcxODRaVmdROWlWOTROREEwT0g3UU9tNXdONy1sdk50YWhuZE1hVVJpRFVMTzh1YXJtdkZKMEt0WjZCNy1wVENpQ1dsdHJ4?oc=5",
-        "published_at": "2026-12-29T03:31:44Z"
+        "headline": "TCS Paid ₹4,150 a Share in Its 2023 Buyback; Now ₹2,461 - FourWeekMBA",
+        "publisher": "FourWeekMBA",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMEl5UXBnNklGc05OOHY0b2VVdlVLSTlqSGxCT1NSVDJETnNrNGNJT3RJdEJUT3kzQkVHTEhIV0N5NEVQRUpWNzI1STc1ZHRIVDk5U1cxT3V6ejJNQWFQQWFONTlhWkk2WDZCaTNXdFBGWXdlNlBXR0lDeUs4SExlblVnQ2xxSWFHaHZZeHlwMjU2ZFE?oc=5",
+        "published_at": "2026-12-29T12:52:50Z"
       }
     ],
     "HDFCBANK": [
@@ -52,6 +52,18 @@
         "publisher": "NDTV Profit",
         "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQLWE1QW5xeUp3eGx5bTJUWklsWkgxZXRaQ01FYks3eVJUa1dYOE1SSFFsYXFJSVJ6UW1QYkxwU0lCT2NvLUhrWUFkQjZLWk9EcFEyOW1ESDF3Q2dBd3hxVm1aOG5GOURYMG5JM290YjlSeXltaFZFV1pkZXpTUUY4bExqcGJmajliWGtzUmJOOGVFbjNYQU9UcHNTOEdSQndrbUJzQmNYMkFkZlJ2Z1BXb3lVNWZqRVFNX1F0YkxMQl9nQk5TMnNBRmVn0gHSAUFVX3lxTFBDWFZ4d3NOaTNoMS1UWVNGVktleFZERkdncDc5TGl4VU1HNnlMTHc2ZC1zVnlnVXl0UWpCZkNKYmtCQlcyalFaSWhmeXhKV3V3NVQ2LW4wX2dxTlI3VTBrMnRnQ19KQjBVT3JoZk1WcWFPcWd2SU1xVlgyV2RTdmtqWFFKVWFobEd4LTRLUFZ2XzdBMnhsdGRkdURFbzBBWTZOR2FqNVJObV9ZX1kzaTdGLU1nZ3I0ODFFVldjUV9PdDdOaEFXU1FqQl9WSDFEOTFnZw?oc=5",
         "published_at": "2026-12-29T07:42:22Z"
+      },
+      {
+        "headline": "HDFC Bank shares falls, annual streak at risk - BusinessLine",
+        "publisher": "BusinessLine",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQXpoRGNfOC1ZMkIybThiQ2ZLcExsdkZ1Wkg4UFpuZ0FUdHpCS1lhdFRUMXhNTE0wMlMzRlpOV2FJT2hRR082RGR3cXgzUGU0YVN1cnhhc0stMnpJbFJfWGZYb2VvRGx2bVczUnQyYVlmTXlGQ3prV0tRSmRfOGdXZWdWN3dpYW9KNFdWdlNwcnlVWTBBdHR3NWpjcE5XVGZLSG5NOVFHR09tRFRRWnJBNE8zOVJtXzTSAb4BQVVfeXFMTXNoWnhwN003UnNUb1JCd2l4a1Q5Vnh2c21rODZRZWpZUlpXcGZWcU5NQ0JrR0FWa19xWUx4UTFCcFdHNEhpVzI1Z0JKMjBUUndUa2ZGVHNuRUxaS2NsT3RsX0RwRWJzTUNZUm53dk1yMmtSWVhpRThxcmpjanE5VXBiS2stRlB0WG5mT1dXZzN3N0gySF8tYkotQkVEQWx3U0c2cE1lalpTZmNkN0pkOWhMN1NxMk5sYWxKaDZEQQ?oc=5",
+        "published_at": "2026-12-29T06:56:19Z"
+      },
+      {
+        "headline": "Markets may scale new highs in 2027: Axis Direct bets on HDFC Bank, 8 others with up to 54% upside - The Economic Times",
+        "publisher": "The Economic Times",
+        "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOUXljY2hyN1hTTnE5LVhmYzU5RHNoS0NsMVpKVTRfbzYtTF9iME96ODhjbEJxOEdPaHlyblExeFV1Sl82eWZqamRGQmpFM2hIWUstZ2dtM3ZLV18ydk03S2czaUpEaEFfSm1yVVRmOXBFYU5JMHZadUVRRHFGeDZ2LUpod3Y3a3hOUTdoNmNrV1VYaTZWYTY5dVRtRXFYcWs5LS1Pc3VCeTBhdXdzTHFhNThSLXFTWmtlNmZZSzVnZ1NjUmRaUGlBVGZfeFNrNEtLTC10LVRfeGd0ckFpdWIxLWVGVU1vZFBScmRJdmlvV1F6UW1VcndlcUN2NHJrZ9IBgwJBVV95cUxObVRmVzkxa25IeWlBV1JwMXVSSWxOcHZtVFpic21remZyWk83b1FoRDBydXVjLU04NVcxaWtQeDVfX2hQMTdEeWlueEc5ZXNrSGt0QWE5WkY5TjdIV0JaT2l1eERPTUZlRHJxZ2lNYTBtR1NwSmVRZlNvdl9qRzJfV21fOWd3SlY3WVRJV2NrZHN6NWJ5YXBIVWtqZkc1bVZ3dGNNREZJMEFzY05PS01tXzVrVEJ4Y2YzcjFrVzdScGx5UXItbDdIUS12TGJwWTI5Y0huOUVtTXkxeW80cUw3UXA5c2w3U0ZfMVhrM0NCOFlfNFNLVVFqSGpScFI5VnRVWHcw?oc=5",
+        "published_at": "2026-12-29T09:19:29Z"
       }
     ],
     "ICICIBANK": [
@@ -66,41 +78,54 @@
         "publisher": "MarketWatch",
         "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRU94UlYyMml1OUs5bjVvUlMtV2JoU3dFQXAyekl2N2hnSU1ESmM3eGhGR0VTZTV0WlBZT09iTEN2TjlFcXhYbmdnZkw1Zlk2S3B1X0lrNEIwY3lPVjNaQms3YjVUMEFjX1dEYWgtcURoMWhjT2VKV2o3OXFZaklCUjdXLWVkcndFeWppT25zbkkyOWs5ck05MVR5a0VqdFF0Vm5SVlE4aw?oc=5",
         "published_at": "2026-12-29T10:32:00Z"
-      },
-      {
-        "headline": "ICICI Bank Share Price Prediction for Tomorrow: Key Levels for 29 Dec 2026 - Univest",
-        "publisher": "Univest",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOeEpBSnlJaDV6enpmMC1kUmVDSU5TeUU2OUVPT2YxbmFKejFmc1A2Q0lJMWJpT1VJaVA0cTNfai1xSWdROFRmRk50bjF6R0ozZXZfWXhpZ3FJbmhSenR1cjBoWU4wOTlVVWtsSTlnbE55S3lmSTBMVHVoTUhLS0hHX05pclhvQlp4NC05YWhUTGxNdw?oc=5",
-        "published_at": "2026-12-28T17:22:06Z"
       }
     ],
     "INFY": [
+      {
+        "headline": "Infosys share price target: Capital allocation policy, CEO transition, AI deflation & what FY27 guidance factors in - Business Today",
+        "publisher": "Business Today",
+        "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPNll5QWdSdjhzSGJVbDRKazBPSVB0ejZIRUFnS2tYNkxISVVTM0VISkFCcGtVT0RRSTNsSU9EdVFwNjY4eEI0THRFSm5jUkJxaTB5X2dSYjhpbDVxTEpOaGMta3ZVSHZTLXdvSDFhbXFLNlF3aVRDaWlzZkkzdjVzX3ViZDhoRmRKeHh0dzE2VFl4SEtGYjhlMjdQblNWWDZfZWdYTjBXRlkwdC1qaFEtN09zTWt5MDBOc2RoVkttZEQxNkNqaVRudGRZTWg5UUVZV2VVbXc0Yy1sdVdHRDVKOGpVYmtTSWFEbEsxR2JmQ0FLTFhlNC13aVl3YjhQTlpjdG10aTBOeTJJQdIBjwJBVV95cUxOdHJzNzlwa3N2TjhKUHM4Yl9TUENyUGJKMHZxbWFlcmV4OUxUVGJ0NndEcFVvVEVndmFiQjlfR25POC1jS3FJNi14T3J5SVRVbFVpVGpjb3hpUURGRDF3N2FaTVNfUWxuM2N1QlVfY3Z6UTVERXl2UzJtRGk1bDhZRVFaSi16Q1hCR3ZuT0VmZlVSYThxTFZoWmNvbHpXb0tkZ0RHWnJ4RFNDMG03c2hPVTZROHdkYjNQamo2UEFHUkxlUUdJb0lwVUtfalVxYXo0aWlZYmlYOGJSaHVEWmgzbHQzc2UtY3J3ZjRwZkdfa29Vd2hjMS0zakc2dExDSWktdnBNYW5UNUVFTFpObjhj?oc=5",
+        "published_at": "2026-12-30T03:06:07Z"
+      },
+      {
+        "headline": "Stock Picks Today: Infosys, Paytm, Vinati Organics, Apollo Tyres And More On Brokerages' Radar - NDTV Profit",
+        "publisher": "NDTV Profit",
+        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQeEU5UHFGbl9hNzNfSDR0ZERsUFh5UWVnamQ3czZUaW9WY0RFUU1FcTZMbVF5ejdRYm90N09NM2tCYUt4VUF2b3dWbmxCNDhQVkhtejhBNXo5NE5MNmZkejc5Z2YwTWVFLUlkVFhKN0YyODRKNm9pa1o1M29PckdBX1JTRmJ5Q3VaN0RIaEdjaXFHN2dtSUh5OFJHZmpnMmQzUS12Q19fUnlLSmJnaFlLa1o3RkdaRk1FUkNwYTU0S1BsYUl4VWs4bHpYWFhsMXJYa0lzSHN5empTMU0yZmpzUWJsZUtwTzTSAe8BQVVfeXFMUHB5ekdTLVpzWlo2ajdSbUVkbkh4b2NwbjFEcVBycnk4Y3FGVVViMTEzNm5UWXNYcmFzTXkydGRLeHVHdDNTU3RqS2plVkVTSFpHRHA3QkVMaEZFcDRsQkFyMzdEZ1ZWZWJxUWJMUHZLZlZKMzd3R2ZlTmw4UDB5Z2ZPYmJYS05DYktYSktyYTJUbkg0NjFHdTlXSWQ1S2ZDTS1SRER2aGRXVGFKNm8wdU8yYjd2NGhEczRrdlJjcmN6OUtCdWJZWDV3b1Ezd21LWWFTVnl6YkdRV3ZVSGE4bjRhNnV3SzNSNWtSSGs3Z1k?oc=5",
+        "published_at": "2026-12-30T01:32:09Z"
+      },
       {
         "headline": "IT Stocks Under Pressure: Infosys, Wipro Lead Losses; Fractal Analytics, Zensar Tech Buck The Trend - NDTV Profit",
         "publisher": "NDTV Profit",
         "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQUFdVV2xsUlVBM2ZjeGJraTlLZHkteEhjWGFDSmhiTGxIZWNLMEFERTZSb2hydzctMVl6Q1VBQWZNRnlvMFlTMDcxSHlZUXRLbTZWaGozdEp0VHV1UmVVVmRiMjVQY3dxWVpCVnJtWVdNV2Z4a1h6T1QzMm5vRGtZVGNEemhvc1EyeHJDbkZrWlBtRTZLcXVjRmR6YjdVX0lKYUhtd2lIdXd6T3BkSmU4NFhsRElkRUpoOC1WU2p2M05XRkJmREVncEJhdGc2R2lOVUpYNkJB0gHeAUFVX3lxTE4zWlFmSkRnSGFQcXRoZmJOdVdpRmt6OXJNZlNVUENpSmdCNTJxRDNaXzJ2Z1gxN2xZN2U2dTU2Q293RVVDQWt3Q3BCRThYNkFRZXQ4dGZla1h5WXJ3SHFqcURvdU02d2I5XzZQLU9MSEZ3c1FBQTc1VkRuT251cFc4MWl3SGVqVEJwRGZ0cmtQQ3UyLWlMTmpVRTN6djdvb2hVNmVZMWR4dklaRmlhRkRmY3J5QUdLZy00RjJ1YTZ0cWt4REdQWWZLWlBwOFM2QTRYamtjRWRnbHFSODNMZw?oc=5",
         "published_at": "2026-12-29T04:41:39Z"
-      },
-      {
-        "headline": "Infosys (INFY) Paid ₹1,800 a Share to Buy Back; Now ₹1,084 - FourWeekMBA",
-        "publisher": "FourWeekMBA",
-        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1IQVRGNzVUZFdscGhtQi1fREZzemVvT0x6ZnVHZTBVWi1KY1VoclNPcWdHdjFJRFk4YU44dGptTlYzOUNZR0diWUc0WXI5VHoyRWFMSHJMdGFKTWVyNzhyNWR5Y29rRVFSc3hicDdGdkFKUnpWU1QtMnRldVQ?oc=5",
-        "published_at": "2026-12-29T08:28:13Z"
-      },
-      {
-        "headline": "Netizens react to Infosys salary hike: ‘4% in this economy… God, please save us’ - Moneycontrol.com",
-        "publisher": "Moneycontrol.com",
-        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPeGRLU2VfREhxZFNBQkp5LW9FUjZtNndlbV9EU0dXNTNON3BKdHhpOVAxNHZCX28tLU9WRWtMbFdheWVoYWdtMjlhcGNRUkZ1MW94ZzhWUlhLU1VvRGhLZkJSUnptdmxzUDZpLTZEYnQ0Qi10QUlmT0tYemJrUmp5cG9ObW9yWXFvbEczdjdEcW1JR2V6NGM4UHRBTTgzNWZObkxBOEtOQ1pnbG5EOWVPajA3YjRULXVkaFNZMEdTdXhGeGhlSl9DSnVfcWcyd9IBzgFBVV95cUxPeGRLU2VfREhxZFNBQkp5LW9FUjZtNndlbV9EU0dXNTNON3BKdHhpOVAxNHZCX28tLU9WRWtMbFdheWVoYWdtMjlhcGNRUkZ1MW94ZzhWUlhLU1VvRGhLZkJSUnptdmxzUDZpLTZEYnQ0Qi10QUlmT0tYemJrUmp5cG9ObW9yWXFvbEczdjdEcW1JR2V6NGM4UHRBTTgzNWZObkxBOEtOQ1pnbG5EOWVPajA3YjRULXVkaFNZMEdTdXhGeGhlSl9DSnVfcWcydw?oc=5",
-        "published_at": "2026-12-29T13:23:04Z"
       }
     ],
-    "SBIN": [],
+    "SBIN": [
+      {
+        "headline": "SBI stock drops 2% as digital banking outage raises concerns - The Economic Times",
+        "publisher": "The Economic Times",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNFdpemdLbzBaT0FZQnRMMnZ0MVNyVW9YS25FRDhsdnRFamZwSC10ZGZHal9VOVJVUjhhTDRhMWpyWlZLdGZKMTlZMThOTFk4U1dpLXF1ZXJhYlJnZjZDckhCT1NrNFE3UklQS0FTc1dwcW5HLTRVY2VRdmFqcm9wb0xBVFZkdTdwX0dtX0hrMUR0MDl0RXFEMHJia2t3UUtXWW54NzlKMk84Mk9pZlQwN0ZWWGRzcDBBYVljbdIBwgFBVV95cUxQM0xDeXNNVXoxNUE5U0N2SnJNS0tHZDN3YnB0X2FWTktrcUg3ZTVOR3BsNVFZeXhFcWh4Unp6MUdnb2hDbFhiOGwyYzQ2Zl9GOTg5MGVjdEFXQ1dfZVZuXzNLNnEtZXppNy1jVnViLXhHWUQ2RVZMZC1IS3IxcWFvVlVaeERjekt2WlB6aElDNmRPcG9INHF0dFgtdWdsSnJmMW54M0NEdDJ0TFBlRVIxaFZiNHdPczZWaDNESGI0bC1BQQ?oc=5",
+        "published_at": "2026-12-30T00:38:40Z"
+      },
+      {
+        "headline": "SBI digital services restored after overnight outage; shares slip over 1% - The Hindu",
+        "publisher": "The Hindu",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPNzhBV3lyQ1NtWHNBNVdRcmJSNldkSlo2dUVCOVNBTXEzQ181ZlFBWHZMMTZoTFIxRC1DMWxiUVNFQmhvVUpkN1ZfMFZUTFVqaG80eWVQckt3a0xEc2wtYnN4X1ZPWVppTGpjX1loOVR2ZkdBNW1IM01nQ1NFbXJlQ2FpcmdXRzdKM0lOTVVKb09zOXQ3UVIzemJpR2V0cDUtMUFpMXNQbm9lLVk1TVBaLUw1M091M1RCaXRRNENjd2VoWWo2TFF1cUJYcUlRNGvSAdYBQVVfeXFMUFd0a05CZ1AzamV1Mlp5Q0ZjTTgxN29SZUhac21lUE9KUjRiQmRUM3o1ZTlwXy1kcngxeEhQLVMyRUt2QjNscE5vUDNMOTNiYmtlQ2NSQnF3a19nN2pQLW1nbklQa25nM2VXMTc1TDk2alN0Vmo2UWxyT2xYdWFMampScUtQQmNISlZzcExwRk92WVc1Y3h5VXJKajV5U0Zocy15bkFJT2UyMUcwVjkwbnhxRUtaVlJYTG9Ya1dqVDNla3BfWHFRY1cxOGtZLXRBQkZaS0tfUQ?oc=5",
+        "published_at": "2026-12-29T07:13:00Z"
+      },
+      {
+        "headline": "SBI digital services restored after overnight outage; shares slip over 1% - Free Press Kashmir",
+        "publisher": "Free Press Kashmir",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVW5SeXBMZC1SWG4zMGRVdHFiSmV1NzlFTHktRXZsaWQzM2t4WXFLYUdXcW5NVkV5Y3I2VU1TTGp3bUFFMVhNM29EM081b012ZjNfSGRDUEhacXVSR1hPT253Z0dfQjhlR2hWYktMbmh3bTROVk9IMV84aXBfZFJmNVJCdUNjdXhqNGhpYllrd2g2dzJ4bHJ5Y2szMnVsWmo5Mk9rNGZ1SVZHeWVRZ1NzSE9ZSdIBuAFBVV95cUxPOGhYcTFzN0E5X0lLaVhzUXNqbHp5c09KR1ZMeEV6LTFDeWxaUG9MZHhHR1Qzc1UyTG1naHFfUEJGYU44eHZzeXdBd2NlS3Z6RFg3NEN0cDRMdEJaMDJ5UG5oSHc5cDh6X0tMemp2eVVuTHBObXg1ZUxLdXJPNnN2bUJpU1lDWi1tTVYtS3dpcUM3Rm5ta29uSjRQN0hZTTJEQ09yNjVudnFJT0Y0SjRMUnlvcG54NFl6?oc=5",
+        "published_at": "2026-12-29T10:10:11Z"
+      }
+    ],
     "BHARTIARTL": [
       {
-        "headline": "Bharti Airtel Share Price Prediction for Tomorrow: Key Levels for 29 Dec 2026 - Univest",
-        "publisher": "Univest",
-        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdGdrMnhYSDkxMzB4YldmWjdIY3MxMjdoR25KdHBBM1VMRVRpZXFlU1c5dHNfUVhEeXJ0ZmtBVWVEVjVsR2NsZi1pZXpMMnNnWkNUX1gwTGZqYXNkVmFkYmh6ZkpNZ21YT2ZsekNTeXdRRXMwTjhRUms2ZGVwWXQ0bWxCczBmcFo3N2dhUURZbVdoTjhIZVE?oc=5",
-        "published_at": "2026-12-28T18:10:45Z"
+        "headline": "F&O ban list 30 December 2026: Stocks in ban and MWPL watchlist, Bharti Airtel at 936.79% - scanx.trade",
+        "publisher": "scanx.trade",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPYzJsU3JfRldYQ3JyaEUtSmlBYWtadE44amFnLUtCVk1FLU1aV0U3RGYyVnEzNkVmLTBuNGthblJiRGsyLWNWLWZyTUROUUdpNUhoanZDc21Jck1faVA5UGU1SWlscHNUb0RMWURBZ0pHMmMwUTFMTXRoNDI5WnFWU1BPYUtDMndrMWx6Ym9pQjJhdi01LXVWODRHbzh5a1V5UkZoMHAxUFJ5NmRLOXdBN19neHBhWGI1S3UyengydE5NNjd2ZkFjU2dNOA?oc=5",
+        "published_at": "2026-12-30T02:33:21Z"
       },
       {
         "headline": "Bharti Airtel rallies Tuesday, outperforms market - MarketWatch",
@@ -111,16 +136,10 @@
     ],
     "ITC": [
       {
-        "headline": "ITC shareholders approve final dividend, reappoint Hemant Bhargava - scanx.trade",
-        "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRy1jS2tHNDMyYXkwUW1HNWVPbV9CQ3R6ZE9ja1ltTjMtQ2RpT3A0QUZLdUN0WGRoSkZ4T2hIZEQzYkVhTFlWaDdfWW9XeWd6MU5DMGEwd2FwV2R6SEg0TEgwVnV4TzB6SENyRzU3WUwxY2lRMzhQM1U1UmN1am1tVGx3VUhpOVhGYTBSTkdjdkd0ckNZaDVwZTVXbTVoVW4xRGpzWXVCZHA4Vl9kSjdBbTJ0aU0?oc=5",
-        "published_at": "2026-12-28T22:38:08Z"
-      },
-      {
-        "headline": "ITC completes AGM notice despatch; e-voting begins July 19 - scanx.trade",
-        "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQNXhkY29nNDRpU2o5Yld4T0dlcHlsdTNzWWZ5LXJvSFZZV1U3WXVhSXNPSnlQU1ZSOGFILS1BbFY2OTFxNmhtY3dyTzhqOV81MGZCVXJwd2JkcWZQREdmeTVZbE9OcjMyT1hnZDNvRTNyNElmcHdlTzFVNWJuQk56LV9aQjBFcWo0TDZSbm1ZamwtbEFYNVJrbjVMcTJYY3FZTmFxTFFYVmJ2VjZ6WjJKTmdXY2wwQ1VVbEZfbHV1UEFJZHZOVENxOVlNYmIzUjZyVjFUcWNrdnJvbU9rQlllV3Y3d3hQVmc1UXU2YkI2Xy01RUR3a0E?oc=5",
-        "published_at": "2026-12-28T22:58:24Z"
+        "headline": "ITC, Dabur, Patanjali Foods down up to 46% in 2026: Are beaten-down FMCG stocks worth buying for 2027? - The Economic Times",
+        "publisher": "The Economic Times",
+        "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNUElvRW1uNGwtLWs4c1czWDRUeTZadmVVYm83azdpZElTSUhYUjlVQmdsdTRDTm0wcnhzWE05bEpsRWN5Z0VaU2tvalF0SVVkTU5HU1JGak0wdEI0NmRsdHJqTXVCRjJ4Nm9nRm9qd3JVajFzOEJCWGpCcGxMVHg4REtOaGlFNE9WQm50OG1PZEU3S1lPRkppTjVLRTNjNWs3aXJnNmRfdXBKaExmVE5MempfUFJnVmhrcTBjdkhKZEFHMFFfNWsxaFk2N21PelBLNWpZdVl0a0d6al9PNTJGQk8wTEZFQnFnMjA2RmllSUhLSkJHMUt6LVA1LV9HVHBmSEpadFZ30gGGAkFVX3lxTE1QSW9FbW40bC0tazhzVzNYNFR5Nlp2ZVVibzdrN2lkSVNJSFhSOVVCZ2x1NENObTByeHNYTTlsSmxFY3lnRVpTa29qUXRJVWRNTkdTUkZqTTB0QjQ2ZGx0cmpNdUJGMng2b2dGb2p3clVqMXM4QkJYakJwbExUeDhES05oaUU0T1ZCbnQ4bU9kRTdLWU9GSmlONUtFM2M1azdpcmc2ZF91cEpoTGZUTkx6al9QUmdWaGtxMGN2SEpkQUcwUV81azFoWTY3bU96UEs1all1WXRrR3pqX081MkZCTzBMRkVCcWcyMDZGaWVJSEtKQkcxS3otUDUtX0dUcGZISlp0Vnc?oc=5",
+        "published_at": "2026-12-30T04:06:00Z"
       },
       {
         "headline": "ITC Neocloud Group Changes Company Website Effective Dec. 29, 2026 - TipRanks",
@@ -130,6 +149,12 @@
       }
     ],
     "LT": [
+      {
+        "headline": "Mitessh Thakkar recommends buying ICICI Lombard, L&T Finance and Trent; sell Hindalco - CNBC TV18",
+        "publisher": "CNBC TV18",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRWVxeS1PMjJGN3ZPRWV2NlFmQU1UMjdFR0hYSWdOSkZZUnF5SndyQWUwSFFvYUxpNDFNTkJGbkVTc0Fsb1hDTVc1bmNhVGN3RktKb2dBS2J6N3l1M0VDbmRfUGhHLUZjUVFiZjlaNDh6VHUwMDBfYTFZU3VrUkQ3Y3JUem5hLXRkVGhYa0ZZU3ZxVnRCZE05VlZkNHpfNEItUFhsVWFueVVVWS1iajQ0cm04cG9qNE1xMmdDZkZPVHVtRkhtLWxCenBB0gHPAUFVX3lxTE9yNWtEcmpIN01tOGZ6ZGVVaTZRc1E4blhWXzJDNXVYSS0xZVNLbDhjSDB4VG9FNTl3OFhYUURCbFN2LW1JYVNfSTcyeXViWFBKNXFMZmVUdHFjc09idjJqU0szbUw2OWRUMjdOaGlWU0xzUl9WQmpZX0RvM1N4ckp2TUlGbGRNNWhpTEJUSUNyekxFTW1PQ2ZOb0lpRTVDeUF1aWRNVW44c1dDYkZ3LWFGcXZkeUhpeXRKZEFObFdBUlUxb0lLRXV2SGpSZzJsZw?oc=5",
+        "published_at": "2026-12-30T04:03:49Z"
+      },
       {
         "headline": "Buy, Sell Or Hold: Reliance Industries, Cupid, L&T, Hitachi Energy And Dixon Tech — Ask Profit - NDTV Profit",
         "publisher": "NDTV Profit",
@@ -141,32 +166,14 @@
         "publisher": "Kotak Neo",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQRHowQkR6a1prTDdFVml4U3hhNnBJOEZaOE5pMlViX3ZTTlA0Y0JxakV1VjVXOW9lVTdodEpVWXBKcTk2TmR4Rmp6VkVsbmIydmVlRXBOeDZOZ2NxVjd6Ymdzd3d6ZmJMRk5SSzhhMXo4dHk1WmF5WWY4bnpTM1lyYlltWXhMblNzN3JhZ1dRNW5mdjlmMUxKdFJnR0QxWkJkNmtkeWNQY2wzVFZyaG14bnJUdi1DeGx1VkoxdlVRUVNuX21Qd0M0WA?oc=5",
         "published_at": "2026-12-29T07:51:52Z"
-      },
-      {
-        "headline": "L&T and Nvidia plan gigawatt AI computing hub in India - PRESS Insider",
-        "publisher": "PRESS Insider",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQcmdKUV80NmFZRkRGV2ZNcXh2QWpNbzVYN2dGN0tzWFFwY0V0Ymt1UFNtN2FfRVdKZ0h4VXpJblZTVm1OV3VUcUw0Skd1VXZ6cXV6elZLenViaWZLa3ZqX2ZGVkhJM0w4bkROcHNmbm9CSG0ySUd1VmlSOG5yRWdCVEVYRnVoVDA?oc=5",
-        "published_at": "2026-12-29T07:45:03Z"
       }
     ],
     "AXISBANK": [
       {
-        "headline": "Axis Bank latest to be hit as hackers gain AI tools - The Times of India",
-        "publisher": "The Times of India",
-        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMmVBTk5Pa0J1Vkd4dFM5RWxxamRaR21pUUgycThKc09VMzlzLTlhVG5ieGtIdzhxeTBHZTVncWhLcXBldW9sUlZoSmNiNUJmV2pKdzl4U0dTdml1RDQtY2piaEgyYUk3QmltQ2gwbWxyVTBIdGUzUUEzdEtYQ0RPbXZrZXhKQXR5R3NvZzlsbTJuYThLZTdxUUdXZFJjMTRJVUlLdXViNEVmRm5LLUlndzNoTFRJQUFpdExwTDJsaVEyUkNkNHk5cDZjejd5Qm5xd3Vn0gHYAUFVX3lxTFBqdTRCVmVCaGF1bW52LWlfODVfREhqaE44YmF3djdfaVFETks5TllwU1hKeTVIRFZYYVN1QWNUOGtfcW9tcGNJOWRrWlVfMmFRbjdpb3NiUE1IQWVFMzg0b2tYS0pnYXNSbTFIUUotcDd2RDdJWERkbTNPMk1CMWE2UlVoT3V2MTlNcE5rb1hUVnA2VXFWRkgtNFNUczg0enR0aG80OTd0RXdUOTNYejRpUG9HbjNXTlJwaGhOaVJYWlRxa1hUckNvNkdPY2ZEWXdXMjJxX2JuXw?oc=5",
-        "published_at": "2026-12-29T00:03:00Z"
-      },
-      {
-        "headline": "Axis Bank Shares Slip After Cybersecurity Incident Disclosure - BW Businessworld",
-        "publisher": "BW Businessworld",
-        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRkpqS21nbHVOR3FxUkZzbzJHNlE5REtVb2lIOXFMYll2X0hjMV9oSERMRzRfOEI3bjZJZGIxSVBzeVItUHNja3FyQmJzZG55LTBsa1pnbzl5YUN6YlU5MF9fRWxkbUhUMmtlT2pMVFY0YnRrSXFCVEUxQ0pUZVRZWko2aXZEVkZ3bDEyckxCWXVOd2Z2OFZwNTJPbkN4UF80SWJqaUhuYlA?oc=5",
-        "published_at": "2026-12-28T20:12:49Z"
-      },
-      {
-        "headline": "Axis Bank reports cybersecurity incident, says no impact on operations - The Economic Times",
+        "headline": "Axis Bank - Brokerages' choice: Kotak Neo, Motilal Oswal, ICICI Direct pick 15 stocks for 2027 - The Economic Times",
         "publisher": "The Economic Times",
-        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxONXR5eF92ZzI2UVY3QXVDaTBsZmN3eldLMTNDMU1OeHhQTTBZUU8zcnFEdzZLdHpnRzhuTDlzTzFBM0tVdk9HMWtxN2ZDNGd0UlhrblV0aVhSUDJ6bVdIZXF4ZVR4YnRMcGpQR0ZBMWRNbjFIbmlSQnQ0dVFlLVE3eE95Qk5sY3FfRF9SVWZqb29jc3RoNFV6UWk2bUxacENhTkJmanFid3o1YWpZejdIaGwtVTFsWnpWN2lCUUFTbzBCSER6dXd5bEVhemFKeW8yZHpOYWotUW96ZHPSAeABQVVfeXFMT1RyMUg1SW00c2lsdFJFakFIWU5NQXRraFZ5OURYMHJGdFlpY1ZzcVk2VzBHY0IyYTZ6Vm84S0JQZ3Fqb21rUjBIcnRad2dCc0piRVlHeGpJUDE0ZWs1SXRWYmJReTNUdlpYMzJieDhMN2pTempiUExaX19NVklhVzdEQXZJeG8wdE1DM1dkSkdoMndUZmQ1RlhRaTN3OEFfWEFMc2ZjQUlYVEpGN1pST3JlTmxnNW1EWmxPcm5LUlhEb3RtMVlmek84c1VZVW9RU3VUdEtrV3JkQTZIWnFEWUQ?oc=5",
-        "published_at": "2026-12-29T01:01:55Z"
+        "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOVmZNUGtuZnlOQU1wc2h6UTYxc1g5VGZMSE4ydExnM2hWNEV2RWQxdERSd3FlVTRBN2VnRVM1ZjFRRERnY3hpelBoMzRHUzVaSEQ1eGFxZDg1SlhBcjV6ZWtmV0g1ZVpoZi1Gd2tueGVmbEYxNzVyYVBBc1lLUWZ3QUtkc3B4eW5ySkk3UUZWeXZvVFRkb3lTTzRoWWFjaTVlXzN2aDUyNFNlajd0WHVfTEI1WFdSWFcwVjVOblVVT3hTbnNLWjFzRnBaNUhDR2thN0c5TU1OOUpXa1oxclhJckpZQk1zamxZb1hDY0hIUFNRdw?oc=5",
+        "published_at": "2026-12-29T15:21:23Z"
       }
     ],
     "WIPRO": [
@@ -177,21 +184,26 @@
         "published_at": "2026-12-29T04:41:39Z"
       },
       {
-        "headline": "Wipro Share Price - Upstox",
-        "publisher": "Upstox",
-        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5KdElZR3B2X3pjUm1GemQyR3d5VktiaGR0OUVqYkgtMEtmS25BbGhDMS01MTg5d2hCQ3pLLVZjR3hLMlVPTXRuVkdhMDBtenZUUGFlb2VjbC1uQkFa?oc=5",
-        "published_at": "2026-12-28T16:53:41Z"
+        "headline": "Wipro (WIT) Paid ₹250 a Share in Its 2026 Buyback; Now ₹183 - FourWeekMBA",
+        "publisher": "FourWeekMBA",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB1eXlrd0hsS2JLMldudE9xckJHWFVNUWIycmNJN1RXQ1o5WXVHWk1lVWYwM3JKbWdERko3QWx1SFVnMm9fODh6NVZBVzZDSkVNWjZVMkJkOGVtMHhCQ2o4eVN4SVdkY2pGT3VF?oc=5",
+        "published_at": "2026-12-29T19:26:41Z"
       },
       {
-        "headline": "Wipro Expands Designit as Flagship Global Marketing & Experience Business - scanx.trade",
-        "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObmNIUm9LUGZEdDNfZ2FPWXE2U21zUEV3M1FGdDhoRVBGUno1M0RhVmpITVZ1ZDJZNzZXeVBMNTVoTXdhXzE5eHNvbVdRM003ZERLZ1ppc1hGX28zdXpadVBkMGNkaXNQNU43djJGQmZFWHVDdWU3Y2x1ZlZNci1TZzFpb3BiMURsTmhDZFFIWEszbVljamkzeEgtcGJrYjgya1UyQ3lHekJMbzNNZks5Sl9rS1NjVUhpZzhWSg?oc=5",
-        "published_at": "2026-12-28T22:31:02Z"
+        "headline": "Wipro climbs Tuesday, outperforms competitors - MarketWatch",
+        "publisher": "MarketWatch",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNWhxOG5IMTdOTGZtSEtRYm13aDc4X21MeW5nM1dadzR3QUJ4QTh1b3RwRDk4M1hta0daMDJOcmYtNTU3RUNtU2ctN0FwNkNaaEZudTEtOTBORG5oZ1FxWFA1ZHlZSjZudzFXUnJZUHlwZC11V1FGSGd5VTlRMVZZTlVwYWNheGVtb0N1TE5OSmJ2dFl1U1FNclRNSUdyWkViUUE?oc=5",
+        "published_at": "2026-12-29T10:32:00Z"
       }
     ],
-    "MARUTI": []
+    "MARUTI": [
+      {
+        "headline": "Key facts: Maruti Suzuki plans 7 nameplates by FY31; leads SUVs; inventory around 14 days - TradingView",
+        "publisher": "TradingView",
+        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQdHd4bFA1N2hSamNqN2hhdS1UNDROdGZpQl9pQTdLaFZWY21IcVZYVHNfaU8tNGlSNmVOSGctVUs2a3BUdXh3Q0F2QVZQYzBlU3o4VGVHN21lbE44cXp0Y2dBSTdKbWQ3WlNlZ2MxSG9qRGs5TlNfb0RlOEttb2Y1VHY1NXhSRnhqU0EtZzQ1c0VjQTZsTDZ1dE11Y29faUdJQUpXWlJlM0RsX05TM2s3TnVCVFE1amFNNGtJcUdBLTVxUDVHb2ZyRjhSRVBldVZSYjU4TE8yWjZkSDNDeE01aFVn?oc=5",
+        "published_at": "2026-12-30T02:00:00Z"
+      }
+    ]
   },
-  "fetch_warnings": [
-    "SBIN: HTTPError"
-  ]
+  "fetch_warnings": []
 }
