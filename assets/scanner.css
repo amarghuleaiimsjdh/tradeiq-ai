@@ -80,3 +80,29 @@
 .scanner-six-status.confirmed{border:1px solid #3a856e;background:#134338;color:#93f8c8}
 .scanner-six-status.unconfirmed{border:1px solid #554a3c;background:#352e25;color:#f3c58c}
 @media(max-width:650px){.scanner-six-bar{flex-direction:column;align-items:stretch}.scanner-six-bar .outline-button{width:100%}}
+
+/* Date-specific five-stock research upload; price input required for any 1:3 number. */
+.today5-desk{border-top:3px solid #79c7f9;margin:20px 0 24px}
+.today5-desk h2{font-size:clamp(1.22rem,2.1vw,1.67rem)}
+.today5-desk .notice{margin:13px 0}
+.today5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
+.today5-card{padding:17px;background:#102032;border:1px solid #2a4257;border-radius:12px;min-width:0}
+.today5-card-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.today5-card-head h3{margin:6px 0;font-size:1.4rem;color:#ecf8ff}
+.today5-card-head p{color:#a7c1d4;font-size:.79rem;margin:0}
+.today5-rank{font-size:.68rem;letter-spacing:.06em;color:#78c7ec;font-weight:750}
+.today5-card-head .scanner-side{white-space:nowrap;font-size:.61rem}
+.today5-reason{font-size:.87rem;line-height:1.55;color:#d7e8f2;margin:13px 0 5px}
+.today5-method{display:grid;gap:6px;padding:10px 12px;border:1px solid #29485d;background:#0d1a2b;border-radius:9px;font-size:.75rem;line-height:1.52;color:#a8c2d7;margin:12px 0}
+.today5-method strong{color:#c8efff}
+.today5-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.today5-form .control{min-width:0}
+.today5-form input,.today5-form select{width:100%;min-width:0}
+.today5-verify{display:flex;align-items:flex-start;gap:8px;grid-column:1/-1;font-size:.75rem;line-height:1.5;color:#c3d7e7}
+.today5-verify input{width:auto!important;margin-top:4px;accent-color:#3fc9a3}
+.today5-calculate{grid-column:1/-1;border:0;cursor:pointer}
+.today5-calculation{margin-top:13px;padding:10px 12px;border-radius:9px;background:#0b1929;border:1px solid #2b4457;color:#c6dcec;font-size:.8rem;line-height:1.5}
+.today5-levels{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}
+.today5-levels span{padding:7px 8px;background:#173247;border:1px solid #32566b;border-radius:7px;font-size:.72rem}
+@media(max-width:1100px){.today5-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.today5-form{grid-template-columns:1fr}.today5-card-head{flex-wrap:wrap}.today5-card{padding:13px}}
