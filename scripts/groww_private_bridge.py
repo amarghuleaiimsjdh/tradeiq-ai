@@ -142,6 +142,12 @@ def technical_candidate(symbol, bars, now=None):
             "ratio": 3, "score": score, "observed_at": last["day"] + " " +
             f'{last["minute"]//60:02d}:{last["minute"]%60:02d}' + " IST",
             "volume_pace": round(ratio, 2),
+            "previous_close": round(prev, 2),
+            "previous_close_change_pct": round(100*(price/prev-1), 2),
+            "opening_range_high": round(opening_high, 2),
+            "opening_range_low": round(opening_low, 2),
+            "vwap": round(vwap, 2),
+            "last_completed_candle": last["day"] + " " + f'{last["minute"]//60:02d}:{last["minute"]%60:02d}' + " IST",
             "risk_pct": round(risk_pct, 3),
             "status": "TECHNICAL_WATCH_NEWS_UNVERIFIED",
             "note": "Price/volume breakout passed; NOT an independently news-verified buy/sell instruction."}
