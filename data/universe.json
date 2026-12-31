@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-30T10:32:37Z",
+  "generated_at": "2026-12-31T10:34:26Z",
   "status": "ok",
   "source": "Official NSE Indices constituent CSV; STARTER group is separately curated and not verified for index membership",
   "verified_index_membership": true,
@@ -472,6 +472,7 @@
       "DEEPAKNTR",
       "DELHIVERY",
       "DEVYANI",
+      "DHOOTTRANS",
       "DIVISLAB",
       "DIXON",
       "DLF",
@@ -535,7 +536,6 @@
       "HDFCAMC",
       "HDFCBANK",
       "HDFCLIFE",
-      "HEGAM",
       "HEROMOTOCO",
       "HEXT",
       "HFCL",
@@ -1884,6 +1884,13 @@
       ]
     },
     {
+      "symbol": "DHOOTTRANS",
+      "name": "Dhoot Transmission Ltd.",
+      "indices": [
+        "NIFTY500"
+      ]
+    },
+    {
       "symbol": "DIVISLAB",
       "name": "Divi's Laboratories Ltd.",
       "indices": [
@@ -2364,13 +2371,6 @@
       "indices": [
         "STARTER",
         "NIFTY50",
-        "NIFTY500"
-      ]
-    },
-    {
-      "symbol": "HEGAM",
-      "name": "HEG Advanced Materials Ltd.",
-      "indices": [
         "NIFTY500"
       ]
     },
