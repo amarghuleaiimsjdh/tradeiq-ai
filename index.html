@@ -8,7 +8,7 @@
   <title>TradeIQ AI Amar &amp; Trilok — Intraday watchlist, long &amp; short analysis</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css?v=20261229-fullsession-v2">
-  <link rel="stylesheet" href="assets/scanner.css?v=20261230-screenshot2">
+  <link rel="stylesheet" href="assets/scanner.css?v=20261231-radar-v1">
   <link rel="stylesheet" href="assets/expanded.css?v=20261229-fullsession-v2">
 </head>
 <body>
@@ -92,18 +92,21 @@
           <div class="notice scanner-notice"><span class="notice-icon">⚑</span><span><b>All verified index symbols are shown. No auto-buy calls or invented market prices.</b> Prices come only from your own manually entered or legally obtained intraday CSV data. The browser checks news and existing ranking inputs every five minutes; provider quote display is separate. Scheduled news collection is best effort, not guaranteed real time. A high setup score is <b>not</b> a win probability; 1:3 is a price-distance calculation, not an assured outcome.</span></div>
           
           
-          <article class="panel today5-desk" id="today-five-desk" aria-labelledby="today-five-title">
-            <div class="panel-title">
-              <div><p class="eyebrow">NSE · 30 DEC 2026 · TODAY'S NEWS-BASED SHORTLIST</p><h2 id="today-five-title">Today's 5 NSE stocks · 1:3 risk/reward</h2>
-              <p>Research-only names selected from today's company news. BUY and SHORT need a separately verified 09:15–09:30 opening range, VWAP and fresh price.</p></div>
-              <span class="tiny-tag" id="today-five-date">30 DEC 2026 · NOT A LIVE SIGNAL</span>
-            </div>
-            <div class="notice compact"><span class="notice-icon">⚠</span><span><b>Not 5 guaranteed profitable trades.</b> Today's prices, stop-loss and 1:3 targets cannot be confirmed from news alone. Prices stay blank until you enter a broker-observed quote and check chart conditions. No automatic NSE feed is connected.</span></div>
-            <p id="today-five-note" class="hint">Checking the date and the five original sources.</p>
-            <div id="today-five-results" class="today5-grid"><p class="hint">Loading source-backed 30 December NSE watchlist…</p></div>
-            <p class="hint">Example only: if the verified BUY entry is ₹100 and the valid stop is ₹99, the 1:3 target is ₹103. This illustration is NOT the current price of any of the five stocks.</p>
-          </article>
-          <article class="panel scanner-six-desk" id="scanner-six-desk" aria-labelledby="scanner-six-title">
+          <article class="panel daily-radar-desk" id="daily-radar-desk" aria-labelledby="daily-radar-title">
+          <div class="panel-title"><div>
+            <p class="eyebrow">31 DECEMBER 2026 · NSE CASH · TODAY'S RESEARCH PRIORITY</p>
+            <h2 id="daily-radar-title">Today's five NSE stocks to monitor</h2>
+            <p>Current-date corporate news and explicitly timestamped morning price observations. These are not buy/sell instructions; price levels for 1:3 require a verified live broker feed.</p>
+          </div><span class="tiny-tag">NEWS-BASED WATCHLIST</span></div>
+          <div class="auto-signal-bar"><div><strong id="daily-radar-status">Checking today's sources…</strong><small>Actual BUY/SHORT, entry, SL and 1:3 target appear in the Auto Signals board above ONLY after current market-data checks pass.</small></div></div>
+          <div class="watchlist-wrap">
+            <table class="watchlist-table daily-radar-table"><thead><tr><th>STOCK</th><th>BIAS TO WATCH</th><th>COMPANY NEWS + REASON</th><th>OBSERVED QUOTE</th><th>% CHANGE</th><th>ENTRY</th><th>SL</th><th>1:3 TARGET</th><th>SOURCE</th></tr></thead>
+              <tbody id="daily-radar-rows"><tr><td colspan="9">Checking dated 31 Dec NSE report…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="hint">All shown prices are timestamped, delayed observations—not live prices. “BUY WATCH” and “SHORT WATCH” describe research direction only. No verified stop means no executable 1:3 setup. If the authorised broker feed is disconnected, Auto Signals will display NO SIGNAL.</p>
+        </article>
+        <article class="panel scanner-six-desk" id="scanner-six-desk" aria-labelledby="scanner-six-title">
             <div class="panel-title">
               <div><p class="eyebrow">NSE PRE-MARKET + OPENING 15 MINUTES · 09:30 AM REVIEW</p><h2 id="scanner-six-title">Your Top 6 Stocks to Watch at 9:30 AM</h2><p>Six research candidates selected from recent company news, with first 15-minute price/volume confirmation only when independently verified. This is not a profit guarantee or automatic BUY/SELL advice.</p></div>
               <span class="tiny-tag" id="scanner-six-timestamp">NEWS CHECK PENDING</span>
@@ -523,7 +526,6 @@
   <script src="assets/calc.js?v=20261229-fullsession-v2"></script>
   <script src="assets/scanner-core.js?v=20261229-fullsession-v2"></script>
   <script src="assets/auto-signals-core.js?v=20261230-auto1"></script>
-  <script src="assets/today-five.js?v=20261230" defer></script>
   <script src="assets/longterm-core.js?v=20261229-fullsession-v2"></script>
   <script src="assets/markets-core.js?v=20261229-fullsession-v2"></script>
   <script src="assets/forex-scanner-core.js?v=20261229-fullsession-v2"></script>
@@ -531,7 +533,7 @@
   <script src="assets/morning-top6.js?v=20261229-six-v1" defer></script>
   <script src="assets/scanner-ui.js?v=20261229-top6-v1" defer></script>
   <script src="assets/auto-signals-ui.js?v=20261230-screenshot2" defer></script>
-  <script src="assets/today-five-ui.js?v=20261230-archive1" defer></script>
+  <script src="assets/today-radar-ui.js?v=20261231-day1" defer></script>
   <script src="assets/longterm-ui.js?v=20261229-fullsession-v2" defer></script>
   <script src="assets/markets-ui.js?v=20261229-fullsession-v2" defer></script>
   <script src="assets/forex-scanner-ui.js?v=20261229-fullsession-v2" defer></script>
