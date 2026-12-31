@@ -165,3 +165,16 @@
 .auto-focus-score span{color:#b9d7db;font-size:.72rem}
 .auto-focus-risk{margin-top:12px!important;font-size:.73rem!important;line-height:1.55!important;color:#9ebdca!important}
 @media(max-width:940px){.auto-focus-confirmed{grid-template-columns:1fr}.auto-focus-chart{min-height:0;border-right:none;border-bottom:1px solid #295169}.auto-focus-ticket{padding:21px}.auto-focus-chart{padding:21px}}
+
+/* Current-day newsroom radar is visually separate from authenticated trading signals. */
+.daily-radar-desk{margin:19px 0 24px;border-top:3px solid #6dbfd5}
+.daily-radar-desk h2{font-size:clamp(1.2rem,2.2vw,1.62rem)}
+.daily-radar-desk .panel-title p{max-width:760px;line-height:1.55}
+.daily-radar-table th{font-size:.7rem;white-space:nowrap}
+.daily-radar-table td{font-size:.78rem;vertical-align:top;line-height:1.5}
+.daily-radar-table td strong{display:block;color:#e4f4fb}
+.daily-radar-table td small{display:block;font-size:.69rem;color:#98b3c7;margin-top:4px;line-height:1.5}
+.daily-radar-table .radar-catalyst{min-width:240px;max-width:350px}
+.daily-radar-table .radar-quote{font-size:.88rem;font-weight:750;white-space:nowrap}
+.daily-radar-table .scanner-number{color:#b6c7d5;font-size:.84rem;font-weight:700}
+.daily-radar-table .scanner-side{white-space:nowrap}
