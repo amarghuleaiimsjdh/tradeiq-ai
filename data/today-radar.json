@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "date_ist": "2026-12-31",
-  "generated_at": "2026-12-31T05:55:00Z",
+  "generated_at": null,
   "status": "NEWS_AND_DELAYED_QUOTE_WATCH_ONLY",
   "market": "NSE CASH",
   "source_policy": "Named current-date public market reports; no licensed automatic live NSE quote feed",
   "market_data_connected": false,
   "last_verified_candle": null,
   "ready_setups": 0,
-  "notes": "Sources include morning updates dated 31 December 2026. Price reports and opening ranges may be delayed. WATCH labels are conditional research, NOT actual BUY/SELL orders.",
+  "notes": "Sources include morning updates dated 31 December 2026. Price reports and opening ranges may be delayed. WATCH labels are conditional research, NOT actual BUY/SELL orders. The website document is dated 31 Dec, and displayed observed prices carry their own explicit source timestamps.",
   "method": "Five news-sensitive names selected based on current corporate catalysts and early directional price reaction. Verified 5-minute NSE candles, current VWAP, volume, suitable stop distance and order-book liquidity are not available. 1:3 figures remain blank until licensed feed connects.",
   "stocks": [
     {
