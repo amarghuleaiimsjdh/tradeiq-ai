@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T12:11:56Z",
+  "generated_at": "2027-01-01T17:49:12Z",
   "data_type": "public_news_headline_links_only",
   "source": "Google News RSS / linked publishers",
-  "status": "partial",
+  "status": "ok",
   "note": "Headline mentions do not prove direction, accuracy, causality, price movement or a trading edge. Verify the full publisher story.",
   "items_by_symbol": {
     "RELIANCE": [
@@ -14,19 +14,25 @@
         "published_at": "2027-01-01T07:56:44Z"
       },
       {
+        "headline": "Reliance Industries Share Price Prediction for Monday: Key Levels for 4 Jan 2027 - Univest",
+        "publisher": "Univest",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQYlNGQVdTLVZuQU1SRnlGSE1oYjJlcTFzNnJUU1VNbTU0THNyU2JtdW9Gc0VDNVJ5elV0OXAweDZmcDFqZGRHVmZPRWlVTmxVRkdtNGZpZmpZaWNzRWFTWXBhUlVyWDZNNnY5M2hLTkduMFgtYlVyRXF4R2J0R21vS1E2NW9ucmNCejJuT28tWGRCT2JmaDgzNg?oc=5",
+        "published_at": "2027-01-01T11:42:55Z"
+      },
+      {
         "headline": "Reliance to consider buyback of shares on 20 January, stock soars - NDTV Profit",
         "publisher": "NDTV Profit",
         "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVUhFMWdTMEF5WVhGRUx5LTB5aDU0VWFpTEZWT0JMMHBzY1UzZ0o4Mi1GcG5CYlhPaVVkS1ROVjdRWFpsd2tWeWI5SUY0SWZkRjAxTlpkMkx1cnZxMGZtVXF5NEJ2Z3J6UW9fT1VZQnJiTmR6cHJoZkZ1RXN0Nm4zTUoxZkM3N1Rxd0toRGNYVThEM1h0S0hYLURJRVFCZl9DYjA3U3ZiSVRtZXRDUjN1TXNmS19Ta3c?oc=5",
         "published_at": "2027-01-01T08:26:52Z"
-      },
-      {
-        "headline": "Stocks To Watch: Power Grid, ONGC, Reliance Industries, Jain Irrigation, GE Power India - NDTV Profit",
-        "publisher": "NDTV Profit",
-        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObHc4OC13cHMyRElieDEtNmNYU2NsOUI0eFZkRnRJaGVZdjBxdnpFNGxsSDdiLUt5bzdQSU9OXzBJaGR5U2IxRy1TYjBlTXRQb3c3OWxabUxDR1k3ZHVfU095WU45c01XMjhkRVVfR3ZnUVVwT2U1OTJvSEk2dWJ2Rk0xaDBmRlNGVG5SWU5paEFvMGpZVEg5LVZMTGJuSENaNlZKMkRJWGhoemZjdU83WUJkeEZFbGdPVEJMVWpPRkQ0X2tO?oc=5",
-        "published_at": "2026-12-31T18:53:45Z"
       }
     ],
     "TCS": [
+      {
+        "headline": "TCS Share Price - Upstox",
+        "publisher": "Upstox",
+        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4xa3lkaFFielNzaEh0c3oxTzdzMzV1MDk5TzFMYnoweVkwWG02cVBRTHZSUmM2Q1JpYVpsN2l2VmZwMFpwUzI5cm5WOUFHSGE1c2ZsRjRTWWl3MmlNOGdQUmdkSlZLUUxqRUctcGVsdDA?oc=5",
+        "published_at": "2027-01-01T03:04:34Z"
+      },
       {
         "headline": "TCS vs Infosys at multi-year lows: Is it time to Buy, Hold or Sell? - The Financial Express",
         "publisher": "The Financial Express",
@@ -38,12 +44,6 @@
         "publisher": "Livemint",
         "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOemJRWHMtZDZldWF1a3RfUndESUd2ODAwbzVTbG1PVWYzTF9CcUdJU1JRRXJ2Q2hTVGU3bG5yaHVpdDR6cXFBRGEwZGZWcE5jenVMYnRYNXZGN0V4Tkx5MVhuNXRIMWYzYUlaYTlXVm9vRkFrQWNtZ3otZnZBWEdqaUFqQzJ3MUFBVTdRSFppS3UyenBXUnRFd2ZBdUZxQUhQazlHMG5jS2lBV3BRZGFDRm01M2xwd3B3Y3NjcW84MzNRWjhVZEtMRTFvd1dld3l6NDFiNF9qQ0UxRDVTYVpXTlVtVXhRMVVJa3NXMVZ2X1BIdWZoLUw4aHQ2NEhjZVIyandVVGhxUjZxVXdQNDlz0gGUAkFVX3lxTE9BVmlUa1k4VG5IUVYySURMNlV3S3RNdlV3d2cxLVhNTUdZLXh4V3VJRXBtd3ZVa1lEaktjUVQ2M2dOVzRrYzMtdXdDTHNBcGU3bjkwSUlwa2ROb203Y3djNG15MkoxSXlLQUo0UERFQkR5OENZMDZvbG9xdDc5Y2EyQUdZYzl3UVJzTkRMZS1rcnVna19RTlljbFlaZHRtaVk0dVdocTYyOVlYWFpCaEZ1MXZNUUwxUEM2dkc5S0tubHJiQmx3QnBqd2Q3SEFyREdKaFA2MGpaUmlLNU9HRnZsdmt1bGpuQUNIa1dZOURXUG5pZkJNSnVfWjNLc2JZZWRrUlh3WWhzdXRjLXBjT3Rkb2NWYQ?oc=5",
         "published_at": "2027-01-01T07:43:28Z"
-      },
-      {
-        "headline": "TCS Share Price - Upstox",
-        "publisher": "Upstox",
-        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4xa3lkaFFielNzaEh0c3oxTzdzMzV1MDk5TzFMYnoweVkwWG02cVBRTHZSUmM2Q1JpYVpsN2l2VmZwMFpwUzI5cm5WOUFHSGE1c2ZsRjRTWWl3MmlNOGdQUmdkSlZLUUxqRUctcGVsdDA?oc=5",
-        "published_at": "2026-12-31T19:25:48Z"
       }
     ],
     "HDFCBANK": [
@@ -54,16 +54,16 @@
         "published_at": "2027-01-01T06:33:39Z"
       },
       {
-        "headline": "HDFC Bank reports superannuation of DMD Kaizad Bharucha on Dec 31, 2026 - scanx.trade",
-        "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdzNjb1dHekxsSVdDZ2VYX2ticW04T3J5aW1ZYV9TT18yMHhvVXpycHgybzU4Z0tmYUc2MHV6MWFTbnFZU0J3Z2kyR0FzT3lhUGFDSmVLYmZmam84ZFE1b3hrc0s0NVJSMC1QTk9xdkJBcUlxY2gxSWVmMkNGalN2RmZXSkJmTHA1cXh2VDRQY3VFRWx5ZGxNclJGMG1INll2dzZ6TVh1MTczSWRKMjlGMGdJUkJybFVyUW1nZ1BR?oc=5",
-        "published_at": "2026-12-31T15:01:25Z"
+        "headline": "10 Sensex Stocks to Watch in 2027 After First Annual Loss in 11 Years: Reliance, HDFC Bank, TCS and More - International Business Times Australia",
+        "publisher": "International Business Times Australia",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBCcl82dEN1N1VLaTFEY1B4c0xoRV9zUHdfYXZIeDEyRzVBaWIxanVJTnoxWVVSeDBZOHVLS0txR1B3aTRuVThnaVVwWjA5WFZtUXZ5RS0xeVA1bjFnbDJZSmU4alp5TkxyTmVwZ3l6azVtb1k?oc=5",
+        "published_at": "2027-01-01T03:06:46Z"
       },
       {
-        "headline": "HDFC Bank to Groww: Jefferies names 10 stock for 2027, sees Nifty at 29,500 by December - The Financial Express",
-        "publisher": "The Financial Express",
-        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOQ1hfN0dRMGd5Vjk4cmFsLS01ZUNhOTA3U25GeElpaGNNWlZQcUF5TmlYQXlzM25KMVNkOFp0YWJBdEtMdW54cU03bEhvYmY4QmpETjhLeXE4RTZ2MUtGRk0zTGhPazZyd3JmeU05a0NlTEJ6dXhLXy1UbjhwN3pHSTYybVNKbGJVbkMyRUg2ZjdIX2VrTF90dEJkdzlfeHlHRkZzUmlJeUZWRVBEWk5zc0VWbjJKckh4UF9RUS1TdGE2Nk04d1hTOVh1d1gzZ9IB1AFBVV95cUxQc2J5Qk40NFNEeVIxTThsalNzZzNpa0FkNVAwc2tqc1FGeTU1SlNQWnZnN1pVTDZHbzEtc0xMNWRRMTROTU1wVVJ2d3RPSUtVV252NURGektkemxvX1p4VGM4UnZTSjNKZERnUF9wWDBZejR1YVYwaEU2c2o1LWxjeFl6cEVDXzYybmxUZ0hPZy0wcmk0VlNuVDJJbHFtUUx1VUtFYVNLWm4yb2JfejY2QkNrcVVNVm1OWDBXOXVZS1Y1VmRJTE1LdE5INzRIcUROM2dlZw?oc=5",
-        "published_at": "2027-01-01T09:30:38Z"
+        "headline": "HDFC Bank shares slip on first trading session of 2027 - BusinessLine",
+        "publisher": "BusinessLine",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQ05DZWZ0dy1JRTZGSno2RzRLLURtUVAyN3BjM2drN3V3YmpnQ2JxZHRBOVVtcVF3ZUFXLTBQNEM1bTRMZTdRdFNPbTJKQTlGNGZNcEttdWoxMXJ3MS14RTBpbll0NXM1RXR5YWFCVDBnek85X1RsUmZTWXNEVnBFRWZuUzhVZG0yZE03YjBuMHZQQkZ3S3BMVUc2eEJxd3o1Z0NxVlFOVWpKN25jN05rc3pJMU80dzEta3owV1BTc2NOX2Z2ejNXVFRqOUNzTDNCeHfSAdgBQVVfeXFMTUJ2VkxoNDUzenAxNkNjS2NLWWhOYWxLbFpKN1V6SC1iWUZ1MzFuckNnam83VUtVOFFWWGxlWG1SdUxzeTJ2Y0JsS0Y5R3FpX1lXeGZJNXVLTjEwZ3VGWUxtZWRsaGwzS0pobXZvdHRDc1F5UzRwU2dlN0I4OHlMNWpHNzAtQ0lyMV8ycVIzaWI0RHpRV09lbTVDaGhKbTBtaU1lYmdld0xRUEpzWkZLdGZQM3VtYk9XdjNjMVBKaG8wc2xlaHVPMXJMeDYzeVFPa0hzZnp0ZXNu?oc=5",
+        "published_at": "2027-01-01T09:35:57Z"
       }
     ],
     "ICICIBANK": [
@@ -94,39 +94,45 @@
         "published_at": "2027-01-01T09:13:54Z"
       },
       {
-        "headline": "Infosys (NSEI:INFY) Stock Still Looks Undervalued On Its Earnings Case - Simply Wall St",
-        "publisher": "Simply Wall St",
-        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdi04b1p1ZGhVbmYxZWMwMU80alpMRDIyejJZLWtKVXA0WUUyZzNpTXpQSUl3MkwzZlVXcjZVRWpfUDREcWI4VDl5Wk1CcnphTTVPXzNLbVFrQ1dKcVlIVWZtWjIyYVFTSzRVZUVRaFBJY2xKcTA3UThlTC1vdHNPTnVUZkFSTFRYTVlfQlpEdWxBbjM3ZXZLS3M3aUdWZi02eUZoT1ZJQWx6OVNQUTBwNUtmcnZEcUFsR3dCd2FtOTJTQ3ozTWlUdEdn0gHPAUFVX3lxTFB0dHJTU0xCNkt6Q1k3M1RMM01IMkVsQ0NSOUp3M2ZoemtMSDh4dUdmbGpMS3RBcFhlQ3Njbl9oUm8wejQ2UHdyNlQyLXpoN0s0TDBSOVhCWFlab21ZSktfRnJCVDdad1VNRmpqNG9TdjUteG5xTldEeEFGaGpnYjJqYWh3cFZtanp2Sm12THl0ZENCak9XU0dtVExZUFgySzZ2d25nZUNNVk00SldMR09VT2FvSlFkWUkySmpCVXBQcEJLYm5hRUtkRUdVSWY1Zw?oc=5",
-        "published_at": "2027-01-01T11:09:31Z"
-      },
-      {
         "headline": "HDFC Bank, Reliance, Infosys and Airtel: How 4 stocks ended Nifty's 10-year winning streak - The Economic Times",
         "publisher": "The Economic Times",
         "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQSE5zZGNJMTdFRmI1ek5sMTE1ZDdVUy1mRERUTmdnc0txOXBFZVdrMVFOeDdwV0J5OHBtY2NQcEZmWnF5SXQydmRYX01oTnBYeUh0MUxoTEhNVGZfUGptQmo0T1hBMEJxbE1yWFZkV2p3TG1FZHM0ajlyXzVqM1llQzJLU0J4bmh4alAwRjZzZDFldGtHc2hIWHlSUlhnRnA4VG9KcTRaV2RZdTluYXFLYkxkMHRlejU4R2NONUNOZnJOeEVhMjJvMDBMVkJRVXIzaHdLSEZBVFNIUDR4LThGUEIzM2tKRDNYaVhFcENrTURrQdIB9wFBVV95cUxOSHJ1ZzU2OGdPcnMyd1JQRG5DV0pPT0JxSEFmVG93RW15VjJKWGhRc0dybDVpYmhkMEMtYnAtMFgtamlLN25fMExYWVNyOW9QLXlQVm5KMzNUVjVVR2xpV2RtdElqRjVQdmVBSlllRVFHZ2xialljR0VSTFdsRmFmU1lhMk9LOE4wYk9raXp0LTdaR3BFaEo0ZVE3UzhOcXZWSFdYMDdLS2F2TUhYT0V4UnF2cFBDbVI3QnE1cGwzbWFyTUJpLWcxOWlnUXpsN3l3YkVFWUVjb0IwQU9UeGhnWllPNEdxNndQbmVTNGdtWl9nb0hOWGhB?oc=5",
         "published_at": "2027-01-01T07:56:44Z"
+      },
+      {
+        "headline": "Infosys (NSEI:INFY) Stock Still Looks Undervalued On Its Earnings Case - Simply Wall St",
+        "publisher": "Simply Wall St",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdi04b1p1ZGhVbmYxZWMwMU80alpMRDIyejJZLWtKVXA0WUUyZzNpTXpQSUl3MkwzZlVXcjZVRWpfUDREcWI4VDl5Wk1CcnphTTVPXzNLbVFrQ1dKcVlIVWZtWjIyYVFTSzRVZUVRaFBJY2xKcTA3UThlTC1vdHNPTnVUZkFSTFRYTVlfQlpEdWxBbjM3ZXZLS3M3aUdWZi02eUZoT1ZJQWx6OVNQUTBwNUtmcnZEcUFsR3dCd2FtOTJTQ3ozTWlUdEdn0gHPAUFVX3lxTFB0dHJTU0xCNkt6Q1k3M1RMM01IMkVsQ0NSOUp3M2ZoemtMSDh4dUdmbGpMS3RBcFhlQ3Njbl9oUm8wejQ2UHdyNlQyLXpoN0s0TDBSOVhCWFlab21ZSktfRnJCVDdad1VNRmpqNG9TdjUteG5xTldEeEFGaGpnYjJqYWh3cFZtanp2Sm12THl0ZENCak9XU0dtVExZUFgySzZ2d25nZUNNVk00SldMR09VT2FvSlFkWUkySmpCVXBQcEJLYm5hRUtkRUdVSWY1Zw?oc=5",
+        "published_at": "2027-01-01T11:09:31Z"
       }
     ],
     "SBIN": [
+      {
+        "headline": "State Bank of India receives multiple GST demand orders for FY 2022-23 - scanx.trade",
+        "publisher": "scanx.trade",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMFdsQ1NSdlE4Z0tZbWFxZ3FUWFBQNG5jTE1fVUpLazQ3RGFuVk5PT0I1dkZOLVVNT0NWZUxTdFQ5bjBZTld2Tk4tVWtWcF9rdkFXOUdFa1VteEJMMkNMTmM2YUpJTjhIZDdGc3R3NTUtOEw0aU94X210M0ZHUVp3bm81b2VEQ240WXdwcXZRbHU2dDh1X1lQblh5R1YtaE9jbk9rQ2RfYkllV0VFT1lSWkpudTdmZTFZb201UA?oc=5",
+        "published_at": "2027-01-01T15:21:31Z"
+      },
+      {
+        "headline": "SBI, TVS Supply Chain Solutions face GST demands worth ₹491 crore across 7 states - CNBC TV18",
+        "publisher": "CNBC TV18",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOWW5saktScG9ueFlpelVBNk1keTBVVlBpS3NpZG5IM2wzbEtBS2tWUFRQdnZNalZVdV9maEotakRRV2hZX2l0MW5MTzhTaXZDT21wZGhsWWU3MlBSVWVselRVR0ZGZ0JPdHkxaU9NdFpiM0U4VkkwUFpOX0Q5Tm5pUHZJaFNlQVR4Q0RRR00wbGpfWjlBUEM5U1ZacDV3djlpSElrUnc3YzRTOE5WSlJwTVAtenZ5QUxEMFJ1MnlkcFAzamlobEHSAcsBQVVfeXFMT082dEw4WDJHaFhtSG9OWktuN191QTlPZl9sMzh0Yk5GaWxlU1lwSXNpanQ0aVlqX2U4Ml9UNTRFa1dHeG1ZUkJVRU5acVZPSU9NbDFYaVNhUG9HdjhPbnFKNmdQRUVZdlU3ZU1WNC1TN0RRWFV0dTFLVk9JTERMamhrdjVWOHJ1cG5nWGRNZTdXUWdjUjExVF9VbGdoMWlqeGxMUUo4MWhhemFHekYzckU3c0J4eHRUM0YycTMtdTR6SGF1Mzh4bWlXNFU?oc=5",
+        "published_at": "2027-01-01T16:46:51Z"
+      },
       {
         "headline": "Who Owns Yes Bank (YESBANK)? Japan’s SMBC 25%, SBI Just 11% - FourWeekMBA",
         "publisher": "FourWeekMBA",
         "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE85Y0QyS3JVdzNVSE5rX3hZb0FCMVFNNTVNLUZuVEFubkh1VS1hRWhqT09ueDhtaHF0Qm05X3lBeG8xZ1F5MjRkLWlWUDkwVkJLaU5TZGZVWHJjVEZiblE?oc=5",
         "published_at": "2027-01-01T08:18:53Z"
-      },
-      {
-        "headline": "SBI customers flag app and digital transaction issues - cfo.economictimes.indiatimes.com",
-        "publisher": "cfo.economictimes.indiatimes.com",
-        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNYVJKbF93d2ZONTJKbkloR2RLdTd2UWFoMVdZckQ3T25PRV9KOF9QNjV0WHRwLWlVdGtya25nMzlBdFZZMHVfamlxdUYwdGR5T1ZKQlY1RGM5elRqT00ySjB1OVgtLXNZQU5JU0dwbC1xM19QN2RtRk9wR09nNC1oWVFXOGtUbVhOaDdPb2QxbVIyb0t3VmZDRnY0bk91bzVHSFZHWlA3dzZ4T3RieUHSAbMBQVVfeXFMT2U1SWNfS0RZY3hlemRmVGtrR0prUEZtZ011ZGNaVGlvbEc3a0lUNlNvd3RkSzg4UkN5ZExmTFRWT1NGTTBWWGh4bndvOTIyVlVuR21MSmZqWVB1QldCQVBWNENCVmloakM2YTZqUVNkSUtacmYzM3JWT2ZFTVRkZ19QbUpSemE0WjFaaEhzbEtfQ1RSeE9FRk5uYW1oTDZ6UWxwX2NZZWUxZDdrRzVZTGxMVGs?oc=5",
-        "published_at": "2026-12-31T14:58:18Z"
-      },
-      {
-        "headline": "Pankaj Kandwal appointed MD & CEO of SBI Pension Funds - Whispers in the Corridors",
-        "publisher": "Whispers in the Corridors",
-        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeWZkdklKVjF0a182OFlaTjlIcmFNQVptOVVYMzFFUlJ0RDdKb2RYdTBCNDBIeHVwRFY0a1NxS2dmSkJkblFMU3htd0RjQ25pMjd0VDl3Z2FDaHNyb3pENzZ2VTdOUDQ1ZnBxbUlYUUFLNkw1OHU3UlJDcnBWYm83UTVHazd5MEVpcVRGS3pXcFhfU01vZUE?oc=5",
-        "published_at": "2027-01-01T02:29:54Z"
       }
     ],
     "BHARTIARTL": [
+      {
+        "headline": "Bharti Airtel Share Price Prediction for Monday: Key Levels for 4 Jan 2027 - Univest",
+        "publisher": "Univest",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdkdrSHpCRTRfOWszTmFvQ1dkeEtab0lySUZUdHlIN0NhVnQyZ0ZPZVo4bFhwTlFTWUNkeXVHTUhWVkt2enctemc1d2VkWTh3bldJLS1aN3hnb0NKZE4xS2UydXBmMndrME9wU2lQbWdZZ2tHUEk5M2JQQXRlbmhBX1RRajhLN242SmhZNmxteTI?oc=5",
+        "published_at": "2027-01-01T11:42:54Z"
+      },
       {
         "headline": "HDFC Bank, Reliance, Infosys and Airtel: How 4 stocks ended Nifty's 10-year winning streak - The Economic Times",
         "publisher": "The Economic Times",
@@ -138,12 +144,6 @@
         "publisher": "MarketWatch",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOU01lcTV3NkJDb1dyc210S192dmxReHNtaG55YWhPTmV5cHpnei15aWtaNUlHS2Yzb0RGdjMxd3pNQWtGUHB2QzFUUl9uRVNEeHM5SWN4X0NBc3djejZnMEUwN3RSY3Jvd2l3eEprLURwMGtvZVpuSEI2eHdYQzBXSjhvbzEwVG8wSmxiWEtUMEZlUHZKN3pZUmFtQVdQN1hSazdF?oc=5",
         "published_at": "2027-01-01T10:33:00Z"
-      },
-      {
-        "headline": "F&O ban list 01 January 2027: No stocks in ban; Bharti Airtel tops MWPL watchlist at 934.27% - scanx.trade",
-        "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPTzA4MkkyeFdsU3dFSXNUeTQwYWp4SndzUU56M29WUXJxNUpuUVdyazQyTWd4N3Nka2xkSzdGVWl6eXdtQ0JaNlc3eVU5VFNrSG43UU95Z25QbDhNdXFhcDFWZTZQNFpsazU5dlF2UjdFMXpkOVc3V3RKbzdSNmpFVXIwT3BsNjdtUEFjSWpHci1CNUxaVU5PSkkyaHZNeGRRSXJSTnYzSUpiNkMxQzQxUzg1aDNRWGhGbHh3aURsLTFocXlhd3k0?oc=5",
-        "published_at": "2027-01-01T02:08:56Z"
       }
     ],
     "ITC": [
@@ -160,10 +160,10 @@
         "published_at": "2027-01-01T10:44:42Z"
       },
       {
-        "headline": "ITC shares rise over 1% to close at Rs 296.30 - 재경일보",
-        "publisher": "재경일보",
-        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE51TEoydlhzSjVvaU1JYm51NW5nUzRUMGg1M0l1b3QtalZiZ1QwcENUdnRRSVFEaFFhNkY5QWJGWEoyMEhQdXNseUNncnRQY2tjMzZpQU1KcDBBTnlhTHVyM0hR?oc=5",
-        "published_at": "2026-12-31T15:42:00Z"
+        "headline": "ITC (NSEI:ITC) Stock Looks Pricey Despite Its 72% Five Year Run - Simply Wall St",
+        "publisher": "Simply Wall St",
+        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTFhjT0YzVWtyV1FKWEF3Z1hUa3ZHRHNpSFBzc1ZDQ1RHeUdublE1TUZud3FvT2MwMkNzc3lfLTFRbTVveDVQY3NZSlpiZy1FMHpyOUF2elZHQmMxWV9oSDBWOUtObHlIbjFhWnNHZllwVDVEMTc2dXBYVllFVW4wNkEwSDFKcmNJdFpsaEYyZ2xfOExmVHBmai1qZ3NvakRsVHVGR0FabUFHUmhYMmdHTTBvaXhERGlnek9qREZLWFhnb2Z5SkwtS0NZVUpnVnE5TFgw0gHYAUFVX3lxTE44d3ozRTRRSkswaTdXeV9vN2JRVzFiOG1IT0o0bFd0OG5yQjdPQWU4cEc5RHZ3d2xtN09PSVZndURzdnJuSmwtc3pZSGRnQnd0OUhHZEtxNU9vcHVYTnBBdi1zQWtzcnpQYUQ5NFk1dkNVaXRhRG02anVXdXJHbVljTWpPdzBuNnlhQzdVdFVvN01UWmNpZ1RFTFQtREo2S2R0T2ZraThOSGRzU283ZjVXdEUtWGd6elJ1c3hpT054UTJZNzZlOXhUUUxyd1RobXRqbzNXa2dMZg?oc=5",
+        "published_at": "2027-01-01T17:10:50Z"
       }
     ],
     "LT": [
@@ -180,10 +180,10 @@
         "published_at": "2027-01-01T02:24:53Z"
       },
       {
-        "headline": "Larsen & Toubro extends L&T Metro Rail stake disposal to Dec 31, 2026 - scanx.trade",
+        "headline": "Stocks to Watch Today, January 1, 2027: Viviana Power Tech, Cupid, Larsen & Toubro, Rail Vikas Nigam and Ion Exchange - scanx.trade",
         "publisher": "scanx.trade",
-        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUEpKUXg1djlmN2RiaG4tMTJYd3FyZXE4bzk2aVppS2FGVjFXeFZCSnJWdVBLREpNck1YQ3MtZDNWWUtfUHV3MW12X2NHb3BkWUVQbnVSTEpaNkZoeW5ZRFB5M1lnSE5wMk9BUUdvdXA3aXlYUWo4bHg4R2ROUlNMVDloV2pjb2Yxdnc5TkdXb0N4X3pCbmI2bjRlbE5sVWNrRHN3SldYbmVWRG45aDQ3U29iTTgwazlsMFI0dQ?oc=5",
-        "published_at": "2026-12-31T22:54:47Z"
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSW1qTC1NUTA3Y0xSQ2NEUXVuSmZ6eFNhVXk1dy00aDNrUkwyb1ZQVmx3RVJSckdQZ0hlSkNSRWZQeFpIMmVESUlKT1BHT3UxRGJrY1lTNGlfVlp3S0YyS3Z6ZWRsUEh5eXQ2X2l2ZmFxVmRxTXg0OEV4bTBYa2VHb1ZPbmlGR2dVVWQ2LVNpR0Y5WklMM2VYSGJ2X2U5TWgxdVJqRE1YOHRMb0h6YVlMbzhIbklTOW5UZVhzRQ?oc=5",
+        "published_at": "2027-01-01T01:44:21Z"
       }
     ],
     "AXISBANK": [
@@ -206,11 +206,40 @@
         "published_at": "2027-01-01T00:30:00Z"
       }
     ],
-    "WIPRO": [],
-    "MARUTI": []
+    "WIPRO": [
+      {
+        "headline": "Wipro Share (WIPRO): ₹8 Dividends in 2026; Results on Jan 15 - FourWeekMBA",
+        "publisher": "FourWeekMBA",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVFQ4aU1IeUxDNHBfTWQxUmRpYzFrdVNFbjFRYTVsa19COVFLN1FKaEw5VVp2ZDQyTVJnVnRyeF9MZEgwX2JGcjQwX09La093czAxTjhjV09rQnFPNHhNalN5TEZESjNTUmZpNjhPcEtZTnZNVXBTanZzS2J3dVFXY2JxemVCTVVmaElGS2x3OWM?oc=5",
+        "published_at": "2027-01-01T06:12:39Z"
+      },
+      {
+        "headline": "GIFT Nifty down 137 pts; L&T, Wipro, Cupid, RVNL, Lupin, autos among top stocks in focus - Business Today",
+        "publisher": "Business Today",
+        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQV0JrOGZ0dHpnQnV3ckhSSllzSmZVVkVSSFJZR3VIY2wwQV96Q3g2ZzJWSGlTblJxR29sU2FEcmRzalY1TVhvVGFKSEEtOGFNc0plVEFJY2xWNlNOQ2ZBa01zd0M4T09yMUczMUJac2xBckxHMGhEaFZlTWxQemFVakQ5UV8wZnpjMzNBbU5DWTRCaUFMLVVlWlQxOTFhNEZuWU5sSThPc1FMMWdiTENJMU4tTHBVaU5HZWRqZ0ZKNk1mdEtHZVdGekFORVRXM3h1bkxqVXo5blJxVENVYmdJY1VSSkRibFRSRHgxa2Jab9IB9AFBVV95cUxQRjFwLWJpT1NBcWprUF80Mk5BcFhFdF9PcXE1Z1RnSlY0aUtCbXAzMVhvczBXTG53TV9NNG4xUDk0U3Uzb3ZRREQ4Z3VXNWxWaG85Y3RYSmVEdXFyQUY4TFZMZjNkcHJ3MXpFa0dRNEgxa3dHLXZncUp5dmpWeTlRZm82U21WRGNQcW9mWFFZcVR3VVJ2bk9Ma2pEdzNDVGVWbGlIVDI5UWozR1RxOHA0dnNYdVg2VWFKblNDSHJaX1RLREw3Ylp6SmNkVjAxX2g4VjlxYmo5clZoenhCRHZZZkNHaWJRbm5IN2M5U3gwc2JwNjBN?oc=5",
+        "published_at": "2027-01-01T02:13:46Z"
+      }
+    ],
+    "MARUTI": [
+      {
+        "headline": "Stocks to Watch Today: Maruti Suzuki, Tata Motors, Vedanta Aluminium, Transrail Lighting, Cupid and More on 1 January 2027 - Kotak Neo",
+        "publisher": "Kotak Neo",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE52aVd6Um9IYlpoMTNUQURIZWg3TG5PN2cyM0Rvb1hMdklXV0FMQ09iZ280S09mb0RQTjFYSzJleDFGUnFXX25wYWljMXBkbGQxb0tldnJKNW54WTdWeTVkMDJsOXFXbEZpX1d6NWh1VzBJZw?oc=5",
+        "published_at": "2027-01-01T13:58:35Z"
+      },
+      {
+        "headline": "Ashok Leyland vs Maruti Suzuki vs Bajaj Auto vs Hero MotoCorp: Best auto stock to buy? Experts' views, target, stop-loss - Livemint",
+        "publisher": "Livemint",
+        "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQakd4bXl3TloxTVpNM1FWZWpoRkUyMzNaaTFEeTNSb0E5YlVBQ09lVXd4SnA2WFMzTTZzSWtuaXNvR3huam5tLVJJVFhyZ0RjRC14dWYweHVpUUhRZXJmRV81R1JlTDZQbXZkOXQtbWN0cFFvR2lxNmFyZFpoSU81RHl3NlFvaWplTXJfMkNoQ1JEaUtNRzhMZGFrbERsVGItVVg3dkJMaUxEbDBlWjhoakwwMHZFbFVGcjhJLWFnbzdVVWp2SE9WeWJEWW1EbWowcDBVdEFTT0NHUHY4bjQtbnFkU2FQYjByYk9mZTkzeElmSWRScGZMNDI3TjJRRzhwMUlwX2Vka2lsLU91a1dTOVRR0gGXAkFVX3lxTFBCU2ZkeVJnQUFPd1NSOWg4RHNVVDVraGlzS2tHVHR1dWQxTlFhWE80WTBuWks2RXYyUlRkWDV1VmZQUk1FaDRlV29YcDlNdnZBS0RPT0ZxR05IX1VobS1STWt6amlqc0x4X3gwek1HNlhodGZGM2dSdWtpRzFFbHdpYWVUaEtBRHM2MVhkRVYxMkFXbHM2UXhUU3oyZm9iMjVRUHNpWkYwNDJWeVFKVUkweUl2aERwY3lDdjJrTzNzaHNLMzhaUWNEbWFDdDhCOTJHaGt3aTNycl9MdVF1Uy1ULXF6LWo5MFRPOHBBcllGMGVpUHNJM05JWkhhTjRxd1VlTklIS1ZKbkFIVHZwWmVvcmwtcldzdw?oc=5",
+        "published_at": "2027-01-01T05:41:43Z"
+      },
+      {
+        "headline": "Maruti Suzuki December production falls 25% YoY amid supplier fire; FY27 impact pegged at up to 35,000 uni - The Economic Times",
+        "publisher": "The Economic Times",
+        "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOeWxoTHR5VEhCaWlwYWUzQjVjUjZ4Y0djZ3Q4U2U0VlRSNUdJRENoXzFzMlNQVVJPRFdLYWxMdFp0Q1ctb3N0b2VJa0tXODl5SnhrOG5tRnh0cGNlV0FOanhFZEpreXRIcldIM2VJZ3ljTGdRT090RGQwcVdtNHhvWnctNDRZNzdKWXNEcXRDMkdzVDJkbjVsYnV0RXpEUm1ZNTloLTBzbzdiemVhR2FMeTk5VVlaMXE1b2VuNkdCV25leUg0R2NrM1hxbS1PWXpWYUQxUGJBdTFOR1U5MFFoVF9HQTNRQXF1U3JFNDhYdk53NmhQTkpMMUZoM2xicVFFRmxCLXhPTWQwLWvSAZACQVVfeXFMTUo2bTRhTEhvT2EtQmplZGFyWjJ1SFVUYXAtaTlRYTdXamFlVUZSY1psUE1KWmdNRFFJdnpzR09KQkZ1Ym10WmYyRmFjZmt0VGhzMy1mVVh4Y0tBNVE3X3FkM2FBU0ttNUZNNHg0RjVLR1EzU2ctMDNxbFpZSEhDY0dqdk9VcnUzd2EzejNEclNRVjNGTlZzRmRITTdWTkcxSHpGWkFGLVh2N01BUG8zQW5kdGlXamRhQkd5MFBNeUk4VXB6RWNreG1kUjlzcy05bFg4QjRjUTRaS01MUURUX1ZwaUw5dmxTQkhSY3RkZVZSRmU5UFJ4TTI3TzBYbTRBOTdvdmFSR3lBc0Uxc242eVU?oc=5",
+        "published_at": "2027-01-01T16:42:14Z"
+      }
+    ]
   },
-  "fetch_warnings": [
-    "WIPRO: HTTPError",
-    "MARUTI: HTTPError"
-  ]
+  "fetch_warnings": []
 }
